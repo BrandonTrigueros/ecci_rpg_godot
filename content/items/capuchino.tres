@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bh1sh8som6bjn"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/capuchino.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Capuchino"
+price = 900
+description = "Mucho más rápido por 40 s."
+icon = ExtResource("2")
+source = 1
+order = 11
+boost_speed = 1.45
+boost_seconds = 40

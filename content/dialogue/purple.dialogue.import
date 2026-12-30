@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cuthairyqj3wk"
+path="res://.godot/imported/purple.dialogue-c58d72b5e77fdfd5ea0140f455e692e1.tres"
+
+[deps]
+
+source_file="res://content/dialogue/purple.dialogue"
+dest_files=["res://.godot/imported/purple.dialogue-c58d72b5e77fdfd5ea0140f455e692e1.tres"]
+
+[params]
+
+defaults=true

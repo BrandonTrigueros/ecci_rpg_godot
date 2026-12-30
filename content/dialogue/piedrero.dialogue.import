@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c72jbgggdw87x"
+path="res://.godot/imported/piedrero.dialogue-1fd3ea889405355a17eb20b36f093048.tres"
+
+[deps]
+
+source_file="res://content/dialogue/piedrero.dialogue"
+dest_files=["res://.godot/imported/piedrero.dialogue-1fd3ea889405355a17eb20b36f093048.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://c0y5sukf5sqjd"]
+
+[ext_resource type="Script" path="res://world/floor.gd" id="1"]
+[ext_resource type="Script" path="res://world/room.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_notices.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/menu_chou.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/counter_chou.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table1.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/chair.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table2.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/soda.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/coffee.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant1.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant4.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/props/bin.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="14"]
+[ext_resource type="Resource" path="res://content/people/chou.tres" id="15"]
+[ext_resource type="Script" path="res://world/portal.gd" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="17"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2, 1, 0.5)
+
+[node name="chou" type="Node3D"]
+script = ExtResource("1")
+title = "Calle de comidas"
+
+[node name="chou-room" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2")
+title = "Plaza Chou"
+size = Vector2i(22, 14)
+tile = "lab"
+always_visible = true
+
+[node name="wall_notices_1" parent="chou-room" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="menu" parent="chou-room" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0.4)
+
+[node name="counter" parent="chou-room" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 2.4)
+
+[node name="table-1" parent="chou-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 6.4)
+
+[node name="table-1-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.4, 0, 5.15)
+
+[node name="table-1-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7.65)
+
+[node name="table-2" parent="chou-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 10.8)
+
+[node name="table-2-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.4, 0, 9.55)
+
+[node name="table-2-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 12.05)
+
+[node name="table-3" parent="chou-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 6.4)
+
+[node name="table-3-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.6, 0, 5.15)
+
+[node name="table-3-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 7.65)
+
+[node name="table-4" parent="chou-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 10.8)
+
+[node name="table-4-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.6, 0, 9.55)
+
+[node name="table-4-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 12.05)
+
+[node name="east-table-1" parent="chou-room" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 6.4)
+
+[node name="east-table-1-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.4, 0, 5.15)
+
+[node name="east-table-1-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 7.65)
+
+[node name="east-table-2" parent="chou-room" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 10.8)
+
+[node name="east-table-2-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.4, 0, 9.55)
+
+[node name="east-table-2-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 12.05)
+
+[node name="east-table-3" parent="chou-room" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 6.4)
+
+[node name="east-table-3-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.6, 0, 5.15)
+
+[node name="east-table-3-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 7.65)
+
+[node name="east-table-4" parent="chou-room" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 10.8)
+
+[node name="east-table-4-n" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.6, 0, 9.55)
+
+[node name="east-table-4-s" parent="chou-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 12.05)
+
+[node name="soda-1" parent="chou-room" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0, 0.95)
+
+[node name="soda-2" parent="chou-room" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 0.95)
+
+[node name="coffee" parent="chou-room" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0.9)
+
+[node name="plant-1" parent="chou-room" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 13.2)
+
+[node name="plant-2" parent="chou-room" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0, 13.2)
+
+[node name="bin" parent="chou-room" instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 13.2)
+
+[node name="chou" parent="chou-room" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 1.4)
+person = ExtResource("15")
+facing = 0
+
+[node name="door" type="Area3D" parent="chou-room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 13.75)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("16")
+target_floor = "food"
+target_portal = "chou"
+arrive_facing = 3
+
+[node name="Zona" type="CollisionShape3D" parent="chou-room/door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s1")
+
+[node name="Llegada" type="Marker3D" parent="chou-room/door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.25)
+
+[node name="Puertas" type="Node3D" parent="."]
+
+[node name="salida" parent="Puertas" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 14)

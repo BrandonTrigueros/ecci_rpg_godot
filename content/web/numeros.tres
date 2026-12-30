@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://g07b53dmkvt"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Números y decimales"
+blocks = PackedStringArray("Un int guarda enteros; un float o un double, decimales.", "Si divides dos enteros, C tira los decimales: 7 / 2 vale 3. Basta con que uno de los dos sea decimal.", "$ int suma = 15;\nprintf(\"%.2f\\n\", suma / 2.0);   // 7.50", "%.2f redondea a dos decimales al imprimir. El valor de la variable no cambia.", "Para leer varios números en una sola instrucción, repite el formato y las direcciones.", "$ int x, y;\nscanf(\"%d %d\", &x, &y);")

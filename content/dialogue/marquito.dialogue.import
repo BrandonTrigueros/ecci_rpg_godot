@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwql27ybvkw5e"
+path="res://.godot/imported/marquito.dialogue-6d5deb1864befa98e5c874e4de667bc0.tres"
+
+[deps]
+
+source_file="res://content/dialogue/marquito.dialogue"
+dest_files=["res://.godot/imported/marquito.dialogue-6d5deb1864befa98e5c874e4de667bc0.tres"]
+
+[params]
+
+defaults=true

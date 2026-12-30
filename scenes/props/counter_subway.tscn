@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d10ho7nky077x"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/subway.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/counterSubway_5x1.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(5.1, 1.4, 0.96)
+
+[node name="CounterSubway" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.4
+prompt = "Pedir un sub"
+dialogue = ExtResource("2")
+cue = "inicio"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.02)
+shape = SubResource("s1")

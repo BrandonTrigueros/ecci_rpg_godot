@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://b2fsgchh7nu08"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Guía de la impresora"
+blocks = PackedStringArray("Primero detén la hoja cuando esté centrada. Después mantén la presión del rodillo dentro de la zona verde.", "Si la calidad es muy baja, la hoja se atasca y se pierde.", "La profesora recibe las tareas impresas en el Laboratorio 101. La calidad de la impresión vale 10 puntos de la nota.")

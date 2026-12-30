@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://be318rx0ccdea"]
+
+[ext_resource type="Theme" path="res://ui/computer_theme.tres" id="1"]
+[ext_resource type="Script" path="res://screens/computer/computer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/computer/wallpaper.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/computer/computer.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/computer/globe.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/computer/text.png" id="6"]
+
+[node name="Computer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+title = "Computadora"
+
+[node name="Monitor" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MonitorPanel"
+
+[node name="Screen" type="Control" parent="Monitor"]
+clip_contents = true
+
+[node name="Wallpaper" type="TextureRect" parent="Monitor/Screen"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Icons" type="VBoxContainer" parent="Monitor/Screen"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 128.0
+offset_bottom = 310.0
+theme_override_constants/separation = 8
+
+[node name="Files" type="Button" parent="Monitor/Screen/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(120, 92)
+theme_type_variation = &"DesktopButton"
+text = "Mis archivos"
+icon = ExtResource("4")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Browser" type="Button" parent="Monitor/Screen/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(120, 92)
+theme_type_variation = &"DesktopButton"
+text = "Navegador"
+icon = ExtResource("5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Notes" type="Button" parent="Monitor/Screen/Icons"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(120, 92)
+theme_type_variation = &"DesktopButton"
+text = "Notas"
+icon = ExtResource("6")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Area" type="Control" parent="Monitor/Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+mouse_filter = 2
+
+[node name="Menu" type="PanelContainer" parent="Monitor/Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -250.0
+offset_right = 270.0
+offset_bottom = -38.0
+grow_vertical = 0
+theme_type_variation = &"StartMenuPanel"
+
+[node name="Items" type="VBoxContainer" parent="Monitor/Screen/Menu"]
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Monitor/Screen/Menu/Items"]
+theme_type_variation = &"MenuHeadPanel"
+
+[node name="Name" type="Label" parent="Monitor/Screen/Menu/Items/Head"]
+theme_type_variation = &"WhiteLabel"
+text = "Estudiante ECCI"
+
+[node name="MenuFiles" type="Button" parent="Monitor/Screen/Menu/Items"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"MenuButtonXp"
+text = "Mis archivos"
+icon = ExtResource("4")
+alignment = 0
+expand_icon = true
+
+[node name="MenuBrowser" type="Button" parent="Monitor/Screen/Menu/Items"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"MenuButtonXp"
+text = "Navegador"
+icon = ExtResource("5")
+alignment = 0
+expand_icon = true
+
+[node name="MenuNotes" type="Button" parent="Monitor/Screen/Menu/Items"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"MenuButtonXp"
+text = "Notas"
+icon = ExtResource("6")
+alignment = 0
+expand_icon = true
+
+[node name="Off" type="Button" parent="Monitor/Screen/Menu/Items"]
+unique_name_in_owner = true
+theme_type_variation = &"OffButton"
+text = "Apagar"
+
+[node name="Bar" type="PanelContainer" parent="Monitor/Screen"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TaskBarPanel"
+
+[node name="Row" type="HBoxContainer" parent="Monitor/Screen/Bar"]
+theme_override_constants/separation = 6
+
+[node name="Start" type="Button" parent="Monitor/Screen/Bar/Row"]
+unique_name_in_owner = true
+theme_type_variation = &"StartButton"
+theme_override_font_sizes/font_size = 30
+text = "Inicio"
+
+[node name="Tasks" type="HBoxContainer" parent="Monitor/Screen/Bar/Row"]
+unique_name_in_owner = true
+texture_filter = 1
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Tray" type="PanelContainer" parent="Monitor/Screen/Bar/Row"]
+theme_type_variation = &"ClockPanel"
+
+[node name="Clock" type="Label" parent="Monitor/Screen/Bar/Row/Tray"]
+unique_name_in_owner = true
+theme_type_variation = &"WhiteLabel"

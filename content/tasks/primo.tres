@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://c20ne5bh6ct8q"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c6"]
+script = ExtResource("2")
+input = "13"
+output = "primo"
+
+[sub_resource type="Resource" id="c7"]
+script = ExtResource("2")
+input = "25"
+output = "no es primo"
+
+[sub_resource type="Resource" id="c8"]
+script = ExtResource("2")
+input = "91"
+output = "no es primo"
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+input = "7"
+output = "primo"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+input = "9"
+output = "no es primo"
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+input = "1"
+output = "no es primo"
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+input = "2"
+output = "primo"
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2")
+input = "97"
+output = "primo"
+
+[resource]
+script = ExtResource("1")
+title = "Numeros primos"
+file = "tareas/4_primo.c"
+reward = 900
+order = 4
+theory = "primos"
+skills = PackedStringArray("loops", "modulo", "decides")
+statement = "Lee un entero n (n >= 1).
+Imprime \"primo\" o \"no es primo\".
+Recuerda: 1 no es primo."
+starter = "/*
+ * Lee un entero n (n >= 1).
+ * Imprime \"primo\" o \"no es primo\".
+ * Recuerda: 1 no es primo.
+ */
+#include <stdio.h>
+
+int esPrimo(int n) {
+  // Devuelve 1 si n es primo y 0 si no
+  return 0;
+}
+
+int main() {
+  int n;
+  scanf(\"%d\", &n);
+
+  if (esPrimo(n)) printf(\"primo\\n\");
+  else printf(\"no es primo\\n\");
+
+  return 0;
+}
+"
+blocks = PackedStringArray("return 1;", "for (int i = 1; i <= n; i++) {", "if (n % i == 0) return 0;", "if (n < 2) return 0;", "}", "for (int i = 2; i * i <= n; i++) {", "if (n % 2 == 0) return 1;")
+tests = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4"), SubResource("c5")])
+review = Array[ExtResource("2")]([SubResource("c6"), SubResource("c7"), SubResource("c8")])

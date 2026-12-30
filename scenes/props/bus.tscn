@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c5d2lhfnug1v3"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/bus_8x2.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(7.63, 2.14, 2.06)
+
+[node name="Bus" type="StaticBody3D"]
+script = ExtResource("1")
+height = 2.14
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 1.07, 0)
+shape = SubResource("s1")

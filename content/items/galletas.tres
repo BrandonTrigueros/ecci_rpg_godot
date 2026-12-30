@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dgj2og7np8x8j"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/galletas.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Galletas"
+price = 650
+description = "Un poco más rápido por 75 s."
+icon = ExtResource("2")
+source = 1
+order = 10
+boost_speed = 1.15
+boost_seconds = 75

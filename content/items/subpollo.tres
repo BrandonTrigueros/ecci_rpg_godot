@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://760onsqvijwm"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/subpollo.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Sub de pollo"
+price = 2990
+description = "El sub del día. 110 s."
+icon = ExtResource("2")
+source = 4
+order = 19
+boost_speed = 1.35
+boost_seconds = 110

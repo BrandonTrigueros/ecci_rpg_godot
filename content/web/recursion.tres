@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://bdoxipbqkncb7"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Recursión"
+blocks = PackedStringArray("Una función recursiva se llama a sí misma con un problema más pequeño.", "Siempre necesita un caso base que responda sin llamarse. Sin él no termina nunca.", "Ejemplo: sumar los números de 1 a n es n más la suma de 1 a n - 1.", "$ int suma(int n) {\n  if (n == 0) return 0;\n  return n + suma(n - 1);\n}", "Para seguirla a mano, escribe suma(3) = 3 + suma(2) = 3 + 2 + suma(1)... hasta llegar al caso base.")

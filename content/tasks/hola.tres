@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://dn73whvgoy1wl"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+output = "Hola, ECCI!"
+
+[resource]
+script = ExtResource("1")
+title = "Hola, ECCI"
+file = "tareas/1_hola.c"
+reward = 300
+order = 1
+theory = "c"
+skills = PackedStringArray("prints")
+statement = "Imprime exactamente: Hola, ECCI!"
+starter = "/*
+ * Imprime exactamente: Hola, ECCI!
+ */
+#include <stdio.h>
+
+int main() {
+  // Escribe tu codigo aqui
+
+  return 0;
+}
+"
+blocks = PackedStringArray("printf(\"Hola, mundo!\\n\");", "printf(\"Hola, ECCI!\\n\");", "printf(Hola, ECCI!);")
+tests = Array[ExtResource("2")]([SubResource("c1")])

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://drern88animds"
+path="res://.godot/imported/rebelde.dialogue-4236eab5995b9c236473bbfcf249ed0b.tres"
+
+[deps]
+
+source_file="res://content/dialogue/rebelde.dialogue"
+dest_files=["res://.godot/imported/rebelde.dialogue-4236eab5995b9c236473bbfcf249ed0b.tres"]
+
+[params]
+
+defaults=true

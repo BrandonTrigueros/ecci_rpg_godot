@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://c57i45gj5e7ys"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+input = "3"
+output = "1
+2
+Fizz"
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+input = "10"
+output = "1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz"
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+input = "5"
+output = "1
+2
+Fizz
+4
+Buzz"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+input = "15"
+output = "1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz"
+
+[resource]
+script = ExtResource("1")
+title = "FizzBuzz"
+file = "tareas/3_fizzbuzz.c"
+reward = 700
+order = 3
+theory = "ciclos"
+skills = PackedStringArray("loops", "modulo", "decides")
+statement = "Lee n e imprime los numeros de 1 a n, uno por linea.
+Multiplos de 3: Fizz. Multiplos de 5: Buzz.
+Multiplos de ambos: FizzBuzz."
+starter = "/*
+ * Lee n e imprime los numeros de 1 a n, uno por linea.
+ * Multiplos de 3: Fizz. Multiplos de 5: Buzz.
+ * Multiplos de ambos: FizzBuzz.
+ */
+#include <stdio.h>
+
+int main() {
+  int n;
+  scanf(\"%d\", &n);
+
+  for (int i = 1; i <= n; i++) {
+    printf(\"%d\\n\", i);
+  }
+
+  return 0;
+}
+"
+blocks = PackedStringArray("else if (i % 3 == 0) printf(\"Fizz\\n\");", "if (i % 3 == 0) printf(\"Fizz\\n\");", "else printf(\"%d\\n\", i);", "if (i % 15 == 0) printf(\"FizzBuzz\\n\");", "else if (i % 5 == 0) printf(\"Buzz\\n\");", "else if (i % 15 == 0) printf(\"FizzBuzz\\n\");")
+tests = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2")])
+review = Array[ExtResource("2")]([SubResource("c3"), SubResource("c4")])

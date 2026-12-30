@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dy7wfwos4ovwr"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/diningTable1_2x2.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.72, 0.84, 1.72)
+
+[node name="DiningTable1" type="StaticBody3D"]
+script = ExtResource("1")
+height = 0.84
+prompt = "Mirar la mesa"
+dialogue = ExtResource("2")
+cue = "mesa"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("s1")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://djadhsvuxcmbp"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/energizante.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Energizante"
+price = 1100
+description = "Mucho más rápido por 30 s."
+icon = ExtResource("2")
+order = 1
+boost_speed = 1.75
+boost_seconds = 30

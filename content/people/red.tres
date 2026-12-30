@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Person" format=3 uid="uid://bpdbtr8ecsoes"]
+
+[ext_resource type="Script" path="res://world/person.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_red.png" id="2"]
+[ext_resource type="Resource" path="res://content/dialogue/red.dialogue" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "Dav"
+sheet = ExtResource("2")
+dialogue = ExtResource("3")
+playable = true
+walk = PackedInt32Array(0, 1, 2, 1)
+mouth = Vector3i(14, 13, 4)
+head_drop = PackedInt32Array()

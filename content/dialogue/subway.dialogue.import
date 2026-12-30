@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ce6330u3g8h5f"
+path="res://.godot/imported/subway.dialogue-fd1092cbc4d9e94b8a3b8074f1828ad2.tres"
+
+[deps]
+
+source_file="res://content/dialogue/subway.dialogue"
+dest_files=["res://.godot/imported/subway.dialogue-fd1092cbc4d9e94b8a3b8074f1828ad2.tres"]
+
+[params]
+
+defaults=true

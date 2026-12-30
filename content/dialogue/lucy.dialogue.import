@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bs1wevnpesh0d"
+path="res://.godot/imported/lucy.dialogue-8c64681d172f1473e5d247be6bd9ee35.tres"
+
+[deps]
+
+source_file="res://content/dialogue/lucy.dialogue"
+dest_files=["res://.godot/imported/lucy.dialogue-8c64681d172f1473e5d247be6bd9ee35.tres"]
+
+[params]
+
+defaults=true

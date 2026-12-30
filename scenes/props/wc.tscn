@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://crhald5kbnko3"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/wc_1x1.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.68, 0.8, 0.95)
+
+[node name="Wc" type="StaticBody3D"]
+script = ExtResource("1")
+height = 0.8
+prompt = "Usar el baño"
+dialogue = ExtResource("2")
+cue = "inodoro"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.015)
+shape = SubResource("s1")

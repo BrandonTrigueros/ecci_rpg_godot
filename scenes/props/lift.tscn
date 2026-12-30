@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c4kd2c03jhqbg"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/lift_3x3.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(3, 2.09, 0.34)
+
+[node name="Lift" type="StaticBody3D"]
+script = ExtResource("1")
+height = 2.09
+prompt = "Llamar al ascensor"
+dialogue = ExtResource("2")
+cue = "ascensor"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, 0, -0.23)
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.045, 0)
+shape = SubResource("s1")

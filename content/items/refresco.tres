@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cqtxmky7c0uiu"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/refresco.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Refresco de cola"
+price = 700
+description = "Más rápido por 30 s."
+icon = ExtResource("2")
+source = 1
+order = 6
+boost_speed = 1.3
+boost_seconds = 30

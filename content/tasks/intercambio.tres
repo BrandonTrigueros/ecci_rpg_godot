@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://ba3v4wv6d4kl7"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+input = "100 -5"
+output = "-5 100"
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+input = "1 2"
+output = "2 1"
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+input = "3 8"
+output = "8 3"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+input = "-1 0"
+output = "0 -1"
+
+[resource]
+script = ExtResource("1")
+title = "Punteros: intercambio"
+file = "tareas/6_punteros.c"
+reward = 1100
+order = 6
+theory = "punteros"
+skills = PackedStringArray("pointers")
+statement = "Completa intercambiar para que cambie los valores
+de dos variables usando punteros.
+Ejemplo: 3 8  ->  8 3"
+starter = "/*
+ * Completa intercambiar para que cambie los valores
+ * de dos variables usando punteros.
+ * Ejemplo: 3 8  ->  8 3
+ */
+#include <stdio.h>
+
+void intercambiar(int *a, int *b) {
+  // *a es el valor al que apunta a
+}
+
+int main() {
+  int x, y;
+  scanf(\"%d %d\", &x, &y);
+  intercambiar(&x, &y);
+  printf(\"%d %d\\n\", x, y);
+  return 0;
+}
+"
+blocks = PackedStringArray("*b = t;", "a = b;", "int t;", "*a = *b;", "*b = *a;", "t = *a;")
+tests = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2")])
+review = Array[ExtResource("2")]([SubResource("c3"), SubResource("c4")])

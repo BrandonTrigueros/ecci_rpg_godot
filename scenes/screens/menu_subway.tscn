@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cvsn08r17nxh"]
+
+[ext_resource type="Script" path="res://screens/shop/shop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/people/subway.tres" id="2"]
+[ext_resource type="Script" path="res://ui/portrait.gd" id="3"]
+
+[node name="MenuSubway" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+seller = ExtResource("2")
+source = 4
+greeting = "Bienvenido a Subway. ¿De qué lo quieres?"
+title = "Subway UCR"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = 16.0
+offset_right = -80.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 36
+
+[node name="Seller" type="VBoxContainer" parent="Row"]
+custom_minimum_size = Vector2(300, 0)
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Face" type="PanelContainer" parent="Row/Seller"]
+theme_type_variation = &"FacePanel"
+
+[node name="Portrait" type="Control" parent="Row/Seller/Face"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(288, 288)
+script = ExtResource("3")
+
+[node name="Speech" type="Label" parent="Row/Seller"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Wallet" type="Label" parent="Row/Seller"]
+unique_name_in_owner = true
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Row"]
+custom_minimum_size = Vector2(660, 0)
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Row/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Talking" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

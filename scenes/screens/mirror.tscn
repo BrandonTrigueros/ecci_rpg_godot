@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dugljs6omxggs"]
+
+[ext_resource type="Script" path="res://screens/mirror.gd" id="1"]
+
+[node name="Mirror" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+title = "Espejo"
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Glass" type="Control" parent="Column"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(420, 480)
+size_flags_horizontal = 4
+clip_contents = true
+mouse_default_cursor_shape = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Column"]
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Breathe" type="Button" parent="Column/Buttons"]
+unique_name_in_owner = true
+focus_mode = 0
+text = "Empañar"
+
+[node name="Abajo" type="Button" parent="Column/Buttons"]
+unique_name_in_owner = true
+focus_mode = 0
+text = "De frente"
+
+[node name="Izquierda" type="Button" parent="Column/Buttons"]
+unique_name_in_owner = true
+focus_mode = 0
+text = "Izquierda"
+
+[node name="Derecha" type="Button" parent="Column/Buttons"]
+unique_name_in_owner = true
+focus_mode = 0
+text = "Derecha"
+
+[node name="Hint" type="Label" parent="Column"]
+theme_type_variation = &"MutedLabel"
+text = "Empaña el espejo y dibuja con el dedo. Las flechas te giran."
+horizontal_alignment = 1

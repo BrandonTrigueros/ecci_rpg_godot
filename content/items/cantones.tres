@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://x3ajdxr2rd7n"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/cantones.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Arroz cantonés"
+price = 2600
+description = "Porción para dos. O para uno. 140 s."
+icon = ExtResource("2")
+source = 5
+order = 18
+boost_speed = 1.25
+boost_seconds = 140

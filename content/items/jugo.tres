@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cyi4rbhxwufiw"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/jugo.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Jugo de naranja"
+price = 750
+description = "Más rápido por 45 s."
+icon = ExtResource("2")
+source = 1
+order = 8
+boost_speed = 1.2
+boost_seconds = 45

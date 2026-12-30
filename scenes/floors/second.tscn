@@ -1,0 +1,1215 @@
+[gd_scene format=3 uid="uid://dv6n2v60wi3wx"]
+
+[ext_resource type="Script" path="res://world/floor.gd" id="1"]
+[ext_resource type="Script" path="res://world/room.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_window.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_notices.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_poster.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant1.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/sofa.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant4.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant2.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant5.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/bin.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/props/cooler.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant3.tscn" id="13"]
+[ext_resource type="Script" path="res://world/sign.gd" id="14"]
+[ext_resource type="Texture2D" path="res://assets/signs/shop.png" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="16"]
+[ext_resource type="Resource" path="res://content/people/rebelde.tres" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/props/stairs_down.tscn" id="18"]
+[ext_resource type="Script" path="res://world/portal.gd" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_board.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/props/teacher.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/props/desk.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/props/chair.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/props/robot.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/props/shop.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/props/counter.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/props/lost_shelf.tscn" id="27"]
+[ext_resource type="PackedScene" path="res://scenes/props/coffee.tscn" id="28"]
+[ext_resource type="PackedScene" path="res://scenes/props/soda.tscn" id="29"]
+[ext_resource type="Resource" path="res://content/people/vendedora.tres" id="30"]
+[ext_resource type="PackedScene" path="res://scenes/props/barrier.tscn" id="31"]
+[ext_resource type="PackedScene" path="res://scenes/props/cone.tscn" id="32"]
+[ext_resource type="PackedScene" path="res://scenes/props/bricks.tscn" id="33"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_crest.tscn" id="34"]
+[ext_resource type="PackedScene" path="res://scenes/props/pingpong.tscn" id="35"]
+[ext_resource type="PackedScene" path="res://scenes/props/foosball.tscn" id="36"]
+[ext_resource type="PackedScene" path="res://scenes/props/carpet.tscn" id="37"]
+[ext_resource type="PackedScene" path="res://scenes/props/retro_tv.tscn" id="38"]
+[ext_resource type="PackedScene" path="res://scenes/props/puff1.tscn" id="39"]
+[ext_resource type="PackedScene" path="res://scenes/props/puff2.tscn" id="40"]
+[ext_resource type="PackedScene" path="res://scenes/props/puff3.tscn" id="41"]
+[ext_resource type="PackedScene" path="res://scenes/props/bookcase.tscn" id="42"]
+[ext_resource type="PackedScene" path="res://scenes/props/study_table.tscn" id="43"]
+[ext_resource type="PackedScene" path="res://scenes/props/glass_wall.tscn" id="44"]
+[ext_resource type="PackedScene" path="res://scenes/props/kitchen_sink.tscn" id="45"]
+[ext_resource type="PackedScene" path="res://scenes/props/coffeemaker.tscn" id="46"]
+[ext_resource type="PackedScene" path="res://scenes/props/microwave.tscn" id="47"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table1.tscn" id="48"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table2.tscn" id="49"]
+[ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="50"]
+[ext_resource type="PackedScene" path="res://scenes/world/lift_door.tscn" id="51"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="52"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2.68, 1, 1.44)
+
+[node name="second" type="Node3D"]
+script = ExtResource("1")
+title = "Segundo piso"
+
+[node name="hall-second" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2")
+title = "Pasillo del segundo piso"
+size = Vector2i(82, 7)
+tile = "hall"
+always_visible = true
+
+[node name="wall_window_1" parent="hall-second" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="wall_window_2" parent="hall-second" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="wall_notices_1" parent="hall-second" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 0)
+
+[node name="wall_poster_1" parent="hall-second" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+
+[node name="wall_notices_2" parent="hall-second" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 0, 0)
+
+[node name="wall_window_3" parent="hall-second" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0, 0)
+
+[node name="wall_window_4" parent="hall-second" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 0)
+
+[node name="wall_window_5" parent="hall-second" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 0)
+
+[node name="plant-1" parent="hall-second" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0.75)
+
+[node name="sofa-1" parent="hall-second" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0.75)
+
+[node name="plant-2" parent="hall-second" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 0.75)
+
+[node name="plant-3" parent="hall-second" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 0.75)
+
+[node name="sofa-2" parent="hall-second" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, 0, 0.75)
+
+[node name="plant-4" parent="hall-second" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.4, 0, 0.75)
+
+[node name="bin" parent="hall-second" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 0.65)
+
+[node name="cooler" parent="hall-second" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 0, 0.65)
+
+[node name="plant-5" parent="hall-second" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.4, 0, 0.75)
+
+[node name="sofa-3" parent="hall-second" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 0, 0.75)
+
+[node name="sofa-4" parent="hall-second" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 0.75)
+
+[node name="plant-6" parent="hall-second" instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.4, 0, 0.75)
+
+[node name="plant-7" parent="hall-second" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.9, 0, 0.75)
+
+[node name="plant-8" parent="hall-second" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 6.3)
+
+[node name="plant-9" parent="hall-second" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 0, 6.3)
+
+[node name="plant-10" parent="hall-second" instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 6.3)
+
+[node name="plant-11" parent="hall-second" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 6.3)
+
+[node name="letrero-aula-grande" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 1.35, 0.24)
+script = ExtResource("14")
+text = "Aula grande"
+
+[node name="letrero-aula-2" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.15, 1.35, 0.24)
+script = ExtResource("14")
+text = "AULA"
+color = Color(0.5412, 0.2627, 0.2745, 1)
+
+[node name="letrero-aula-3" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.95, 1.35, 0.24)
+script = ExtResource("14")
+text = "AULA"
+color = Color(0.5412, 0.2627, 0.2745, 1)
+
+[node name="letrero-aula-4" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.15, 1.35, 0.24)
+script = ExtResource("14")
+text = "AULA"
+color = Color(0.5412, 0.2627, 0.2745, 1)
+
+[node name="letrero-aula-1" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.35, 7.24)
+script = ExtResource("14")
+text = "AULA"
+color = Color(0.5412, 0.2627, 0.2745, 1)
+
+[node name="letrero-down" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 1.35, 7.24)
+script = ExtResource("14")
+text = "P1 ↓"
+
+[node name="letrero-shop" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.15, 1.35, 7.24)
+script = ExtResource("14")
+text = ""
+image = ExtResource("15")
+
+[node name="letrero-library" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.75, 1.35, 7.24)
+script = ExtResource("14")
+text = "BIBLIOTECA"
+
+[node name="letrero-asocia" type="MeshInstance3D" parent="hall-second"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1.35, 0.24)
+script = ExtResource("14")
+text = "Asocia"
+
+[node name="rebelde" parent="hall-second" instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 5.4)
+person = ExtResource("17")
+facing = 1
+
+[node name="stairwell" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
+script = ExtResource("2")
+title = "Escaleras"
+size = Vector2i(7, 9)
+tile = "hall"
+always_visible = true
+
+[node name="landing" parent="stairwell" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 6)
+
+[node name="plant" parent="stairwell" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 8.2)
+
+[node name="stairs-down" type="Area3D" parent="stairwell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 7.12)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("19")
+target_floor = "first"
+target_portal = "stairs-up"
+arrive_facing = 3
+
+[node name="Zona" type="CollisionShape3D" parent="stairwell/stairs-down"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s1")
+
+[node name="Llegada" type="Marker3D" parent="stairwell/stairs-down"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.72)
+
+[node name="lift" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -4)
+script = ExtResource("2")
+title = "Ascensor"
+size = Vector2i(5, 4)
+tile = "hall"
+always_visible = true
+closed = true
+
+[node name="aula-grande-entry" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+script = ExtResource("2")
+title = "Aula grande"
+size = Vector2i(7, 9)
+tile = "classroom"
+
+[node name="wall_window_1" parent="aula-grande-entry" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_window_2" parent="aula-grande-entry" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="plant" parent="aula-grande-entry" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 0.75)
+
+[node name="sofa" parent="aula-grande-entry" instance=ExtResource("7")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.2, 0, 4.4)
+
+[node name="bin" parent="aula-grande-entry" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, 8.2)
+
+[node name="aula-grande" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -9)
+script = ExtResource("2")
+title = "Aula grande"
+size = Vector2i(17, 16)
+tile = "classroom"
+
+[node name="wall_window_1" parent="aula-grande" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="wall_board_1" parent="aula-grande" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="wall_window_2" parent="aula-grande" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
+
+[node name="teacher-desk" parent="aula-grande" instance=ExtResource("21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 2.2)
+
+[node name="desk-1-1" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4.6)
+
+[node name="chair-1-1" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 5.42)
+
+[node name="desk-1-2" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4.6)
+
+[node name="chair-1-2" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 5.42)
+
+[node name="desk-1-3" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4.6)
+
+[node name="chair-1-3" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 5.42)
+
+[node name="desk-1-4" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 4.6)
+
+[node name="chair-1-4" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 5.42)
+
+[node name="desk-1-5" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 4.6)
+
+[node name="chair-1-5" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 5.42)
+
+[node name="desk-1-6" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 4.6)
+
+[node name="chair-1-6" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 5.42)
+
+[node name="desk-2-1" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 7)
+
+[node name="chair-2-1" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 7.82)
+
+[node name="desk-2-2" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7)
+
+[node name="chair-2-2" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7.82)
+
+[node name="desk-2-3" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 7)
+
+[node name="chair-2-3" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 7.82)
+
+[node name="desk-2-4" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 7)
+
+[node name="chair-2-4" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 7.82)
+
+[node name="desk-2-5" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 7)
+
+[node name="chair-2-5" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 7.82)
+
+[node name="desk-2-6" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 7)
+
+[node name="chair-2-6" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 7.82)
+
+[node name="desk-3-1" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 9.4)
+
+[node name="chair-3-1" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 10.22)
+
+[node name="desk-3-2" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 9.4)
+
+[node name="chair-3-2" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 10.22)
+
+[node name="desk-3-3" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 9.4)
+
+[node name="chair-3-3" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 10.22)
+
+[node name="desk-3-4" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 9.4)
+
+[node name="chair-3-4" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 10.22)
+
+[node name="desk-3-5" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 9.4)
+
+[node name="chair-3-5" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 10.22)
+
+[node name="desk-3-6" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 9.4)
+
+[node name="chair-3-6" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 10.22)
+
+[node name="desk-4-1" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 11.8)
+
+[node name="chair-4-1" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 12.62)
+
+[node name="desk-4-2" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 11.8)
+
+[node name="chair-4-2" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 12.62)
+
+[node name="desk-4-3" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 11.8)
+
+[node name="chair-4-3" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 12.62)
+
+[node name="desk-4-4" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 11.8)
+
+[node name="chair-4-4" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 12.62)
+
+[node name="desk-4-5" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 11.8)
+
+[node name="chair-4-5" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 12.62)
+
+[node name="desk-4-6" parent="aula-grande" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 11.8)
+
+[node name="chair-4-6" parent="aula-grande" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 12.62)
+
+[node name="plant-west" parent="aula-grande" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 15.2)
+
+[node name="plant-east" parent="aula-grande" instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 15.2)
+
+[node name="aula-1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 7)
+script = ExtResource("2")
+title = "Aula sur"
+size = Vector2i(14, 9)
+tile = "classroom"
+
+[node name="wall_window_1" parent="aula-1" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_board_1" parent="aula-1" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="teacher-desk" parent="aula-1" instance=ExtResource("21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 0, 2.2)
+
+[node name="desk-1-1" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4)
+
+[node name="chair-1-1" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4.82)
+
+[node name="desk-1-2" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4)
+
+[node name="chair-1-2" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4.82)
+
+[node name="desk-1-3" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4)
+
+[node name="chair-1-3" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4.82)
+
+[node name="desk-1-4" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4)
+
+[node name="chair-1-4" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4.82)
+
+[node name="desk-1-5" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4)
+
+[node name="chair-1-5" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4.82)
+
+[node name="desk-1-6" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4)
+
+[node name="chair-1-6" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4.82)
+
+[node name="desk-2-1" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 6.3)
+
+[node name="chair-2-1" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 7.12)
+
+[node name="desk-2-2" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 6.3)
+
+[node name="chair-2-2" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7.12)
+
+[node name="desk-2-3" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 6.3)
+
+[node name="chair-2-3" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 7.12)
+
+[node name="desk-2-4" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 6.3)
+
+[node name="chair-2-4" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 7.12)
+
+[node name="desk-2-5" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 6.3)
+
+[node name="chair-2-5" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 7.12)
+
+[node name="desk-2-6" parent="aula-1" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 6.3)
+
+[node name="chair-2-6" parent="aula-1" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 7.12)
+
+[node name="plant" parent="aula-1" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0.75)
+
+[node name="aula-2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -9)
+script = ExtResource("2")
+title = "Aula norte 1"
+size = Vector2i(14, 9)
+tile = "classroom"
+
+[node name="wall_window_1" parent="aula-2" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_board_1" parent="aula-2" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="wall_window_2" parent="aula-2" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="teacher-desk" parent="aula-2" instance=ExtResource("21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7, 0, 2.2)
+
+[node name="desk-1-1" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4)
+
+[node name="chair-1-1" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4.82)
+
+[node name="desk-1-2" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4)
+
+[node name="chair-1-2" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4.82)
+
+[node name="desk-1-3" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4)
+
+[node name="chair-1-3" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4.82)
+
+[node name="desk-1-4" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4)
+
+[node name="chair-1-4" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4.82)
+
+[node name="desk-1-5" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4)
+
+[node name="chair-1-5" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4.82)
+
+[node name="desk-1-6" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4)
+
+[node name="chair-1-6" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4.82)
+
+[node name="desk-2-1" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 6.3)
+
+[node name="chair-2-1" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 7.12)
+
+[node name="desk-2-2" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 6.3)
+
+[node name="chair-2-2" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7.12)
+
+[node name="desk-2-3" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 6.3)
+
+[node name="chair-2-3" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 7.12)
+
+[node name="desk-2-4" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 6.3)
+
+[node name="chair-2-4" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 7.12)
+
+[node name="desk-2-5" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 6.3)
+
+[node name="chair-2-5" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 7.12)
+
+[node name="desk-2-6" parent="aula-2" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 6.3)
+
+[node name="chair-2-6" parent="aula-2" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 7.12)
+
+[node name="plant" parent="aula-2" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 8.2)
+
+[node name="aula-3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -9)
+script = ExtResource("2")
+title = "Aula norte 2"
+size = Vector2i(14, 9)
+tile = "classroom"
+
+[node name="wall_window_1" parent="aula-3" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_board_1" parent="aula-3" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="wall_window_2" parent="aula-3" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="teacher-desk" parent="aula-3" instance=ExtResource("21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7, 0, 2.2)
+
+[node name="desk-1-1" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4)
+
+[node name="chair-1-1" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4.82)
+
+[node name="desk-1-2" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4)
+
+[node name="chair-1-2" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4.82)
+
+[node name="desk-1-3" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4)
+
+[node name="chair-1-3" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4.82)
+
+[node name="desk-1-4" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4)
+
+[node name="chair-1-4" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4.82)
+
+[node name="desk-1-5" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4)
+
+[node name="chair-1-5" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4.82)
+
+[node name="desk-1-6" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4)
+
+[node name="chair-1-6" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4.82)
+
+[node name="desk-2-1" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 6.3)
+
+[node name="chair-2-1" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 7.12)
+
+[node name="desk-2-2" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 6.3)
+
+[node name="chair-2-2" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7.12)
+
+[node name="desk-2-3" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 6.3)
+
+[node name="chair-2-3" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 7.12)
+
+[node name="desk-2-4" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 6.3)
+
+[node name="chair-2-4" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 7.12)
+
+[node name="desk-2-5" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 6.3)
+
+[node name="chair-2-5" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 7.12)
+
+[node name="desk-2-6" parent="aula-3" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 6.3)
+
+[node name="chair-2-6" parent="aula-3" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 7.12)
+
+[node name="robot" parent="aula-3" instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 8.2)
+
+[node name="aula-4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -9)
+script = ExtResource("2")
+title = "Aula norte 3"
+size = Vector2i(14, 9)
+tile = "classroom"
+
+[node name="wall_window_1" parent="aula-4" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_board_1" parent="aula-4" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="wall_window_2" parent="aula-4" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="teacher-desk" parent="aula-4" instance=ExtResource("21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7, 0, 2.2)
+
+[node name="desk-1-1" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4)
+
+[node name="chair-1-1" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 4.82)
+
+[node name="desk-1-2" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4)
+
+[node name="chair-1-2" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 4.82)
+
+[node name="desk-1-3" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4)
+
+[node name="chair-1-3" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4.82)
+
+[node name="desk-1-4" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4)
+
+[node name="chair-1-4" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4.82)
+
+[node name="desk-1-5" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4)
+
+[node name="chair-1-5" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4.82)
+
+[node name="desk-1-6" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4)
+
+[node name="chair-1-6" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4.82)
+
+[node name="desk-2-1" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 6.3)
+
+[node name="chair-2-1" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 7.12)
+
+[node name="desk-2-2" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 6.3)
+
+[node name="chair-2-2" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 7.12)
+
+[node name="desk-2-3" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 6.3)
+
+[node name="chair-2-3" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 7.12)
+
+[node name="desk-2-4" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 6.3)
+
+[node name="chair-2-4" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 7.12)
+
+[node name="desk-2-5" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 6.3)
+
+[node name="chair-2-5" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 7.12)
+
+[node name="desk-2-6" parent="aula-4" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 6.3)
+
+[node name="chair-2-6" parent="aula-4" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 7.12)
+
+[node name="plant" parent="aula-4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 8.2)
+
+[node name="shop" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 7)
+script = ExtResource("2")
+title = "Tienda"
+size = Vector2i(12, 7)
+tile = "wood"
+
+[node name="shelf" parent="shop" instance=ExtResource("25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34, 0, 1.1)
+
+[node name="counter" parent="shop" instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34, 0, 3.3)
+
+[node name="lost-1" parent="shop" instance=ExtResource("27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.81, 0, 0.65)
+
+[node name="lost-2" parent="shop" instance=ExtResource("27")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.35, 0, 2.7)
+
+[node name="lost-3" parent="shop" instance=ExtResource("27")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.35, 0, 4.7)
+
+[node name="coffee" parent="shop" instance=ExtResource("28")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.85, 0, 3.2)
+
+[node name="soda" parent="shop" instance=ExtResource("29")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.85, 0, 4.8)
+
+[node name="bin" parent="shop" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 6.2)
+
+[node name="plant" parent="shop" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 6.2)
+
+[node name="vendedora" parent="shop" instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34, 0, 2.35)
+person = ExtResource("30")
+facing = 0
+
+[node name="construction" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, -21)
+script = ExtResource("2")
+title = "Bloqueado: en construcción"
+size = Vector2i(7, 21)
+tile = "plaza"
+always_visible = true
+closed = true
+
+[node name="barrier" parent="construction" instance=ExtResource("31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 20.5)
+
+[node name="cone-1" parent="construction" instance=ExtResource("32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 19.4)
+
+[node name="cone-2" parent="construction" instance=ExtResource("32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, 19.2)
+
+[node name="cone-3" parent="construction" instance=ExtResource("32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 16.4)
+
+[node name="bricks-1" parent="construction" instance=ExtResource("33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 17.4)
+
+[node name="bricks-2" parent="construction" instance=ExtResource("33")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.4, 0, 14.6)
+
+[node name="barrier-2" parent="construction" instance=ExtResource("31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 12.5)
+
+[node name="asocia" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 0, -5)
+script = ExtResource("2")
+title = "Asociación de estudiantes"
+size = Vector2i(14, 12)
+tile = "study"
+
+[node name="wall_notices_1" parent="asocia" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="wall_crest_1" parent="asocia" instance=ExtResource("34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 0)
+
+[node name="wall_poster_1" parent="asocia" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
+
+[node name="sofa" parent="asocia" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0.75)
+
+[node name="pingpong" parent="asocia" instance=ExtResource("35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 4.4)
+
+[node name="foosball" parent="asocia" instance=ExtResource("36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 8.6)
+
+[node name="carpet" parent="asocia" instance=ExtResource("37")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 3)
+
+[node name="tv" parent="asocia" instance=ExtResource("38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 0.75)
+
+[node name="puff-1" parent="asocia" instance=ExtResource("39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 2.9)
+
+[node name="puff-2" parent="asocia" instance=ExtResource("40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 3.5)
+
+[node name="puff-3" parent="asocia" instance=ExtResource("41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 2.9)
+
+[node name="puff-4" parent="asocia" instance=ExtResource("40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 4.3)
+
+[node name="puff-5" parent="asocia" instance=ExtResource("39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 4.4)
+
+[node name="plant" parent="asocia" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 0.75)
+
+[node name="letrero-comedor" type="MeshInstance3D" parent="asocia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.35, 0.24)
+script = ExtResource("14")
+text = "Comedor"
+
+[node name="library" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 7)
+script = ExtResource("2")
+title = "Biblioteca de la asocia"
+size = Vector2i(26, 8)
+tile = "study"
+
+[node name="bookcase-2" parent="library" instance=ExtResource("42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 1.15)
+
+[node name="bookcase-3" parent="library" instance=ExtResource("42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 1.15)
+
+[node name="bookcase-4" parent="library" instance=ExtResource("42")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.15, 0, 4)
+
+[node name="bookcase-5" parent="library" instance=ExtResource("42")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.15, 0, 6.1)
+
+[node name="table-1" parent="library" instance=ExtResource("43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 5)
+
+[node name="table-1-n1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.2, 0, 3.78)
+
+[node name="table-1-s1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 6.22)
+
+[node name="table-1-n2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.4, 0, 3.78)
+
+[node name="table-1-s2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 6.22)
+
+[node name="table-1-n3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.6, 0, 3.78)
+
+[node name="table-1-s3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6.22)
+
+[node name="table-2" parent="library" instance=ExtResource("43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 5)
+
+[node name="table-2-n1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.4, 0, 3.78)
+
+[node name="table-2-s1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, 6.22)
+
+[node name="table-2-n2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.6, 0, 3.78)
+
+[node name="table-2-s2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 6.22)
+
+[node name="table-2-n3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.8, 0, 3.78)
+
+[node name="table-2-s3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, 6.22)
+
+[node name="desk-1-1" parent="library" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 3.4)
+
+[node name="chair-1-1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 4.22)
+
+[node name="desk-1-2" parent="library" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0, 3.4)
+
+[node name="chair-1-2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0, 4.22)
+
+[node name="desk-1-3" parent="library" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 3.4)
+
+[node name="chair-1-3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 4.22)
+
+[node name="desk-2-1" parent="library" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 5.8)
+
+[node name="chair-2-1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 6.62)
+
+[node name="desk-2-2" parent="library" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0, 5.8)
+
+[node name="chair-2-2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0, 6.62)
+
+[node name="desk-2-3" parent="library" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 5.8)
+
+[node name="chair-2-3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 6.62)
+
+[node name="table-3" parent="library" instance=ExtResource("43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.2, 0, 5)
+
+[node name="table-3-n1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, 3.78)
+
+[node name="table-3-s1" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 6.22)
+
+[node name="table-3-n2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.2, 0, 3.78)
+
+[node name="table-3-s2" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.2, 0, 6.22)
+
+[node name="table-3-n3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24.4, 0, 3.78)
+
+[node name="table-3-s3" parent="library" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, 0, 6.22)
+
+[node name="glass-west" parent="library" instance=ExtResource("44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0, 0.6)
+
+[node name="glass-east" parent="library" instance=ExtResource("44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.7, 0, 0.6)
+
+[node name="glassWall" parent="library" instance=ExtResource("44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0, 0.6)
+
+[node name="glassWall-1" parent="library" instance=ExtResource("44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 0, 0.6)
+
+[node name="comedor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 0, -17)
+script = ExtResource("2")
+title = "Comedor de la asocia"
+size = Vector2i(14, 12)
+tile = "bathroom"
+
+[node name="wall_window_1" parent="comedor" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_window_2" parent="comedor" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="wall_window_3" parent="comedor" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="sink" parent="comedor" instance=ExtResource("45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0.7)
+
+[node name="coffeemaker" parent="comedor" instance=ExtResource("46")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 0.7)
+
+[node name="microwave" parent="comedor" instance=ExtResource("47")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 0.7)
+
+[node name="bin" parent="comedor" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0.65)
+
+[node name="cooler" parent="comedor" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 0.65)
+
+[node name="sofa" parent="comedor" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0.75)
+
+[node name="plant-1" parent="comedor" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 0.75)
+
+[node name="table-1" parent="comedor" instance=ExtResource("48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 4.6)
+
+[node name="table-1-n" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.8, 0, 3.35)
+
+[node name="table-1-s" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 5.85)
+
+[node name="table-1-w" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.55, 0, 4.6)
+
+[node name="table-1-e" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.05, 0, 4.6)
+
+[node name="table-2" parent="comedor" instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 4.6)
+
+[node name="table-2-n" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7, 0, 3.35)
+
+[node name="table-2-s" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 5.85)
+
+[node name="table-2-w" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.75, 0, 4.6)
+
+[node name="table-2-e" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.25, 0, 4.6)
+
+[node name="table-3" parent="comedor" instance=ExtResource("48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 4.6)
+
+[node name="table-3-n" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.2, 0, 3.35)
+
+[node name="table-3-s" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 5.85)
+
+[node name="table-3-w" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.95, 0, 4.6)
+
+[node name="table-3-e" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.45, 0, 4.6)
+
+[node name="table-4" parent="comedor" instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 8.9)
+
+[node name="table-4-n" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.8, 0, 7.65)
+
+[node name="table-4-s" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 10.15)
+
+[node name="table-4-w" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.55, 0, 8.9)
+
+[node name="table-4-e" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.05, 0, 8.9)
+
+[node name="table-5" parent="comedor" instance=ExtResource("48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 8.9)
+
+[node name="table-5-n" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.2, 0, 7.65)
+
+[node name="table-5-s" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 10.15)
+
+[node name="table-5-w" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.95, 0, 8.9)
+
+[node name="table-5-e" parent="comedor" instance=ExtResource("23")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.45, 0, 8.9)
+
+[node name="Puertas" type="Node3D" parent="."]
+
+[node name="hall-stairwell" parent="Puertas" instance=ExtResource("50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 7)
+width = 3
+
+[node name="hall-lift" parent="Puertas" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 0)
+
+[node name="hall-aula-grande" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="aula-grande-inner" parent="Puertas" instance=ExtResource("50")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -4.5)
+width = 9
+
+[node name="hall-aula-1" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 7)
+
+[node name="hall-aula-2" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 0)
+
+[node name="hall-aula-3" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0, 0)
+
+[node name="hall-aula-4" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 0)
+
+[node name="hall-shop" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, 7)
+
+[node name="hall-construction" parent="Puertas" instance=ExtResource("50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.5, 0, 0)
+width = 3
+
+[node name="hall-library" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 7)
+
+[node name="hall-asocia" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 82, 0, 4)
+
+[node name="asocia-library" parent="Puertas" instance=ExtResource("50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 7)
+width = 14
+
+[node name="asocia-comedor" parent="Puertas" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -5)

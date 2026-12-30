@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Person" format=3 uid="uid://bt57ogn1wlg7g"]
+
+[ext_resource type="Script" path="res://world/person.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ped_2.png" id="2"]
+[ext_resource type="Resource" path="res://content/dialogue/ped2.dialogue" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "Estudiante de Artes"
+sheet = ExtResource("2")
+dialogue = ExtResource("3")
+walk = PackedInt32Array(0, 1, 2, 1)
+mouth = Vector3i(14, 13, 4)
+head_drop = PackedInt32Array()

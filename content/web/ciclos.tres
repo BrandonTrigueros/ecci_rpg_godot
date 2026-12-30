@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://i1e4mlhc24c1"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Ciclos y decisiones"
+blocks = PackedStringArray("for repite un bloque llevando la cuenta: inicio, condición para seguir y paso.", "$ for (int i = 1; i <= 3; i++) {\n  printf(\"vuelta %d\\n\", i);\n}", "a % b es el residuo de dividir a entre b. Si da 0, a es múltiplo de b.", "if, else if y else se prueban de arriba hacia abajo y solo se ejecuta el primero que se cumpla.", "$ if (n % 14 == 0) printf(\"de 2 y de 7\\n\");\nelse if (n % 2 == 0) printf(\"solo de 2\\n\");\nelse printf(\"%d\\n\", n);", "Por eso el caso más exigente va primero: si lo pones al final, otro se le adelanta.")

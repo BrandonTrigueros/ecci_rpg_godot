@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://c7cbs1j7ra3h1"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Manual rápido de C"
+blocks = PackedStringArray("Todo programa empieza en main y termina con return 0.", "$ #include <stdio.h>\n\nint main() {\n  printf(\"Hola\\n\");\n  return 0;\n}", "Leer un entero: scanf necesita la dirección de la variable, por eso lleva &.", "$ int n;\nscanf(\"%d\", &n);", "Formatos de printf: %d entero, %.2f decimal con dos cifras, %c carácter, %s texto.", "División: entre enteros se descarta la parte decimal. Divide entre 2.0 para conservarla.", "$ printf(\"%.2f\\n\", (7 + 8) / 2.0);", "Repetir con for y decidir con if. El operador % da el residuo.", "$ for (int i = 1; i <= 10; i++) {\n  if (i % 2 == 0) printf(\"%d es par\\n\", i);\n}", "Recursión: una función que se llama a sí misma necesita un caso base que la detenga.", "> numeros.ecci", "> ciclos.ecci")

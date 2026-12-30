@@ -1,0 +1,17 @@
+~ inicio
+Lucy: ¡Buenas! ¿Vas a pedir?
+- Ver el menú
+	do Game.open_screen("menu_lucy")
+- Conversar
+	=> {{Game.next("charla")}}
+- Nada, gracias
+=> END
+
+~ charla_1
+Lucy: ¡Bienvenido al Jardín, mi amor!
+Lucy: El pinto sale desde las siete. El chifrijo, hasta que se acabe el chicharrón.
+=> END
+
+~ charla_2
+Lucy: El tren pasa por ahí enfrente. Mire a los dos lados.
+=> END

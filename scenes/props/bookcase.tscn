@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://fe5yrp4yiki5"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/bookcase_2x2.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.98, 1.97, 1.69)
+
+[node name="Bookcase" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.97
+prompt = "Revisar los libros"
+dialogue = ExtResource("2")
+cue = "libros"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, -0.055)
+shape = SubResource("s1")

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://cbrjf6bt45y5e"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Ordenamiento burbuja"
+blocks = PackedStringArray("Compara cada elemento con su vecino y, si están al revés, intercámbialos. En cada pasada el mayor sube hasta el final.", "5 1 4 -> 1 5 4 -> 1 4 5: una pasada deja el 5 en su sitio.", "Con n elementos bastan n pasadas: necesitas un ciclo dentro de otro.", "Cuidado con el borde: si comparas v[j] con v[j + 1], j solo puede llegar a n - 2.", "Para intercambiar hace falta una variable auxiliar que guarde uno de los dos valores.", "> punteros.ecci")

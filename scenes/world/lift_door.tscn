@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cydaqgjfwoyvf"]
+
+[ext_resource type="Script" path="res://world/doorway.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/props/lift.tscn" id="2"]
+
+[node name="Ascensor" type="Node3D"]
+script = ExtResource("1")
+width = 3
+has_door = true
+
+[node name="Puerta" parent="." instance=ExtResource("2")]

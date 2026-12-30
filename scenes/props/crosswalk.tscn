@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cytjmyk7cevgt"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/crosswalk_4x7.glb" id="2"]
+
+[node name="Crosswalk" type="StaticBody3D"]
+script = ExtResource("1")
+height = 0.01
+
+[node name="Modelo" parent="." instance=ExtResource("2")]

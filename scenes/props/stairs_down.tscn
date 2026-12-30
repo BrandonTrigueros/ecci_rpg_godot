@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dhcgwvpcdd4uy"]
+
+[ext_resource type="Script" path="res://world/stairs.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/stairsDown_3x4.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.16, 0.84, 4)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.16, 0.84, 4)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(2.68, 0.84, 0.16)
+
+[node name="StairsDown" type="StaticBody3D"]
+script = ExtResource("1")
+area = Rect2(-1.34, -2, 2.68, 4)
+rise = Vector2(0, -2.13)
+hole = Rect2(-1.42, -1.95, 2.84, 3.87)
+height = 0.84
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0.42, 0)
+shape = SubResource("s1")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 0.42, 0)
+shape = SubResource("s2")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 1.92)
+shape = SubResource("s3")

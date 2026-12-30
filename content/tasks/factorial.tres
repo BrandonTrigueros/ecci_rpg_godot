@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://sh30pt0pps05"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+input = "1"
+output = "1"
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2")
+input = "7"
+output = "5040"
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+input = "5"
+output = "120"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+input = "0"
+output = "1"
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+input = "10"
+output = "3628800"
+
+[resource]
+script = ExtResource("1")
+title = "Factorial recursivo"
+file = "tareas/5_factorial.c"
+reward = 900
+order = 5
+theory = "recursion"
+skills = PackedStringArray("recursion", "decides")
+statement = "Completa la funcion recursiva factorial.
+0! = 1   y   n! = n * (n-1)!"
+starter = "/*
+ * Completa la funcion recursiva factorial.
+ * 0! = 1   y   n! = n * (n-1)!
+ */
+#include <stdio.h>
+
+int factorial(int n) {
+  // Caso base y caso recursivo
+  return 0;
+}
+
+int main() {
+  int n;
+  scanf(\"%d\", &n);
+  printf(\"%d\\n\", factorial(n));
+  return 0;
+}
+"
+blocks = PackedStringArray("return n * (n - 1);", "if (n == 0) return 1;", "return n * factorial(n - 1);", "if (n == 0) return 0;")
+tests = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3")])
+review = Array[ExtResource("2")]([SubResource("c4"), SubResource("c5")])

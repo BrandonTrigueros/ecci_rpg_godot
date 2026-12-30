@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://325t5cilvx87"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/chouFront_16x6.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(16.4, 5.6, 4.1)
+
+[node name="ChouFront" type="StaticBody3D"]
+script = ExtResource("1")
+height = 5.6
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -0.95)
+shape = SubResource("s1")

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dgks6r7lgbqm8"
+path="res://.godot/imported/vendedora.dialogue-a0f38fb1a8d207c9fdcec49263a6a88c.tres"
+
+[deps]
+
+source_file="res://content/dialogue/vendedora.dialogue"
+dest_files=["res://.godot/imported/vendedora.dialogue-a0f38fb1a8d207c9fdcec49263a6a88c.tres"]
+
+[params]
+
+defaults=true

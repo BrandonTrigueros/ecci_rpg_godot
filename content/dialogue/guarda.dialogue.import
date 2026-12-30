@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://huqsqtogomky"
+path="res://.godot/imported/guarda.dialogue-1eb9d254c2aeeb0780dd2509a581e4ee.tres"
+
+[deps]
+
+source_file="res://content/dialogue/guarda.dialogue"
+dest_files=["res://.godot/imported/guarda.dialogue-1eb9d254c2aeeb0780dd2509a581e4ee.tres"]
+
+[params]
+
+defaults=true

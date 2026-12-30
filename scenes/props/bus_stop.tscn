@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://l4ky8hnf0qxj"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/busStop_5x2.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(4.8, 2.57, 1.8)
+
+[node name="BusStop" type="StaticBody3D"]
+script = ExtResource("1")
+height = 2.57
+prompt = "Esperar el bus interno"
+dialogue = ExtResource("2")
+cue = "bus"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.285, 0)
+shape = SubResource("s1")

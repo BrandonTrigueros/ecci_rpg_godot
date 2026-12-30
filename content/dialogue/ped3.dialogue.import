@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dd0gk7d5owlib"
+path="res://.godot/imported/ped3.dialogue-26837fa9b7cc068948f029db9dc663ac.tres"
+
+[deps]
+
+source_file="res://content/dialogue/ped3.dialogue"
+dest_files=["res://.godot/imported/ped3.dialogue-26837fa9b7cc068948f029db9dc663ac.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,527 @@
+[gd_scene format=3 uid="uid://b3ldy0tso7n3i"]
+
+[ext_resource type="Script" path="res://world/floor.gd" id="1"]
+[ext_resource type="Script" path="res://world/room.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/lucy_front.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/streetlight.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="6"]
+[ext_resource type="Resource" path="res://content/people/ped5.tres" id="7"]
+[ext_resource type="Resource" path="res://content/people/ped2.tres" id="8"]
+[ext_resource type="Script" path="res://world/portal.gd" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/subway_front.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/copias_front.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/props/fitos_front.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/props/chou_front.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/props/bus_stop.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/props/bin.tscn" id="15"]
+[ext_resource type="Resource" path="res://content/people/ped1.tres" id="16"]
+[ext_resource type="Resource" path="res://content/people/piedrero.tres" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/props/track.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/props/lane_mark.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/props/crosswalk.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table2.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table1.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/props/hedge.tscn" id="23"]
+[ext_resource type="Resource" path="res://content/people/ped3.tres" id="24"]
+[ext_resource type="Resource" path="res://content/people/ped4.tres" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="26"]
+[ext_resource type="Script" path="res://world/traffic.gd" id="27"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(2.2, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(4.8, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="s4"]
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(0.2, 2, 22)
+
+[sub_resource type="BoxShape3D" id="s6"]
+size = Vector3(7, 2, 0.2)
+
+[sub_resource type="Curve3D" id="s7"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 96, 0, 11.75, 0, 0, 0, 0, 0, 0, 27.75, 0, 11.75, 0, 0, 0, 0, 0, 0, 27.75, 0, 44),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="s8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 31.25, 0, 44, 0, 0, 0, 0, 0, 0, 31.25, 0, 15.25, 0, 0, 0, 0, 0, 0, 96, 0, 15.25),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="food" type="Node3D"]
+script = ExtResource("1")
+title = "Calle de comidas"
+outdoor = "grass"
+indoor = false
+
+[node name="lucy-front" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2")
+title = "Frente al Jardín de Lucy"
+size = Vector2i(26, 10)
+tile = "sidewalk"
+always_visible = true
+open_air = true
+
+[node name="lucy-edificio" parent="lucy-front" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 3)
+
+[node name="tree-1" parent="lucy-front" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, 2)
+
+[node name="tree-2" parent="lucy-front" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 0, 2.4)
+
+[node name="light" parent="lucy-front" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 9.4)
+
+[node name="walker-5" parent="lucy-front" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 7.6)
+person = ExtResource("7")
+facing = 1
+wander = Rect2(2, 6.4, 22, 2.2)
+
+[node name="walker-6" parent="lucy-front" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
+person = ExtResource("8")
+facing = 2
+wander = Rect2(2, 6.4, 22, 2.2)
+
+[node name="lucy" type="Area3D" parent="lucy-front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 3.25)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("9")
+target_floor = "lucy"
+target_portal = "door"
+arrive_facing = 0
+
+[node name="Zona" type="CollisionShape3D" parent="lucy-front/lucy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s1")
+
+[node name="Llegada" type="Marker3D" parent="lucy-front/lucy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.05)
+
+[node name="calle-57" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 0)
+script = ExtResource("2")
+title = "Calle 57"
+size = Vector2i(70, 10)
+tile = "sidewalk"
+always_visible = true
+open_air = true
+
+[node name="subway-edificio" parent="calle-57" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 3)
+
+[node name="copias" parent="calle-57" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 3)
+
+[node name="fitos" parent="calle-57" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 3)
+
+[node name="chou-edificio" parent="calle-57" instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 3.6)
+
+[node name="tree-1" parent="calle-57" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6, 0, 3)
+
+[node name="tree-2" parent="calle-57" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.4, 0, 2.2)
+
+[node name="stop" parent="calle-57" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.6, 0, 7.2)
+
+[node name="bin" parent="calle-57" instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.4, 0, 6.6)
+
+[node name="light-1" parent="calle-57" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 9.5)
+
+[node name="light-2" parent="calle-57" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 9.5)
+
+[node name="light-3" parent="calle-57" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 9.5)
+
+[node name="light-4" parent="calle-57" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 9.5)
+
+[node name="walker-1" parent="calle-57" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 7.4)
+person = ExtResource("16")
+facing = 2
+wander = Rect2(14, 6.2, 22, 2.4)
+
+[node name="walker-2" parent="calle-57" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 7.6)
+person = ExtResource("8")
+facing = 1
+wander = Rect2(22, 6.2, 32, 2.4)
+
+[node name="piedrero-1" parent="calle-57" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 6.4)
+person = ExtResource("17")
+facing = 0
+
+[node name="subway" type="Area3D" parent="calle-57"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 4.85)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("9")
+target_floor = "subway"
+target_portal = "door"
+arrive_facing = 0
+
+[node name="Zona" type="CollisionShape3D" parent="calle-57/subway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s2")
+
+[node name="Llegada" type="Marker3D" parent="calle-57/subway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.55)
+
+[node name="chou" type="Area3D" parent="calle-57"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 4.9)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("9")
+target_floor = "chou"
+target_portal = "door"
+arrive_facing = 0
+
+[node name="Zona" type="CollisionShape3D" parent="calle-57/chou"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s3")
+
+[node name="Llegada" type="Marker3D" parent="calle-57/chou"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7)
+
+[node name="bus" type="Area3D" parent="calle-57"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -189.5, 0, 0.5)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("9")
+target_floor = "campus"
+target_portal = "bus"
+arrive_facing = 0
+only_by_code = true
+
+[node name="Zona" type="CollisionShape3D" parent="calle-57/bus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s4")
+
+[node name="Llegada" type="Marker3D" parent="calle-57/bus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.1, 0, 8.5)
+
+[node name="tracks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+script = ExtResource("2")
+title = "Línea del tren"
+size = Vector2i(26, 5)
+tile = "ballast"
+always_visible = true
+open_air = true
+
+[node name="track-1" parent="tracks" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 2.5)
+
+[node name="track-2" parent="tracks" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 2.5)
+
+[node name="track-3" parent="tracks" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 2.5)
+
+[node name="track-4" parent="tracks" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, 2.5)
+
+[node name="track-5" parent="tracks" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, 2.5)
+
+[node name="track-6" parent="tracks" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 0, 2.5)
+
+[node name="piedrero-2" parent="tracks" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 4.3)
+person = ExtResource("17")
+facing = 1
+
+[node name="road" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 10)
+script = ExtResource("2")
+title = "Calle 57"
+size = Vector2i(70, 7)
+tile = "asphalt"
+always_visible = true
+open_air = true
+
+[node name="lane-1" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 3.5)
+
+[node name="lane-2" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 3.5)
+
+[node name="lane-3" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 3.5)
+
+[node name="lane-4" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 3.5)
+
+[node name="lane-5" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 3.5)
+
+[node name="lane-6" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 3.5)
+
+[node name="lane-7" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 3.5)
+
+[node name="lane-8" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 3.5)
+
+[node name="lane-9" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 3.5)
+
+[node name="lane-10" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 3.5)
+
+[node name="lane-11" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 3.5)
+
+[node name="lane-12" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 3.5)
+
+[node name="lane-13" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 3.5)
+
+[node name="lane-14" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 3.5)
+
+[node name="lane-15" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 3.5)
+
+[node name="lane-16" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 3.5)
+
+[node name="lane-17" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0, 3.5)
+
+[node name="lane-18" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 3.5)
+
+[node name="lane-19" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 3.5)
+
+[node name="lane-20" parent="road" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 3.5)
+
+[node name="crossing-1" parent="road" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 3.5)
+
+[node name="crossing-2" parent="road" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 3.5)
+
+[node name="park" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+script = ExtResource("2")
+title = "Parque"
+size = Vector2i(26, 11)
+tile = "grass"
+always_visible = true
+open_air = true
+
+[node name="tree-1" parent="park" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+
+[node name="tree-2" parent="park" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.4)
+
+[node name="tree-3" parent="park" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 2.8)
+
+[node name="tree-4" parent="park" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 6.8)
+
+[node name="tree-5" parent="park" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0, 3.4)
+
+[node name="table-1" parent="park" instance=ExtResource("21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 3)
+
+[node name="table-2" parent="park" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 4.4)
+
+[node name="hedge-1" parent="park" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 10.2)
+
+[node name="hedge-2" parent="park" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, 10.2)
+
+[node name="hedge-3" parent="park" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 10.2)
+
+[node name="hedge-4" parent="park" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 10.2)
+
+[node name="hedge-5" parent="park" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 0, 10.2)
+
+[node name="road-south" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 17)
+script = ExtResource("2")
+title = "Calle 57"
+size = Vector2i(7, 27)
+tile = "asphalt"
+always_visible = true
+open_air = true
+
+[node name="lane-1" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 6)
+
+[node name="lane-2" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 9)
+
+[node name="lane-3" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 12)
+
+[node name="lane-4" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 15)
+
+[node name="lane-5" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 18)
+
+[node name="lane-6" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 21)
+
+[node name="lane-7" parent="road-south" instance=ExtResource("19")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 24)
+
+[node name="crossing" parent="road-south" instance=ExtResource("20")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.5, 0, 2.4)
+
+[node name="sidewalk-south" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 17)
+script = ExtResource("2")
+title = "Acera del campus"
+size = Vector2i(63, 5)
+tile = "sidewalk"
+always_visible = true
+open_air = true
+
+[node name="hedge-1" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 4.3)
+
+[node name="hedge-2" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 4.3)
+
+[node name="hedge-3" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, 4.3)
+
+[node name="hedge-4" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 4.3)
+
+[node name="hedge-5" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 4.3)
+
+[node name="hedge-6" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 0, 4.3)
+
+[node name="hedge-7" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.2, 0, 4.3)
+
+[node name="hedge-8" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.8, 0, 4.3)
+
+[node name="hedge-9" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.4, 0, 4.3)
+
+[node name="hedge-10" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 4.3)
+
+[node name="hedge-11" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.6, 0, 4.3)
+
+[node name="hedge-12" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.2, 0, 4.3)
+
+[node name="hedge-13" parent="sidewalk-south" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.8, 0, 4.3)
+
+[node name="light-1" parent="sidewalk-south" instance=ExtResource("5")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10, 0, 0.5)
+
+[node name="light-2" parent="sidewalk-south" instance=ExtResource("5")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 0, 0.5)
+
+[node name="light-3" parent="sidewalk-south" instance=ExtResource("5")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 46, 0, 0.5)
+
+[node name="walker-3" parent="sidewalk-south" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 2)
+person = ExtResource("24")
+facing = 2
+wander = Rect2(2, 1.2, 58, 2)
+
+[node name="walker-4" parent="sidewalk-south" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 2.6)
+person = ExtResource("25")
+facing = 1
+wander = Rect2(2, 1.2, 58, 2)
+
+[node name="Puertas" type="Node3D" parent="."]
+
+[node name="lucy-57" parent="Puertas" instance=ExtResource("26")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 0, 5)
+width = 10
+
+[node name="lucy-tracks" parent="Puertas" instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 10)
+width = 26
+
+[node name="57-road" parent="Puertas" instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 10)
+width = 70
+
+[node name="tracks-park" parent="Puertas" instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 15)
+width = 26
+
+[node name="road-turn" parent="Puertas" instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 0, 17)
+width = 7
+
+[node name="road-sidewalk" parent="Puertas" instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.5, 0, 17)
+width = 63
+
+[node name="Limites" type="StaticBody3D" parent="."]
+
+[node name="Limite1" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.1, 1, 11)
+shape = SubResource("s5")
+
+[node name="Limite2" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 1, 25.1)
+shape = SubResource("s6")
+
+[node name="Trafico" type="Node3D" parent="."]
+script = ExtResource("27")
+cars = 4
+crossings = Array[Rect2]([Rect2(42.4, 9.6, 3.2, 7.8), Rect2(70.4, 9.6, 3.2, 7.8), Rect2(25.6, 17.8, 7.8, 3.2)])
+
+[node name="Carril1" type="Path3D" parent="Trafico"]
+curve = SubResource("s7")
+
+[node name="Carril2" type="Path3D" parent="Trafico"]
+curve = SubResource("s8")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://odpfhorpk35d"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/copiasFront_8x5.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(8.4, 4.62, 4.5)
+
+[node name="CopiasFront" type="StaticBody3D"]
+script = ExtResource("1")
+height = 4.62
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, -0.25)
+shape = SubResource("s1")

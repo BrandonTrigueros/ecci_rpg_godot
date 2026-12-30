@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cdfmelpw5qkyr"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/chifrijo.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Chifrijo"
+price = 2500
+description = "Antes de que se acabe. 80 s."
+icon = ExtResource("2")
+source = 3
+order = 16
+boost_speed = 1.4
+boost_seconds = 80

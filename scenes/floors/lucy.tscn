@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://bnct57sd0jq5b"]
+
+[ext_resource type="Script" path="res://world/floor.gd" id="1"]
+[ext_resource type="Script" path="res://world/room.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_window.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/menu_lucy.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/counter_lucy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/dining_table2.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/chair.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant1.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant3.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant5.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant2.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/props/cooler.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="13"]
+[ext_resource type="Resource" path="res://content/people/lucy.tres" id="14"]
+[ext_resource type="Script" path="res://world/portal.gd" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="16"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2, 1, 0.5)
+
+[node name="lucy" type="Node3D"]
+script = ExtResource("1")
+title = "Calle de comidas"
+
+[node name="lucy-room" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2")
+title = "El Jardín de Lucy"
+size = Vector2i(16, 12)
+tile = "hall"
+always_visible = true
+
+[node name="wall_window_1" parent="lucy-room" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall_window_2" parent="lucy-room" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="wall_window_3" parent="lucy-room" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+
+[node name="menu" parent="lucy-room" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0.4)
+
+[node name="counter" parent="lucy-room" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2.4)
+
+[node name="table-1" parent="lucy-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 5.8)
+
+[node name="table-1-n" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.8, 0, 4.55)
+
+[node name="table-1-s" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 7.05)
+
+[node name="table-2" parent="lucy-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 9.6)
+
+[node name="table-2-n" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.8, 0, 8.35)
+
+[node name="table-2-s" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 10.85)
+
+[node name="table-3" parent="lucy-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 5.8)
+
+[node name="table-3-n" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.2, 0, 4.55)
+
+[node name="table-3-s" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 7.05)
+
+[node name="table-4" parent="lucy-room" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 9.6)
+
+[node name="table-4-n" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.2, 0, 8.35)
+
+[node name="table-4-s" parent="lucy-room" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 10.85)
+
+[node name="plant-1" parent="lucy-room" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0.75)
+
+[node name="plant-2" parent="lucy-room" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0, 0.75)
+
+[node name="plant-3" parent="lucy-room" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, 11.2)
+
+[node name="plant-4" parent="lucy-room" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 11.2)
+
+[node name="cooler" parent="lucy-room" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 0.65)
+
+[node name="lucy" parent="lucy-room" instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 1.4)
+person = ExtResource("14")
+facing = 0
+
+[node name="door" type="Area3D" parent="lucy-room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 11.75)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("15")
+target_floor = "food"
+target_portal = "lucy"
+arrive_facing = 3
+
+[node name="Zona" type="CollisionShape3D" parent="lucy-room/door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("s1")
+
+[node name="Llegada" type="Marker3D" parent="lucy-room/door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.25)
+
+[node name="Puertas" type="Node3D" parent="."]
+
+[node name="salida" parent="Puertas" instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)

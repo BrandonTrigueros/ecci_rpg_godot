@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://b336x1rcgvwpf"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Capacitores y filtros"
+blocks = PackedStringArray("La constante de tiempo es τ = R · C. Tras un τ el capacitor llega al 63.2 % y tras cinco se considera cargado.", "Ejemplo: 10 kΩ y 100 µF dan τ = 10 000 · 0.0001 = 1 s.", "El mismo circuito filtra señales: fc = 1 / (2π · R · C). Por encima de fc la señal se va apagando.")

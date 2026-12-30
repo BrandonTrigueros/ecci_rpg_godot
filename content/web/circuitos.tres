@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://cdouknpbgufot"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Circuitos básicos"
+blocks = PackedStringArray("Ley de Ohm: V = I · R. Con voltaje en volts y resistencia en ohms, la corriente sale en amperes.", "Serie: la corriente es la misma y las resistencias se suman.", "Paralelo: el voltaje es el mismo y las corrientes se suman. 1/Req = 1/R1 + 1/R2.", "Divisor de tensión: Vsalida = Vfuente · R2 / (R1 + R2). Solo importa la proporción entre R1 y R2, pero valores grandes gastan menos corriente.", "Un LED necesita siempre una resistencia: sin ella la corriente crece hasta quemarlo.", "> filtros.ecci", "> logica.ecci")

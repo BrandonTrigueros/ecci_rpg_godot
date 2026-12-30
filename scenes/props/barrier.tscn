@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clgb1hxs2eaeo"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/barrier_3x1.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(3, 1.26, 0.5)
+
+[node name="Barrier" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.26
+prompt = "Mirar la obra"
+dialogue = ExtResource("2")
+cue = "obra"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0)
+shape = SubResource("s1")

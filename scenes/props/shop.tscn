@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://jeo16hh0jb2h"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/vendedora.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/shop_5x2.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(5, 2.32, 1.56)
+
+[node name="Shop" type="StaticBody3D"]
+script = ExtResource("1")
+height = 2.32
+prompt = "Hablar con la vendedora"
+dialogue = ExtResource("2")
+cue = "inicio"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+shape = SubResource("s1")

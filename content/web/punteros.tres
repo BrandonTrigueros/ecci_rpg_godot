@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://b4474si0x7bx0"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Punteros y arreglos"
+blocks = PackedStringArray("Un puntero guarda la dirección de otra variable. & obtiene la dirección y * accede al valor.", "$ int x = 5;\nint *p = &x;\n*p = 9;   // ahora x vale 9", "Una función solo puede cambiar variables ajenas si recibe sus direcciones.", "Los arreglos empiezan en 0. Para llenar uno, lee en una variable y luego copia.", "$ int v[5], x;\nfor (int i = 0; i < 5; i++) {\n  scanf(\"%d\", &x);\n  v[i] = x;\n}", "Para que una función cambie dos variables ajenas, guarda una en un auxiliar antes de pisarla.", "> burbuja.ecci")

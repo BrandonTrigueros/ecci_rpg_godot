@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dgxxt6mwbfq68"]
+
+[ext_resource type="Script" path="res://ui/options_menu.gd" id="1"]
+
+[node name="OptionsMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 4
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.027, 0.047, 0.65)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+theme_type_variation = &"FramePanel"
+
+[node name="Main" type="VBoxContainer" parent="Center/Panel"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Panel/Main"]
+theme_type_variation = &"TitleLabel"
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Center/Panel/Main"]
+unique_name_in_owner = true
+text = "Seguir jugando"
+
+[node name="ChangeCharacter" type="Button" parent="Center/Panel/Main"]
+unique_name_in_owner = true
+text = "Cambiar personaje"
+
+[node name="Fullscreen" type="Button" parent="Center/Panel/Main"]
+unique_name_in_owner = true
+text = "Pantalla completa: no"
+
+[node name="NewGame" type="Button" parent="Center/Panel/Main"]
+unique_name_in_owner = true
+text = "Partida nueva"
+
+[node name="Quit" type="Button" parent="Center/Panel/Main"]
+unique_name_in_owner = true
+text = "Salir del juego"
+
+[node name="Characters" type="VBoxContainer" parent="Center/Panel"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Characters"]
+theme_type_variation = &"TitleLabel"
+text = "Cambiar personaje"
+horizontal_alignment = 1
+
+[node name="Notice" type="Label" parent="Center/Panel/Characters"]
+custom_minimum_size = Vector2(460, 0)
+theme_override_font_sizes/font_size = 22
+text = "La partida empezará desde el inicio."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CharacterList" type="HBoxContainer" parent="Center/Panel/Characters"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+
+[node name="Confirm" type="VBoxContainer" parent="Center/Panel"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Panel/Confirm"]
+theme_type_variation = &"TitleLabel"
+text = "Partida nueva"
+horizontal_alignment = 1
+
+[node name="Notice" type="Label" parent="Center/Panel/Confirm"]
+custom_minimum_size = Vector2(460, 0)
+theme_override_font_sizes/font_size = 22
+text = "Se borran el dinero, las hojas, la mochila, las tareas, los archivos y las pizarras."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cancel" type="Button" parent="Center/Panel/Confirm"]
+unique_name_in_owner = true
+text = "Volver"
+
+[node name="Accept" type="Button" parent="Center/Panel/Confirm"]
+unique_name_in_owner = true
+text = "Empezar de cero"

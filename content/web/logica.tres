@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://cdxekug347agu"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Compuertas lógicas"
+blocks = PackedStringArray("AND da 1 solo si ambas entradas son 1. OR da 1 si al menos una lo es. XOR da 1 si son distintas.", "NAND y NOR son AND y OR negadas. Con solo compuertas NAND se puede construir cualquier circuito.", "Al sumar 1 + 1 en binario el resultado es 0 y se lleva 1.")

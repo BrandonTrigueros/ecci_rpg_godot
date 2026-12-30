@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://chrb6ussei8sc"]
+
+[ext_resource type="Script" path="res://screens/computer/explorer.gd" id="1"]
+
+[node name="Explorer" type="VBoxContainer"]
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Bar" type="PanelContainer" parent="."]
+
+[node name="Row" type="HBoxContainer" parent="Bar"]
+theme_override_constants/separation = 6
+
+[node name="Back" type="Button" parent="Bar/Row"]
+unique_name_in_owner = true
+text = "Atrás"
+
+[node name="Address" type="Label" parent="Bar/Row"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Page" type="PanelContainer" parent="."]
+size_flags_vertical = 3
+theme_type_variation = &"PagePanel"
+
+[node name="Scroll" type="ScrollContainer" parent="Page"]
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Items" type="HFlowContainer" parent="Page/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 12
+
+[node name="NewFile" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="Row" type="HBoxContainer" parent="NewFile"]
+theme_override_constants/separation = 6
+
+[node name="Name" type="LineEdit" parent="NewFile/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+placeholder_text = "nuevo.txt o nuevo.c"
+max_length = 26
+
+[node name="Create" type="Button" parent="NewFile/Row"]
+unique_name_in_owner = true
+text = "Crear"
+
+[node name="Notice" type="Label" parent="NewFile/Row"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"BadLabel"
+clip_text = true

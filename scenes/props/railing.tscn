@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dpxkc4lfu6fy8"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/railing_4x1.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(4, 0.88, 0.1)
+
+[node name="Railing" type="StaticBody3D"]
+script = ExtResource("1")
+height = 0.88
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("s1")

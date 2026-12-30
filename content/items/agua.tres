@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://chkni1q2vsmj2"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/agua.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Botella de agua"
+price = 500
+description = "Un poco más rápido por 60 s."
+icon = ExtResource("2")
+source = 1
+order = 9
+boost_speed = 1.15
+boost_seconds = 60

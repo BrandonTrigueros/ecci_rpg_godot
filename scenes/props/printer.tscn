@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsjh81ijje1st"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/printer_1x1.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.92, 1.08, 0.92)
+
+[node name="Printer" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.08
+prompt = "Imprimir"
+screen = "printer"
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.03)
+shape = SubResource("s1")

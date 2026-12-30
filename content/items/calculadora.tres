@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://tii23wnf2w8l"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/calculadora.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Calculadora"
+price = 2500
+description = "Muestra los valores exactos en los bancos de circuitos."
+icon = ExtResource("2")
+order = 4

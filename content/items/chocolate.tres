@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bb0q16bn83jy4"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/chocolate.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Chocolate caliente"
+price = 850
+description = "Más rápido por 60 s."
+icon = ExtResource("2")
+source = 1
+order = 12
+boost_speed = 1.25
+boost_seconds = 60

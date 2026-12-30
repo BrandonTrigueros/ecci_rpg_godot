@@ -1,0 +1,9 @@
+~ inicio
+Nuevo ingreso rebelde: ¡Este pasillo ahora es de la generación nueva!
+Nuevo ingreso rebelde: Python es mejor que C. ¿Algún problema?
+- Ninguno, sigue tu camino
+=> {{Game.next("charla")}}
+
+~ charla_1
+Nuevo ingreso rebelde: Un día voy a pasar Progra 1. Y ahí sí van a ver.
+=> END

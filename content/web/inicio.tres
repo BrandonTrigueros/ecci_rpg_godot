@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://bv2m2hrebtqc3"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Portal ECCI"
+blocks = PackedStringArray("Bienvenido a la red de la escuela. Escribe una dirección o busca un tema arriba.", "> tareas.ecci", "> c.ecci", "> numeros.ecci", "> ciclos.ecci", "> primos.ecci", "> recursion.ecci", "> punteros.ecci", "> burbuja.ecci", "> circuitos.ecci", "> filtros.ecci", "> logica.ecci", "> impresora.ecci", "> tienda.ecci")

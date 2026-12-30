@@ -1,0 +1,26 @@
+@tool
+class_name Room extends Node3D
+## Sala rectangular. Su posición es la esquina noroeste; muebles, letreros y personas son hijos suyos.
+
+@export var title := ""
+## Ancho (este) y fondo (sur), en celdas.
+@export var size := Vector2i(6, 6)
+## Baldosa: el nombre de los archivos de assets/floors sin el número.
+@export_enum("asphalt", "ballast", "bathroom", "classroom", "grass", "hall", "lab", "plaza", "sidewalk", "study", "wood") var tile := "hall"
+## Se ve siempre. Las demás quedan a oscuras hasta acercarse a su puerta.
+@export var always_visible := false
+## Está a la vista, pero no se puede entrar (el validador no la exige alcanzable).
+@export var closed := false
+## Al aire libre: sin muros en su contorno.
+@export var open_air := false
+## Celdas con otra baldosa: Vector2i -> nombre.
+@export var tile_overrides: Dictionary[Vector2i, String] = {}
+
+
+## Superficie en celdas del piso.
+func rect() -> Rect2i:
+	return Rect2i(roundi(position.x), roundi(position.z), size.x, size.y)
+
+
+func tile_at(cell: Vector2i) -> String:
+	return tile_overrides.get(cell - rect().position, tile)

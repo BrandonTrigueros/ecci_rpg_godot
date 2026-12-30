@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ciir0ous3kwxw"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/door_2x2.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.32, 1.85, 1.14)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.32, 1.85, 1.14)
+
+[node name="Door" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.85
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 0.925, 0.07)
+shape = SubResource("s1")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 0.925, 0.07)
+shape = SubResource("s2")

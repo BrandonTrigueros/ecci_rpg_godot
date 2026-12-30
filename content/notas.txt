@@ -1,0 +1,9 @@
+Notas para sobrevivir el semestre
+
+- Las tareas estan en la carpeta "tareas". Usa Probar para ver si
+  tu programa cumple con los ejemplos.
+- Cuando funcione, imprimela y entregasela a la profesora: camina
+  por el Laboratorio 101. Ella pone la nota y la beca depende de eso.
+- Puedes volver a entregar una tarea para subir la nota.
+- La impresora necesita hojas: se compran en la tienda del segundo piso.
+- El navegador tiene la teoria de cada tarea y la de los circuitos.

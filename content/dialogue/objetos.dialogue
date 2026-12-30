@@ -1,0 +1,160 @@
+~ ping_pong
+if Progress.count("raquetas") > 0
+	do Game.open_screen("ping_pong")
+else
+	Yo: Hay mesa, pero no raquetas ni bolita. Las prestan en la tienda de este piso.
+=> END
+
+~ cafetera
+if Game.is_boosted()
+	Yo: Todavía me dura lo último que tomé.
+else
+	do Game.speed_up(1.2, 30)
+	Yo: Café de la asocia: gratis y aguado. Camino más rápido por 30 s.
+=> END
+
+~ microondas
+if Progress.count("empanada") == 0
+	Yo: Huele a pescado de ayer. Si tuviera una empanada, la calentaría.
+	=> END
+Yo: ¿Caliento la empanada y me la como?
+- Sí
+	do Progress.give("empanada", -1)
+	do Game.speed_up(1.35, 90)
+	Yo: Calientita sabe mejor. Camino más rápido por 90 s.
+- Mejor después
+=> END
+
+~ panuelos
+do Progress.give("panuelos")
+Yo: Me llevo uno, por si acaso.
+=> END
+
+~ bus
+if Game.floor_id() == "campus"
+	Yo: Ahí viene el bus interno. ¿Voy a la calle de comidas?
+	- Subir
+		do Game.ride_bus()
+	- Mejor camino
+else
+	Yo: Ahí viene el bus interno. ¿Voy a la ECCI?
+	- Subir
+		do Game.ride_bus()
+	- Mejor camino
+=> END
+
+~ libros_1
+Yo: "El lenguaje de programación C". Tiene café en todas las páginas.
+=> END
+
+~ libros_2
+Yo: "Análisis de circuitos". Alguien subrayó el libro entero.
+=> END
+
+~ libros_3
+Yo: "Cálculo I". Mejor lo dejo donde estaba.
+=> END
+
+~ servidor_1
+Yo: Las luces parpadean. Eso es bueno, creo.
+=> END
+
+~ servidor_2
+Yo: Un papel dice: "NO APAGAR. En serio."
+=> END
+
+~ locker_1
+Yo: Está cerrado. No recuerdo la combinación.
+=> END
+
+~ locker_2
+Yo: Adentro hay una sudadera y un cuaderno del semestre pasado.
+=> END
+
+~ sofa_1
+Yo: Cinco minutos y sigo.
+=> END
+
+~ sofa_2
+Yo: De aquí no me levanta nadie. Bueno, la entrega de mañana sí.
+=> END
+
+~ inodoro
+Yo: Ocupado con asuntos importantes.
+=> END
+
+~ robot
+Yo: El robot mueve un brazo. ¿Me saludó?
+=> END
+
+~ ascensor
+Yo: Fuera de servicio. Toca usar las escaleras.
+=> END
+
+~ apuntes
+Yo: Apuntes con flechas por todas partes. "Repasar esto" está subrayado tres veces.
+=> END
+
+~ bulto
+Yo: Alguien dejó su bulto. Mejor no lo toco.
+=> END
+
+~ puff_1
+Yo: Me hundí. Que alguien me ayude a salir.
+=> END
+
+~ puff_2
+Yo: Dos minutos aquí equivalen a ocho horas de sueño. Está comprobado.
+=> END
+
+~ perdidos_1
+Yo: Un paraguas, tres botellas y una calculadora sin tapa.
+=> END
+
+~ perdidos_2
+Yo: Un suéter de la ECCI. Lleva aquí más tiempo que yo en la carrera.
+=> END
+
+~ perdidos_3
+Yo: Una caja que dice "USB". Está llena de tapas de USB.
+=> END
+
+~ perdidos_4
+Yo: Las raquetas de ping pong no están aquí. Las presta la vendedora.
+=> END
+
+~ pila_1
+Yo: Lavo mi taza. Las otras ya tienen vida propia.
+=> END
+
+~ pila_2
+Yo: Un cartel: "Tu mamá no trabaja aquí. Tu compilador tampoco."
+=> END
+
+~ estudiar_1
+Yo: Un capítulo más y descanso.
+=> END
+
+~ estudiar_2
+Yo: Aquí hay silencio. Hasta que alguien mete un gol en el futbolín.
+=> END
+
+~ estudiar_3
+Yo: Alguien dejó resuelta la práctica. Con lapicero. Valiente.
+=> END
+
+~ mesa_1
+Yo: Hay migas de empanada. Buena señal.
+=> END
+
+~ mesa_2
+Yo: Alguien marcó la mesa con post-its: "Reservado para el proyecto".
+=> END
+
+~ obra_1
+Yo: Bloqueado: en construcción. Fecha de entrega: "pronto".
+=> END
+
+~ obra_2
+Yo: Se oye un taladro, pero nunca he visto a nadie trabajando.
+=> END

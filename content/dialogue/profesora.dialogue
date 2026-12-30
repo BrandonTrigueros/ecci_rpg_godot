@@ -1,0 +1,32 @@
+~ inicio
+if Professor.offers().is_empty()
+	=> {{Game.next("charla")}}
+Profesora: ¿Me traes algo? A ver, ¿cuál reviso?
+- {{Professor.offer_text(0)}} [if Professor.offers().size() > 0 /]
+	do Professor.start_review(0)
+- {{Professor.offer_text(1)}} [if Professor.offers().size() > 1 /]
+	do Professor.start_review(1)
+- {{Professor.offer_text(2)}} [if Professor.offers().size() > 2 /]
+	do Professor.start_review(2)
+- {{Professor.offer_text(3)}} [if Professor.offers().size() > 3 /]
+	do Professor.start_review(3)
+- Todavía no
+	=> END
+Profesora: Déjame leerla con calma... y probarla con otros casos.
+do Professor.show_review()
+=> END
+
+~ charla_1
+Profesora: Cuando tengas una tarea impresa, tráemela y la reviso.
+Profesora: No busco una copia exacta: me importa que funcione y que esté bien pensada.
+=> END
+
+~ charla_2
+Profesora: ¿Atascado? La red de la escuela tiene la teoría de cada tarea.
+Profesora: Ábrela en el navegador de cualquier computadora.
+=> END
+
+~ charla_3
+Profesora: Pruebo los programas con más casos de los que ves en el enunciado.
+Profesora: Si escribes la respuesta a mano, me doy cuenta.
+=> END

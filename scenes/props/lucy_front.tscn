@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bg8kfwaaatla1"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/lucyFront_18x5.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(18.4, 4.3, 2.6)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(7.25, 4.3, 2.3)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(7.7, 4.3, 2.3)
+
+[node name="LucyFront" type="StaticBody3D"]
+script = ExtResource("1")
+height = 4.3
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -1.2)
+shape = SubResource("s1")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.575, 2.15, 1.25)
+shape = SubResource("s2")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.35, 2.15, 1.25)
+shape = SubResource("s3")

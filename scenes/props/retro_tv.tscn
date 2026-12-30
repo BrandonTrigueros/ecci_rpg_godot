@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bjxeohshiou6w"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/retroTv_2x1.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.9, 1.67, 0.79)
+
+[node name="RetroTv" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.67
+prompt = "Jugar en la consola"
+screen = "arcade"
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, -0.025)
+shape = SubResource("s1")
+
+[node name="Brillo" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.4)
+light_color = Color(0.4353, 0.6588, 1, 1)
+light_energy = 0.7958
+light_specular = 0.0
+omni_range = 4.5
+omni_attenuation = 2.0

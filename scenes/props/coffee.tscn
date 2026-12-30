@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://15v47fkvea7c"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/coffee_1x2.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.96, 2.08, 1.47)
+
+[node name="Coffee" type="StaticBody3D"]
+script = ExtResource("1")
+height = 2.08
+prompt = "Preparar un café"
+screen = "coffee_machine"
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.105)
+shape = SubResource("s1")

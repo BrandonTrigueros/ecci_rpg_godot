@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://b1lxkfsmex375"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+input = "0 0 100"
+output = "33.33"
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2")
+input = "71 72 74"
+output = "72.33"
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+input = "70 80 95"
+output = "81.67"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+input = "100 100 100"
+output = "100.00"
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+input = "65 70 68"
+output = "67.67"
+
+[resource]
+script = ExtResource("1")
+title = "Promedio del semestre"
+file = "tareas/2_promedio.c"
+reward = 500
+order = 2
+theory = "numeros"
+skills = PackedStringArray("reads", "decimals", "prints")
+statement = "Lee tres notas enteras e imprime su promedio
+con dos decimales.
+Ejemplo: 70 80 95  ->  81.67"
+starter = "/*
+ * Lee tres notas enteras e imprime su promedio
+ * con dos decimales.
+ * Ejemplo: 70 80 95  ->  81.67
+ */
+#include <stdio.h>
+
+int main() {
+  int a, b, c;
+  scanf(\"%d %d %d\", &a, &b, &c);
+
+  // Cuidado: 5 / 2 es 2, pero 5 / 2.0 es 2.5
+
+  return 0;
+}
+"
+blocks = PackedStringArray("printf(\"%d\\n\", (a + b + c) / 3);", "printf(\"%.2f\\n\", (a + b + c) / 3.0);", "printf(\"%.2f\\n\", a + b + c / 3.0);")
+tests = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3")])
+review = Array[ExtResource("2")]([SubResource("c4"), SubResource("c5")])

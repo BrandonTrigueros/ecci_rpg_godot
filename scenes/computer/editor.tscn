@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://djqly0uhi14so"]
+
+[ext_resource type="Script" path="res://screens/computer/file_editor.gd" id="1"]
+
+[node name="Editor" type="VBoxContainer"]
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Middle" type="HBoxContainer" parent="."]
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Code" type="CodeEdit" parent="Middle"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+highlight_current_line = true
+scroll_smooth = false
+gutters_draw_line_numbers = true
+indent_size = 2
+indent_use_spaces = true
+indent_automatic = true
+auto_brace_completion_enabled = false
+
+[node name="Blocks" type="PanelContainer" parent="Middle"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(400, 0)
+
+[node name="Column" type="VBoxContainer" parent="Middle/Blocks"]
+theme_override_constants/separation = 6
+
+[node name="Hint" type="Label" parent="Middle/Blocks/Column"]
+text = "Elige la línea y agrega bloques debajo."
+autowrap_mode = 3
+
+[node name="Select" type="HBoxContainer" parent="Middle/Blocks/Column"]
+
+[node name="Up" type="Button" parent="Middle/Blocks/Column/Select"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Línea anterior"
+
+[node name="Down" type="Button" parent="Middle/Blocks/Column/Select"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Línea siguiente"
+
+[node name="Change" type="HBoxContainer" parent="Middle/Blocks/Column"]
+
+[node name="MoveUp" type="Button" parent="Middle/Blocks/Column/Change"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Subirla"
+
+[node name="MoveDown" type="Button" parent="Middle/Blocks/Column/Change"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Bajarla"
+
+[node name="Erase" type="Button" parent="Middle/Blocks/Column/Change"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Quitarla"
+
+[node name="Scroll" type="ScrollContainer" parent="Middle/Blocks/Column"]
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="BlockList" type="VBoxContainer" parent="Middle/Blocks/Column/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Tools" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="Row" type="HBoxContainer" parent="Tools"]
+theme_override_constants/separation = 6
+
+[node name="Run" type="Button" parent="Tools/Row"]
+unique_name_in_owner = true
+text = "Ejecutar"
+
+[node name="Input" type="LineEdit" parent="Tools/Row"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+placeholder_text = "Entrada para scanf, por ejemplo: 3 8"
+
+[node name="Test" type="Button" parent="Tools/Row"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+text = "Probar"
+
+[node name="Theory" type="Button" parent="Tools/Row"]
+unique_name_in_owner = true
+text = "Teoría"
+
+[node name="BlocksToggle" type="Button" parent="Tools/Row"]
+unique_name_in_owner = true
+toggle_mode = true
+text = "Bloques"
+
+[node name="OutputPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+theme_type_variation = &"OutputPanel"
+
+[node name="Scroll" type="ScrollContainer" parent="OutputPanel"]
+horizontal_scroll_mode = 0
+
+[node name="Output" type="Label" parent="OutputPanel/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.843, 0.89, 0.843, 1)
+text = "La salida del programa aparece aquí."
+autowrap_mode = 3
+
+[node name="SavedNote" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="Label" type="Label" parent="SavedNote"]
+theme_type_variation = &"MutedLabel"
+text = "Se guarda solo al escribir."

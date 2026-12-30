@@ -1,0 +1,17 @@
+~ inicio
+Piedrero: Compa, ¿me regala una monedita?
+Piedrero: Es para el pase del bus. Se lo juro.
+- Dar ₡100
+	if Progress.money >= 100
+		do Progress.pay(100)
+		Piedrero: Dios se lo pague, mi rey.
+	else
+		Piedrero: ¿Andas peor que yo? Tranquilo, compa.
+- No tengo
+	% Piedrero: Bueno... otro día será.
+	% Piedrero: ¿Cómo que no? ¡Si te oí sonar las monedas!
+=> END
+
+~ charla_1
+Piedrero: Mañana paso otra vez, compa.
+=> END

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rqvx6m61c2dk"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_blinds_2x1.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2, 1.95, 0.34)
+
+[node name="WallBlinds" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.95
+wall_width = 2
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("s1")

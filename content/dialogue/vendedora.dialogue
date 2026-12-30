@@ -1,0 +1,29 @@
+~ inicio
+Vendedora: ¡Pura vida! ¿Qué necesitas?
+- Comprar
+	do Game.open_screen("shop")
+- Pedir prestadas las raquetas y la bolita [if Progress.count("raquetas") == 0 /]
+	do Progress.give("raquetas")
+	Vendedora: Aquí tienes: dos raquetas y una bolita.
+	Vendedora: La mesa está en la asocia, al final del pasillo. Me las devuelves, ¿sí?
+- Devolver las raquetas y la bolita [if Progress.count("raquetas") > 0 /]
+	do Progress.give("raquetas", -1)
+	Vendedora: Dos raquetas y una bolita... completo. ¡Gracias!
+- Conversar
+	=> {{Game.next("charla")}}
+- Nada, gracias
+=> END
+
+~ charla_1
+Vendedora: Con café se piensa mejor.
+Vendedora: Y se camina más rápido, dicen.
+=> END
+
+~ charla_2
+Vendedora: Las hojas se acaban siempre el día de entrega.
+=> END
+
+~ charla_3
+Vendedora: Lo que aparece botado termina en esos estantes.
+Vendedora: Las raquetas de ping pong también las guardo yo: pídemelas prestadas.
+=> END

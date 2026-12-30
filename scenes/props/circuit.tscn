@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://becfjikshusj6"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/circuit_3x4.glb" id="2"]
+
+[node name="Circuit" type="StaticBody3D"]
+script = ExtResource("1")
+height = 0.01
+
+[node name="Modelo" parent="." instance=ExtResource("2")]

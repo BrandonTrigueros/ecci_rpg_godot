@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="Task" format=3 uid="uid://dsb8ddvsjutvc"]
+
+[ext_resource type="Script" path="res://game/task.gd" id="1"]
+[ext_resource type="Script" path="res://game/task_case.gd" id="2"]
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+input = "5
+5 4 3 2 1"
+output = "1 2 3 4 5"
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2")
+input = "3
+-1 -7 -4"
+output = "-7 -4 -1"
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+input = "4
+9 2 7 1"
+output = "1 2 7 9"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+input = "1
+5"
+output = "5"
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+input = "6
+3 3 -2 10 0 3"
+output = "-2 0 3 3 3 10"
+
+[resource]
+script = ExtResource("1")
+title = "Ordenamiento burbuja"
+file = "tareas/7_burbuja.c"
+reward = 1500
+order = 7
+theory = "burbuja"
+skills = PackedStringArray("sorts")
+statement = "Lee n (maximo 20) y luego n enteros.
+Imprimelos de menor a mayor separados por un espacio.
+Ejemplo: 4  9 2 7 1  ->  1 2 7 9"
+starter = "/*
+ * Lee n (maximo 20) y luego n enteros.
+ * Imprimelos de menor a mayor separados por un espacio.
+ * Ejemplo: 4  9 2 7 1  ->  1 2 7 9
+ */
+#include <stdio.h>
+
+int main() {
+  int n, x;
+  int v[20];
+  scanf(\"%d\", &n);
+  for (int i = 0; i < n; i++) {
+    scanf(\"%d\", &x);
+    v[i] = x;
+  }
+
+  // Ordena v aqui
+
+  for (int i = 0; i < n; i++) printf(\"%d \", v[i]);
+  printf(\"\\n\");
+  return 0;
+}
+"
+blocks = PackedStringArray("v[j] = v[j + 1];", "for (int j = 0; j < n; j++) {", "if (v[j] > v[j + 1]) {", "}", "for (int i = 0; i < n; i++) {", "v[j + 1] = t;", "int t = v[j];", "for (int j = 0; j < n - 1; j++) {")
+tests = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3")])
+review = Array[ExtResource("2")]([SubResource("c4"), SubResource("c5")])

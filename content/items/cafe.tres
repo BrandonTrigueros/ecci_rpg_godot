@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dn0xhpf6klntb"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/cafe.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Café chorreado"
+price = 600
+description = "Caminas más rápido por 45 s."
+icon = ExtResource("2")
+boost_speed = 1.35
+boost_seconds = 45

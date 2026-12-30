@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b2lutygleuuk0"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/pinto.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Gallo pinto"
+price = 1800
+description = "Con huevo y natilla. Más rápido por 100 s."
+icon = ExtResource("2")
+source = 3
+order = 14
+boost_speed = 1.25
+boost_seconds = 100

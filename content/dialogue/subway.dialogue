@@ -1,0 +1,17 @@
+~ inicio
+Dependiente de Subway: ¡Buenas! ¿Vas a pedir?
+- Ver el menú
+	do Game.open_screen("menu_subway")
+- Conversar
+	=> {{Game.next("charla")}}
+- Nada, gracias
+=> END
+
+~ charla_1
+Dependiente de Subway: ¿Pan blanco o integral? ¿Tostado? ¿Todos los vegetales?
+Dependiente de Subway: Perdón, ya lo digo dormido.
+=> END
+
+~ charla_2
+Dependiente de Subway: A mediodía la fila llega hasta la calle.
+=> END

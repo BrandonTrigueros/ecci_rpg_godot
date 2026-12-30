@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cv77qtlp6ysac"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/server_1x2.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.92, 2.05, 1.66)
+
+[node name="Server" type="StaticBody3D"]
+script = ExtResource("1")
+height = 2.05
+prompt = "Mirar el servidor"
+dialogue = ExtResource("2")
+cue = "servidor"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.02)
+shape = SubResource("s1")
+
+[node name="Brillo" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.4)
+light_color = Color(0.2902, 0.8471, 1, 1)
+light_energy = 0.9549
+light_specular = 0.0
+omni_range = 4.5
+omni_attenuation = 2.0

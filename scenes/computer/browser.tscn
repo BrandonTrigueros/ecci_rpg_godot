@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dywnbyv0ndk5s"]
+
+[ext_resource type="Script" path="res://screens/computer/browser.gd" id="1"]
+
+[node name="Browser" type="VBoxContainer"]
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Bar" type="PanelContainer" parent="."]
+
+[node name="Row" type="HBoxContainer" parent="Bar"]
+theme_override_constants/separation = 6
+
+[node name="Back" type="Button" parent="Bar/Row"]
+unique_name_in_owner = true
+text = "<"
+
+[node name="Forward" type="Button" parent="Bar/Row"]
+unique_name_in_owner = true
+text = ">"
+
+[node name="Home" type="Button" parent="Bar/Row"]
+unique_name_in_owner = true
+text = "Inicio"
+
+[node name="Address" type="LineEdit" parent="Bar/Row"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+select_all_on_focus = true
+
+[node name="Go" type="Button" parent="Bar/Row"]
+unique_name_in_owner = true
+text = "Ir"
+
+[node name="Panel" type="PanelContainer" parent="."]
+size_flags_vertical = 3
+theme_type_variation = &"PagePanel"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel"]
+unique_name_in_owner = true
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Page" type="VBoxContainer" parent="Panel/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 12

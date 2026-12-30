@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bm53qmtk4iq4q"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchenSink_2x1.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.96, 1.12, 0.88)
+
+[node name="KitchenSink" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.12
+prompt = "Usar la pila"
+dialogue = ExtResource("2")
+cue = "pila"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.02)
+shape = SubResource("s1")

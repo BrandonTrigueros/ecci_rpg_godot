@@ -1,8 +1,2 @@
-node_modules/
-dist/
-backup/
-*.log
-.env*
-.DS_Store
-Thumbs.db
-.vscode/
+.godot/
+build/

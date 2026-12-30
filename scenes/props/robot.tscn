@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://da51a53ku664n"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/robot_1x1.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.9, 1.29, 0.68)
+
+[node name="Robot" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.29
+prompt = "Saludar al robot"
+dialogue = ExtResource("2")
+cue = "robot"
+
+[node name="Modelo" parent="." instance=ExtResource("3")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.645, 0.03)
+shape = SubResource("s1")

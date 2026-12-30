@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cn48dktwosfc5"]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/plant1_1x1.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.87, 1.17, 0.9)
+
+[node name="Plant1" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.17
+
+[node name="Modelo" parent="." instance=ExtResource("2")]
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.585, 0)
+shape = SubResource("s1")

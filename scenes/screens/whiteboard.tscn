@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b8peqjge4x5yc"]
+
+[ext_resource type="Script" path="res://screens/whiteboard/whiteboard_screen.gd" id="1"]
+[ext_resource type="Script" path="res://screens/whiteboard/drawing_board.gd" id="2"]
+
+[node name="WhiteboardScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+title = "Pizarra"
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Row" type="HBoxContainer" parent="Column"]
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Tools" type="HBoxContainer" parent="Column/Row"]
+unique_name_in_owner = true
+theme_override_constants/separation = 6
+
+[node name="WidthLabel" type="Label" parent="Column/Row"]
+text = "Grosor"
+
+[node name="Width" type="HSlider" parent="Column/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+size_flags_vertical = 4
+focus_mode = 0
+min_value = 3.0
+max_value = 30.0
+value = 7.0
+
+[node name="Undo" type="Button" parent="Column/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+text = "Deshacer"
+
+[node name="Clear" type="Button" parent="Column/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+text = "Borrar todo"
+
+[node name="Frame" type="PanelContainer" parent="Column"]
+size_flags_horizontal = 4
+theme_type_variation = &"FramePanel"
+
+[node name="View" type="SubViewportContainer" parent="Column/Frame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1216, 298)
+mouse_default_cursor_shape = 3
+
+[node name="Canvas" type="SubViewport" parent="Column/Frame/View"]
+unique_name_in_owner = true
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(1216, 298)
+render_target_update_mode = 4
+
+[node name="Board" type="Node2D" parent="Column/Frame/View/Canvas"]
+unique_name_in_owner = true
+script = ExtResource("2")
+
+[node name="Text" type="LineEdit" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+size_flags_horizontal = 4
+placeholder_text = "Texto: escribe y haz clic en la pizarra"
+max_length = 80
+
+[node name="Hint" type="Label" parent="Column"]
+theme_type_variation = &"MutedLabel"
+text = "Al salir, lo que escribas queda en la pizarra del aula. Con control: palanca, A dibuja y X cambia de color."
+horizontal_alignment = 1

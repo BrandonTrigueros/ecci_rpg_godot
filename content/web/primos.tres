@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WebPage" format=3 uid="uid://dwaxtqm5fbicm"]
+
+[ext_resource type="Script" path="res://game/web_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Divisores y primos"
+blocks = PackedStringArray("Un primo tiene exactamente dos divisores: 1 y él mismo. Por eso el 1 no es primo.", "Para saber si n es primo, busca algún divisor entre 2 y n - 1. En cuanto aparece uno, ya sabes la respuesta.", "No hace falta llegar tan lejos: si n = a · b, uno de los dos no pasa de la raíz de n. Basta probar mientras i · i <= n.", "return termina la función en el acto, incluso dentro de un ciclo.", "$ int tienePar(int a, int b) {\n  if (a % 2 == 0) return 1;\n  if (b % 2 == 0) return 1;\n  return 0;\n}")

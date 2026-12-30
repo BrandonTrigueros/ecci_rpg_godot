@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://u12xbbnwgq2s"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/te.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Té frío"
+price = 800
+description = "Más rápido por 40 s."
+icon = ExtResource("2")
+source = 1
+order = 7
+boost_speed = 1.25
+boost_seconds = 40

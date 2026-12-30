@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dlx3re5kplcle"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/teriyaki.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Pollo teriyaki"
+price = 3000
+description = "Con arroz y vegetales. 120 s."
+icon = ExtResource("2")
+source = 5
+order = 17
+boost_speed = 1.35
+boost_seconds = 120

@@ -1,0 +1,16 @@
+~ inicio
+Cocinero de Plaza Chou: ¡Buenas! ¿Vas a pedir?
+- Ver el menú
+	do Game.open_screen("menu_chou")
+- Conversar
+	=> {{Game.next("charla")}}
+- Nada, gracias
+=> END
+
+~ charla_1
+Cocinero de Plaza Chou: El teriyaki sale en cinco minutos. O en diez. Pero sale.
+=> END
+
+~ charla_2
+Cocinero de Plaza Chou: Arriba hay más campo para sentarse, si encuentra silla.
+=> END

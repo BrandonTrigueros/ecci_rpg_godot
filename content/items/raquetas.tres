@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cdg1kn2intotm"]
+
+[ext_resource type="Script" path="res://game/item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/raquetas.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+name = "Raquetas y bolita"
+description = "Prestadas en la tienda, para la mesa de ping pong de la asocia."
+icon = ExtResource("2")
+source = 2
+order = 13
