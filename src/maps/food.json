@@ -1,0 +1,182 @@
+{
+  "name": "Calle de comidas",
+  "outdoor": "grass",
+  "rooms": [
+    {
+      "id": "lucy-front",
+      "name": "Frente al Jardín de Lucy",
+      "size": [26, 10],
+      "floor": "sidewalk",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "lucy", "model": "lucyFront_18x5", "at": [12, 3] },
+        { "id": "tree-1", "model": "tree_2x2", "at": [1.3, 2] },
+        { "id": "tree-2", "model": "tree_2x2", "at": [23.4, 2.4] },
+        { "id": "light", "model": "streetlight_1x1", "at": [22, 9.4] }
+      ]
+    },
+    {
+      "id": "calle-57",
+      "name": "Calle 57",
+      "size": [70, 10],
+      "floor": "sidewalk",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "subway", "model": "subwayFront_12x5", "at": [8, 3] },
+        { "id": "copias", "model": "copiasFront_8x5", "at": [20, 3] },
+        { "id": "fitos", "model": "fitosFront_8x5", "at": [30, 3] },
+        { "id": "chou", "model": "chouFront_16x6", "at": [46, 3.6] },
+        { "id": "tree-1", "model": "tree_2x2", "at": [58.6, 3] },
+        { "id": "tree-2", "model": "tree_2x2", "at": [62.4, 2.2] },
+        { "id": "stop", "model": "busStop_5x2", "at": [59.6, 7.2] },
+        { "id": "bin", "model": "bin_1x1", "at": [56.4, 6.6] },
+        { "id": "light-1", "model": "streetlight_1x1", "at": [4, 9.5] },
+        { "id": "light-2", "model": "streetlight_1x1", "at": [20, 9.5] },
+        { "id": "light-3", "model": "streetlight_1x1", "at": [36, 9.5] },
+        { "id": "light-4", "model": "streetlight_1x1", "at": [52, 9.5] }
+      ]
+    },
+    {
+      "id": "tracks",
+      "name": "Línea del tren",
+      "size": [26, 5],
+      "floor": "ballast",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "track-1", "model": "track_4x2", "at": [2.2, 2.5] },
+        { "id": "track-2", "model": "track_4x2", "at": [6.2, 2.5] },
+        { "id": "track-3", "model": "track_4x2", "at": [10.2, 2.5] },
+        { "id": "track-4", "model": "track_4x2", "at": [14.2, 2.5] },
+        { "id": "track-5", "model": "track_4x2", "at": [18.2, 2.5] },
+        { "id": "track-6", "model": "track_4x2", "at": [22.2, 2.5] }
+      ]
+    },
+    {
+      "id": "road",
+      "name": "Calle 57",
+      "size": [70, 7],
+      "floor": "asphalt",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "lane-1", "model": "laneMark_2x1", "at": [10, 3.5] },
+        { "id": "lane-2", "model": "laneMark_2x1", "at": [13, 3.5] },
+        { "id": "lane-3", "model": "laneMark_2x1", "at": [16, 3.5] },
+        { "id": "lane-4", "model": "laneMark_2x1", "at": [19, 3.5] },
+        { "id": "lane-5", "model": "laneMark_2x1", "at": [22, 3.5] },
+        { "id": "lane-6", "model": "laneMark_2x1", "at": [25, 3.5] },
+        { "id": "lane-7", "model": "laneMark_2x1", "at": [28, 3.5] },
+        { "id": "lane-8", "model": "laneMark_2x1", "at": [31, 3.5] },
+        { "id": "lane-9", "model": "laneMark_2x1", "at": [34, 3.5] },
+        { "id": "lane-10", "model": "laneMark_2x1", "at": [37, 3.5] },
+        { "id": "lane-11", "model": "laneMark_2x1", "at": [40, 3.5] },
+        { "id": "lane-12", "model": "laneMark_2x1", "at": [43, 3.5] },
+        { "id": "lane-13", "model": "laneMark_2x1", "at": [46, 3.5] },
+        { "id": "lane-14", "model": "laneMark_2x1", "at": [49, 3.5] },
+        { "id": "lane-15", "model": "laneMark_2x1", "at": [52, 3.5] },
+        { "id": "lane-16", "model": "laneMark_2x1", "at": [55, 3.5] },
+        { "id": "lane-17", "model": "laneMark_2x1", "at": [58, 3.5] },
+        { "id": "lane-18", "model": "laneMark_2x1", "at": [61, 3.5] },
+        { "id": "lane-19", "model": "laneMark_2x1", "at": [64, 3.5] },
+        { "id": "lane-20", "model": "laneMark_2x1", "at": [67, 3.5] },
+        { "id": "crossing-1", "model": "crosswalk_4x7", "at": [18, 3.5] },
+        { "id": "crossing-2", "model": "crosswalk_4x7", "at": [46, 3.5] }
+      ]
+    },
+    {
+      "id": "park",
+      "name": "Parque",
+      "size": [26, 11],
+      "floor": "grass",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "tree-1", "model": "tree_2x2", "at": [3, 3] },
+        { "id": "tree-2", "model": "tree_2x2", "at": [8, 6.4] },
+        { "id": "tree-3", "model": "tree_2x2", "at": [13.4, 2.8] },
+        { "id": "tree-4", "model": "tree_2x2", "at": [18.6, 6.8] },
+        { "id": "tree-5", "model": "tree_2x2", "at": [22.6, 3.4] },
+        { "id": "table-1", "model": "diningTable2_2x2", "at": [10.6, 3] },
+        { "id": "table-2", "model": "diningTable1_2x2", "at": [16.2, 4.4] },
+        { "id": "hedge-1", "model": "hedge_4x1", "at": [2.6, 10.2] },
+        { "id": "hedge-2", "model": "hedge_4x1", "at": [7.4, 10.2] },
+        { "id": "hedge-3", "model": "hedge_4x1", "at": [12.2, 10.2] },
+        { "id": "hedge-4", "model": "hedge_4x1", "at": [17, 10.2] },
+        { "id": "hedge-5", "model": "hedge_4x1", "at": [21.8, 10.2] }
+      ]
+    },
+    {
+      "id": "road-south",
+      "name": "Calle 57",
+      "size": [7, 27],
+      "floor": "asphalt",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "lane-1", "model": "laneMark_2x1", "at": [3.5, 6], "rotation": 90 },
+        { "id": "lane-2", "model": "laneMark_2x1", "at": [3.5, 9], "rotation": 90 },
+        { "id": "lane-3", "model": "laneMark_2x1", "at": [3.5, 12], "rotation": 90 },
+        { "id": "lane-4", "model": "laneMark_2x1", "at": [3.5, 15], "rotation": 90 },
+        { "id": "lane-5", "model": "laneMark_2x1", "at": [3.5, 18], "rotation": 90 },
+        { "id": "lane-6", "model": "laneMark_2x1", "at": [3.5, 21], "rotation": 90 },
+        { "id": "lane-7", "model": "laneMark_2x1", "at": [3.5, 24], "rotation": 90 },
+        { "id": "crossing", "model": "crosswalk_4x7", "at": [3.5, 2.4], "rotation": 90 }
+      ]
+    },
+    {
+      "id": "sidewalk-south",
+      "name": "Acera del campus",
+      "size": [63, 5],
+      "floor": "sidewalk",
+      "visible": true,
+      "open": true,
+      "furniture": [
+        { "id": "hedge-1", "model": "hedge_4x1", "at": [2.6, 4.3] },
+        { "id": "hedge-2", "model": "hedge_4x1", "at": [7.199999999999999, 4.3] },
+        { "id": "hedge-3", "model": "hedge_4x1", "at": [11.799999999999999, 4.3] },
+        { "id": "hedge-4", "model": "hedge_4x1", "at": [16.4, 4.3] },
+        { "id": "hedge-5", "model": "hedge_4x1", "at": [21, 4.3] },
+        { "id": "hedge-6", "model": "hedge_4x1", "at": [25.6, 4.3] },
+        { "id": "hedge-7", "model": "hedge_4x1", "at": [30.2, 4.3] },
+        { "id": "hedge-8", "model": "hedge_4x1", "at": [34.8, 4.3] },
+        { "id": "hedge-9", "model": "hedge_4x1", "at": [39.4, 4.3] },
+        { "id": "hedge-10", "model": "hedge_4x1", "at": [44, 4.3] },
+        { "id": "hedge-11", "model": "hedge_4x1", "at": [48.6, 4.3] },
+        { "id": "hedge-12", "model": "hedge_4x1", "at": [53.199999999999996, 4.3] },
+        { "id": "hedge-13", "model": "hedge_4x1", "at": [57.8, 4.3] },
+        { "id": "light-1", "model": "streetlight_1x1", "at": [10, 0.5], "rotation": 180 },
+        { "id": "light-2", "model": "streetlight_1x1", "at": [28, 0.5], "rotation": 180 },
+        { "id": "light-3", "model": "streetlight_1x1", "at": [46, 0.5], "rotation": 180 }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "lucy-57", "from": "lucy-front", "side": "east", "at": 0, "to": "calle-57", "toAt": 0, "width": 10 },
+    { "id": "lucy-tracks", "from": "lucy-front", "side": "south", "at": 0, "to": "tracks", "toAt": 0, "width": 26 },
+    { "id": "57-road", "from": "calle-57", "side": "south", "at": 0, "to": "road", "toAt": 0, "width": 70 },
+    { "id": "tracks-park", "from": "tracks", "side": "south", "at": 0, "to": "park", "toAt": 0, "width": 26 },
+    { "id": "road-turn", "from": "road", "side": "south", "at": 0, "to": "road-south", "toAt": 0, "width": 7 },
+    { "id": "road-sidewalk", "from": "road", "side": "south", "at": 7, "to": "sidewalk-south", "toAt": 0, "width": 63 }
+  ],
+  "portals": [
+    { "id": "lucy", "room": "lucy-front", "zone": [11, 3, 13, 3.5], "arrive": [12, 6.3], "facing": "down", "to": { "floor": "lucy", "portal": "door" } },
+    { "id": "subway", "room": "calle-57", "zone": [8.1, 4.6, 10.3, 5.1], "arrive": [9.2, 6.4], "facing": "down", "to": { "floor": "subway", "portal": "door" } },
+    { "id": "chou", "room": "calle-57", "zone": [43.6, 4.6, 48.4, 5.2], "arrive": [46, 6.6], "facing": "down", "to": { "floor": "chou", "portal": "door" } },
+    { "id": "bus", "room": "calle-57", "zone": [-190, 0, -189, 1], "arrive": [59.6, 9], "facing": "down", "to": { "floor": "campus", "portal": "bus" } }
+  ],
+  "blocks": [[90, 0, 90.2, 22], [26, 25, 33, 25.2]],
+  "traffic": { "routes": [[[96, 11.75], [27.75, 11.75], [27.75, 44]], [[31.25, 44], [31.25, 15.25], [96, 15.25]]], "crossings": [[42.4, 9.6, 45.6, 17.4], [70.4, 9.6, 73.6, 17.4], [25.6, 17.8, 33.4, 21]], "cars": 4 },
+  "npcs": [
+    { "id": "walker-1", "person": "ped1", "room": "calle-57", "at": [24, 7.4], "facing": "right", "wander": [14, 6.2, 36, 8.6] },
+    { "id": "walker-2", "person": "ped2", "room": "calle-57", "at": [40, 7.6], "facing": "left", "wander": [22, 6.2, 54, 8.6] },
+    { "id": "walker-3", "person": "ped3", "room": "sidewalk-south", "at": [20, 2], "facing": "right", "wander": [2, 1.2, 60, 3.2] },
+    { "id": "walker-4", "person": "ped4", "room": "sidewalk-south", "at": [44, 2.6], "facing": "left", "wander": [2, 1.2, 60, 3.2] },
+    { "id": "walker-5", "person": "ped5", "room": "lucy-front", "at": [16, 7.6], "facing": "left", "wander": [2, 6.4, 24, 8.6] },
+    { "id": "walker-6", "person": "ped2", "room": "lucy-front", "at": [6, 8], "facing": "right", "wander": [2, 6.4, 24, 8.6] },
+    { "id": "piedrero-1", "person": "piedrero", "room": "calle-57", "at": [15.4, 6.4], "facing": "down" },
+    { "id": "piedrero-2", "person": "piedrero", "room": "tracks", "at": [21, 4.3], "facing": "left" }
+  ]
+}

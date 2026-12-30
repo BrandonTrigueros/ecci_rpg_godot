@@ -1,0 +1,28 @@
+{
+  "name": "ecci-rpg",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "models": "node scripts/generate-models.mjs",
+    "check": "tsc --noEmit && node scripts/check-world.ts",
+    "build": "npm run check && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^6.0.0",
+    "@fontsource/vt323": "^6.0.1",
+    "JSCPP": "^2.0.9",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

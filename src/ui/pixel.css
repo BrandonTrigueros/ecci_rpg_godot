@@ -1,0 +1,417 @@
+/* --- Pantallas pixeladas --- */
+
+.stage {
+  flex: 1;
+  min-height: 0;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: none;
+  outline: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* --- Computadora --- */
+
+.monitor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 10px solid #b9b7a8;
+  box-shadow: inset 0 0 0 3px #1b1d22, inset 0 0 0 4px #6b6a60;
+}
+
+.desktop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  font: 16px/1 VT323, monospace;
+  color: #10151f;
+  background: #4a8cde center / cover;
+  image-rendering: pixelated;
+  transform-origin: 0 0;
+}
+
+.desktop button,
+.desktop input,
+.desktop textarea {
+  color: inherit;
+  cursor: inherit;
+}
+
+.desktop button {
+  padding: 2px 8px;
+  background: #ece9d8;
+  border: 1px solid #1b2333;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #aca899;
+}
+
+.desktop button:active {
+  box-shadow: inset 1px 1px #aca899;
+}
+
+.desktop button:focus-visible {
+  outline: 1px dotted #10151f;
+}
+
+.desktop button.primary {
+  color: #ffffff;
+  background: #3a9440;
+}
+
+.desktop button.link {
+  padding: 0;
+  color: #1c4fb8;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.desktop input {
+  padding: 2px 4px;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+}
+
+.xp-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.xp-icons {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  display: grid;
+  gap: 6px;
+}
+
+.desktop .xp-shortcut {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  width: 84px;
+  padding: 3px 0;
+  background: none;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.xp-shortcut .xp-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.xp-shortcut span {
+  max-width: 100%;
+  padding: 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.xp-icons .xp-shortcut span {
+  color: #ffffff;
+  text-shadow: 1px 1px #10151f;
+}
+
+.desktop .xp-shortcut:focus {
+  outline: 1px dotted #ffffff;
+}
+
+.desktop .xp-shortcut:focus span {
+  color: #ffffff;
+  text-shadow: none;
+  background: #2f5fc0;
+}
+
+.xp-shortcut small {
+  color: #2f7d3a;
+}
+
+.xp-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100000;
+  display: flex;
+  height: 24px;
+  color: #ffffff;
+  background: linear-gradient(#5b93f2 2px, #2f63d4 2px 4px, #245adb 4px 20px, #1b46ab 20px);
+}
+
+.desktop .xp-start {
+  padding: 0 18px 0 12px;
+  font-size: 20px;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 1px 1px #1d4a1f;
+  background: linear-gradient(#7fce6e 2px, #44a03f 2px 19px, #2c7a2b 19px);
+  border: 0;
+  border-right: 2px solid #1d4a1f;
+  box-shadow: none;
+}
+
+.xp-tasks {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px 4px;
+}
+
+.desktop .xp-tasks button {
+  display: flex;
+  flex: 0 1 130px;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+  color: #ffffff;
+  white-space: nowrap;
+  background: #3c81f3;
+  border: 1px solid #1b46ab;
+  box-shadow: inset 1px 1px #76a8ff;
+}
+
+.desktop .xp-tasks button[aria-pressed='true'] {
+  background: #1e52b7;
+  box-shadow: inset 1px 1px #143a86;
+}
+
+.xp-clock {
+  flex: none;
+  padding: 4px 8px;
+  background: #1290e8;
+  border-left: 1px solid #0b5fa3;
+}
+
+.xp-menu {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  z-index: 100001;
+  display: grid;
+  width: 170px;
+  background: #ffffff;
+  border: 2px solid #1b46ab;
+}
+
+.xp-menu strong {
+  padding: 7px 8px;
+  font-weight: 400;
+  color: #ffffff;
+  background: #2f63d4;
+}
+
+.desktop .xp-menu button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  text-align: left;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.desktop .xp-menu button:hover {
+  color: #ffffff;
+  background: #2f5fc0;
+}
+
+.desktop .xp-menu .xp-off {
+  color: #ffffff;
+  background: #c4483d;
+}
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: min(480px, calc(100% - 110px));
+  height: min(330px, calc(100% - 40px));
+  overflow: hidden;
+  resize: both;
+  background: #ece9d8;
+  border: 3px solid #245adb;
+  border-top: 0;
+  box-shadow: 0 0 0 1px #10286b;
+}
+
+.window-bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 3px 3px 3px 6px;
+  color: #ffffff;
+  touch-action: none;
+  background: linear-gradient(#6ea2ff 2px, #2f6bea 2px 5px, #245adb 5px 18px, #1b46ab 18px);
+}
+
+.window-bar span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px #10286b;
+  white-space: nowrap;
+}
+
+.desktop .window-bar button {
+  width: 18px;
+  height: 16px;
+  padding: 0;
+  line-height: 12px;
+  color: #ffffff;
+  background: #3c81f3;
+  border-color: #ffffff;
+  box-shadow: none;
+}
+
+.desktop .window-bar .xp-close {
+  background: #d9512c;
+}
+
+.explorer,
+.editor,
+.browser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.explorer-bar,
+.explorer-new,
+.editor-tools,
+.browser-bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px;
+  border-bottom: 1px solid #aca899;
+}
+
+.explorer-bar span {
+  flex: 1;
+  padding: 3px 5px;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+}
+
+.explorer-items {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: flex-start;
+  align-items: flex-start;
+  padding: 8px;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.explorer-new small {
+  color: #b3261e;
+}
+
+.editor-text {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+}
+
+.gutter {
+  flex: none;
+  padding: 4px;
+  margin: 0;
+  overflow: hidden;
+  font: inherit;
+  color: #7a8797;
+  text-align: right;
+  background: #ece9d8;
+}
+
+.editor textarea {
+  flex: 1;
+  padding: 4px;
+  font: inherit;
+  white-space: pre;
+  resize: none;
+  background: #ffffff;
+  border: 0;
+  outline: 0;
+}
+
+.editor-tools input,
+.browser-bar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.editor footer {
+  padding: 4px;
+  color: #55606b;
+}
+
+.output {
+  height: 92px;
+  padding: 4px;
+  margin: 0;
+  overflow: auto;
+  font: inherit;
+  color: #d7e3d7;
+  white-space: pre-wrap;
+  background: #0c1016;
+}
+
+.output[data-state='good'] {
+  color: #8dffb0;
+}
+
+.output[data-state='bad'] {
+  color: #ffb09f;
+}
+
+.web-page {
+  flex: 1;
+  padding: 8px 14px;
+  overflow: auto;
+  line-height: 1.15;
+  background: #ffffff;
+}
+
+.web-page h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 400;
+  color: #1b46ab;
+  border-bottom: 2px solid #f2a53a;
+}
+
+.web-page p {
+  margin: 0 0 8px;
+}
+
+.web-page pre {
+  padding: 6px;
+  margin: 0 0 8px;
+  overflow: auto;
+  font: inherit;
+  color: #14305c;
+  background: #e8eefb;
+  border-left: 3px solid #2f63d4;
+}
+
+.web-page small {
+  color: #6b7688;
+}
