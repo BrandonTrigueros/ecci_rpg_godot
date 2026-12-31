@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskSolution" format=3]
+
+[ext_resource type="Script" path="res://tools/checks/task_solution.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+placeholder = "  // Escribe tu codigo aqui"
+lines = PackedStringArray("printf(\"Hola, ECCI!\\n\");")
+variants = Array[Dictionary]([
+  {
+    "body": "printf(\"hola ecci\");",
+    "low": 95,
+    "high": 100
+  }
+])

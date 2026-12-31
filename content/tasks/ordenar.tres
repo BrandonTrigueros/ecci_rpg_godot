@@ -35,6 +35,7 @@ output = "-2 0 3 3 3 10"
 
 [resource]
 script = ExtResource("1")
+stable_id = "ordenar"
 title = "Ordenamiento burbuja"
 file = "tareas/7_burbuja.c"
 reward = 1500

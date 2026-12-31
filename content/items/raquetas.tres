@@ -5,8 +5,10 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "raquetas"
 name = "Raquetas y bolita"
 description = "Prestadas en la tienda, para la mesa de ping pong de la asocia."
 icon = ExtResource("2")
 source = 2
 order = 13
+use_hint = "Se usan en la mesa de ping pong de la asocia. Luego se devuelven en la tienda."

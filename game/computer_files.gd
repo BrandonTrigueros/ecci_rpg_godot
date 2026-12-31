@@ -17,17 +17,17 @@ static func defaults() -> Dictionary[String, String]:
 
 
 static func read(path: String) -> String:
-	return Progress.files.get(path, defaults().get(path, ""))
+	return Progress.academics.files.get(path, defaults().get(path, ""))
 
 
 static func exists(path: String) -> bool:
-	return Progress.files.has(path) or defaults().has(path)
+	return Progress.academics.files.has(path) or defaults().has(path)
 
 
 ## Todas las rutas, en orden.
 static func paths() -> PackedStringArray:
 	var result := PackedStringArray(defaults().keys())
-	for path in Progress.files:
+	for path in Progress.academics.files:
 		if not result.has(path):
 			result.append(path)
 	result.sort()

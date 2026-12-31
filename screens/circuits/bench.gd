@@ -17,7 +17,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	super()
-	var pending := Circuit.all().filter(func(circuit: Circuit) -> bool: return not Progress.circuits.has(circuit.id))
+	var pending := Circuit.all().filter(func(circuit: Circuit) -> bool: return not Progress.academics.circuits.has(circuit.id))
 	show_circuit(pending[0] if pending else Circuit.all()[0])
 
 
@@ -93,7 +93,7 @@ func _paint_list() -> void:
 		var spot := hotspot(circuit.title, 4, y, 24, 24, show_circuit.bind(circuit))
 		panel(4, y, 24, 24, "#e0a33f" if active else "#46607c" if spot.hover else "#2f4359", active)
 		text(str(i + 1), 12, y + 8, "#2a1a08" if active else INK)
-		if Progress.circuits.has(circuit.id):
+		if Progress.academics.circuits.has(circuit.id):
 			fill("#7dff9b", 20, y + 3, 5, 5)
 	button("?", 4, 174, 24, 24, func() -> void: _reading = true, "#3d5f96")
 

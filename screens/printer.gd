@@ -59,11 +59,9 @@ func paint(step: float) -> void:
 
 
 func _start() -> void:
-	if Progress.sheets == 0:
+	if not Progress.take_sheet():
 		_message = "No hay hojas. Se compran en la tienda del segundo piso."
 		return
-	Progress.sheets -= 1
-	Progress.save()
 	_quality = -1
 	_phase = Phase.ALIGN
 	_time = 0.0
@@ -104,12 +102,11 @@ func _advance(step: float, pressing: bool) -> void:
 func _finish() -> void:
 	_quality = roundi(100 * (0.35 * (1 - absf(_skew)) + 0.65 * minf(_good_time / PRESSURE_SECONDS, 1)))
 	_phase = Phase.IDLE
-	var left := "Quedan %d hojas." % Progress.sheets
+	var left := "Quedan %d hojas." % Progress.inventory.sheets
 	if _quality < JAM_QUALITY:
 		_message = "Calidad %d %%: la hoja se atascó. %s" % [_quality, left]
 		return
-	Progress.prints.append({ "file": _file, "quality": _quality, "code": ComputerFiles.read(_file) })
-	Progress.save()
+	Progress.add_print(_file, ComputerFiles.read(_file), _quality)
 	_message = "Impresa con %d %% de calidad. %s" % [_quality, left]
 
 
@@ -159,7 +156,7 @@ func _paint_machine() -> void:
 	fill("#9aa4ae", left + 2, 112, 156, 10)
 	panel(left + 8, 72, 84, 24, "#26331f", true)
 	text(["LISTA", "CENTRA", "IMPRIME"][_phase], left + 12, 75, "#b7e08a")
-	text("HOJAS %d" % Progress.sheets, left + 12, 85, "#b7e08a")
+	text("HOJAS %d" % Progress.inventory.sheets, left + 12, 85, "#b7e08a")
 	fill("#6fe08f" if _phase == Phase.IDLE else "#ffb35c", left + 98, 74, 5, 5)
 	if _phase == Phase.IDLE:
 		primary = "IMPRIMIR"

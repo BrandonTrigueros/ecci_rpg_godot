@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "purple"
 name = "BT"
 sheet = ExtResource("2")
 dialogue = ExtResource("3")

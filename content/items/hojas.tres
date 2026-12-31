@@ -5,8 +5,10 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "hojas"
 name = "Hojas (x5)"
 price = 300
 description = "Cinco hojas para la impresora."
 icon = ExtResource("2")
 order = 3
+paper_sheets = 5

@@ -26,7 +26,8 @@ func _ready() -> void:
 		_rows[item] = row
 	_refresh()
 	_say(greeting)
-	(_rows.values()[0] as ItemRow).button.grab_focus()
+	if _rows:
+		(_rows.values()[0] as ItemRow).button.grab_focus()
 
 
 func _input(event: InputEvent) -> void:
@@ -36,7 +37,7 @@ func _input(event: InputEvent) -> void:
 func _refresh() -> void:
 	_wallet.text = Game.money(Progress.money)
 	for item in _rows:
-		var owned := Progress.sheets if item.id() == "hojas" else Progress.count(item.id())
+		var owned := Progress.inventory.sheets if item.paper_sheets > 0 else Progress.count(item.id())
 		_rows[item].show_item(item, item.name, "%s Tienes: %d." % [item.description, owned], Game.money(item.price))
 
 

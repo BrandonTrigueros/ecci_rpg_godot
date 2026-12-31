@@ -5,8 +5,10 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "calculadora"
 name = "Calculadora"
 price = 2500
 description = "Muestra los valores exactos en los bancos de circuitos."
 icon = ExtResource("2")
 order = 4
+use_hint = "La calculadora se usa sola en los bancos de circuitos."

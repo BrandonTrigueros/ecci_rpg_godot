@@ -47,8 +47,7 @@ func close() -> void:
 		await RenderingServer.frame_post_draw
 		var picture := (%Canvas as SubViewport).get_texture().get_image()
 		picture.convert(Image.FORMAT_RGB8)
-		Progress.boards[target.key()] = picture.save_png_to_buffer()
-		Progress.save()
+		Progress.draw_on_board(target.key(), picture.save_png_to_buffer())
 		target.show_drawing(picture)
 	super()
 

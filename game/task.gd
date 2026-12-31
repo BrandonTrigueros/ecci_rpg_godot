@@ -3,6 +3,8 @@ class_name Task extends Resource
 
 const FOLDER := "res://content/tasks"
 
+## Clave permanente de la partida. Al duplicar el recurso, dale una clave nueva.
+@export var stable_id := ""
 @export var title := ""
 ## Ruta del archivo en la computadora del juego.
 @export var file := ""
@@ -26,12 +28,28 @@ static var _all: Array[Task] = []
 
 
 func id() -> String:
-	return resource_path.get_file().get_basename()
+	return stable_id
 
 
 static func all() -> Array[Task]:
 	if _all.is_empty():
 		for path in ResourceLoader.list_directory(FOLDER):
+			if not path.ends_with(".tres"):
+				continue
 			_all.append(load(FOLDER.path_join(path)))
 		_all.sort_custom(func(a: Task, b: Task) -> bool: return a.order < b.order)
 	return _all
+
+
+static func find(id_value: String) -> Task:
+	for task in all():
+		if task.id() == id_value:
+			return task
+	return null
+
+
+static func for_file(path: String) -> Task:
+	for task in all():
+		if task.file == path:
+			return task
+	return null

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "chocolate"
 name = "Chocolate caliente"
 price = 850
 description = "Más rápido por 60 s."

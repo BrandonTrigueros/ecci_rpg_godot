@@ -6,6 +6,9 @@ const SIZE := Vector2(3.8, 0.93)
 const PLACE := Vector3(0, 1.095, 0.245)
 const SHADER := preload("res://render/world.gdshader")
 
+## Identificador permanente y único, aunque se mueva de sala.
+@export var board_id := ""
+
 var _drawing: MeshInstance3D
 
 
@@ -16,7 +19,7 @@ func _ready() -> void:
 
 ## Identifica la pizarra en la partida.
 func key() -> String:
-	return "%s/%s/%s" % [owner.scene_file_path.get_file().get_basename(), get_parent().name, name]
+	return board_id
 
 
 func load_drawing() -> Image:

@@ -25,6 +25,7 @@ output = "0 -1"
 
 [resource]
 script = ExtResource("1")
+stable_id = "intercambio"
 title = "Punteros: intercambio"
 file = "tareas/6_punteros.c"
 reward = 1100

@@ -9,6 +9,7 @@ output = "Hola, ECCI!"
 
 [resource]
 script = ExtResource("1")
+stable_id = "hola"
 title = "Hola, ECCI"
 file = "tareas/1_hola.c"
 reward = 300

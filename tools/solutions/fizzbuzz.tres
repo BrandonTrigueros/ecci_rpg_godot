@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TaskSolution" format=3]
+
+[ext_resource type="Script" path="res://tools/checks/task_solution.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+placeholder = "    printf(\"%d\\n\", i);"
+lines = PackedStringArray("if (i % 15 == 0) printf(\"FizzBuzz\\n\");", "else if (i % 3 == 0) printf(\"Fizz\\n\");", "else if (i % 5 == 0) printf(\"Buzz\\n\");", "else printf(\"%d\\n\", i);")

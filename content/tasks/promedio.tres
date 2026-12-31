@@ -30,6 +30,7 @@ output = "67.67"
 
 [resource]
 script = ExtResource("1")
+stable_id = "promedio"
 title = "Promedio del semestre"
 file = "tareas/2_promedio.c"
 reward = 500

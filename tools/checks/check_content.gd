@@ -9,13 +9,36 @@ const TRIED_ACTIONS: PackedStringArray = ["abajo", "continuar", "derecha", "cont
 
 
 func run() -> void:
+	for folder: String in [Item.FOLDER, Task.FOLDER, Game.PEOPLE_FOLDER]:
+		var ids := {}
+		var paths := {}
+		for file in ResourceLoader.list_directory(folder):
+			if not file.ends_with(".tres"):
+				continue
+			var resource: Resource = load(folder.path_join(file))
+			var id: String = resource.get("stable_id")
+			_check_id(ids, id, resource.resource_path)
+			if resource is Task:
+				_check_id(paths, resource.file, resource.resource_path)
+			if resource is Item:
+				expect(resource.price >= 0, "Precio negativo en %s" % file)
 	_check_floors()
 	_check_dialogues()
 	_check_pages()
 	await _check_screens()
 
 
+func _check_id(seen: Dictionary, id: String, location: String) -> void:
+	if id.strip_edges().is_empty() or id != id.strip_edges():
+		errors.append("Identificador vacío o con espacios en %s" % location)
+	elif seen.has(id):
+		errors.append("Identificador duplicado '%s' en %s y %s" % [id, location, seen[id]])
+	else:
+		seen[id] = location
+
+
 func _check_floors() -> void:
+	var boards := {}
 	var floors: Dictionary[String, Floor] = {}
 	for file in ResourceLoader.list_directory(FLOORS):
 		var item: Floor = (load(FLOORS.path_join(file)) as PackedScene).instantiate()
@@ -23,6 +46,9 @@ func _check_floors() -> void:
 		add_child(item)
 		floors[file.get_basename()] = item
 	for id in floors:
+		for prop in floors[id].props:
+			if prop is Whiteboard:
+				_check_id(boards, prop.board_id, "%s/%s" % [id, floors[id].get_path_to(prop)])
 		for portal in floors[id].portals:
 			var exists := floors.has(portal.target_floor) and floors[portal.target_floor].find_portal(portal.target_portal)
 			expect(exists, "%s: el portal %s lleva a %s/%s, que no existe" % [id, portal.name, portal.target_floor, portal.target_portal])

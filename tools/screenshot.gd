@@ -23,7 +23,12 @@ func _take(shot: Dictionary, folder: String) -> void:
 	if shot.has("x"):
 		_main._put_player(Vector3(shot.x, 0, shot.z), int(shot.get("facing", 0)))
 	for field: String in shot.get("progress", {}):
-		Progress.set(field, shot.progress[field])
+		var value: Variant = shot.progress[field]
+		match field:
+			"money": Progress.wallet.balance = int(value)
+			"items", "sheets": Progress.inventory.set(field, value)
+			"files", "tasks", "grades", "circuits", "prints": Progress.academics.set(field, value)
+			_: Progress.set(field, value)
 	if shot.has("screen"):
 		Game.open_screen(shot.screen)
 	if shot.has("eval"):
