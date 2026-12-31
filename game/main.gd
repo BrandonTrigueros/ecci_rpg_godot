@@ -37,7 +37,7 @@ func _ready() -> void:
 
 ## Coloca al personaje de la partida en el punto de inicio.
 func start_game() -> void:
-	_player.person = Game.people[Progress.character]
+	_player.person = Game.people.get(Progress.character, Game.people.player)
 	_player.boost_left = 0.0
 	load_floor(start_floor)
 	_put_player(_floor().get_node("%Inicio").global_position, Facing.UP)

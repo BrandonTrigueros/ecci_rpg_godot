@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskSolution" format=3]
+
+[ext_resource type="Script" path="res://tools/checks/task_solution.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+placeholder = "  // Caso base y caso recursivo\n  return 0;"
+lines = PackedStringArray("if (n == 0) return 1;", "return n * factorial(n - 1);")
+variants = Array[Dictionary]([
+  {
+    "body": "int n; int r = 1; scanf(\"%d\", &n); for (int i = 2; i <= n; i++) r = r * i; printf(\"%d\\n\", r);",
+    "low": 70,
+    "high": 89
+  }
+])

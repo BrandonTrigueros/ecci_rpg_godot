@@ -8,7 +8,7 @@ var player: Player
 var floor_node: Floor
 ## Objeto o persona con quien se está interactuando.
 var target: Node3D
-## Todas las personas, por su archivo (sin extensión).
+## Todas las personas por su clave permanente.
 var people: Dictionary[String, Person] = {}
 
 var _locks := 0
@@ -18,7 +18,10 @@ var _dialogue: DialogueResource
 
 func _ready() -> void:
 	for file in ResourceLoader.list_directory(PEOPLE_FOLDER):
-		people[file.get_basename()] = load(PEOPLE_FOLDER.path_join(file))
+		if not file.ends_with(".tres"):
+			continue
+		var person: Person = load(PEOPLE_FOLDER.path_join(file))
+		people[person.stable_id] = person
 
 
 ## Mientras haya un bloqueo el jugador no se mueve ni interactúa.

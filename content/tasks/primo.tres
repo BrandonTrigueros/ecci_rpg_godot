@@ -45,6 +45,7 @@ output = "primo"
 
 [resource]
 script = ExtResource("1")
+stable_id = "primo"
 title = "Numeros primos"
 file = "tareas/4_primo.c"
 reward = 900

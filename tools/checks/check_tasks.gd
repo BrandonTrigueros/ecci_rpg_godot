@@ -2,26 +2,6 @@ extends Check
 ## El compilador de C, las tareas con su solución de referencia y los circuitos.
 
 const MAIN := "#include <stdio.h>\nint main() {\n%s\nreturn 0;\n}"
-## Solución de cada tarea: la parte de la plantilla que se reemplaza y los bloques que van ahí.
-const SOLUTIONS: Dictionary[String, Array] = {
-	"hola": ["  // Escribe tu codigo aqui", ["printf(\"Hola, ECCI!\\n\");"]],
-	"promedio": ["  // Cuidado: 5 / 2 es 2, pero 5 / 2.0 es 2.5", ["printf(\"%.2f\\n\", (a + b + c) / 3.0);"]],
-	"fizzbuzz": ["    printf(\"%d\\n\", i);", ["if (i % 15 == 0) printf(\"FizzBuzz\\n\");", "else if (i % 3 == 0) printf(\"Fizz\\n\");", "else if (i % 5 == 0) printf(\"Buzz\\n\");", "else printf(\"%d\\n\", i);"]],
-	"primo": ["  // Devuelve 1 si n es primo y 0 si no\n  return 0;", ["if (n < 2) return 0;", "for (int i = 2; i * i <= n; i++) {", "if (n % i == 0) return 0;", "}", "return 1;"]],
-	"factorial": ["  // Caso base y caso recursivo\n  return 0;", ["if (n == 0) return 1;", "return n * factorial(n - 1);"]],
-	"intercambio": ["  // *a es el valor al que apunta a", ["int t;", "t = *a;", "*a = *b;", "*b = t;"]],
-	"ordenar": ["  // Ordena v aqui", ["for (int i = 0; i < n; i++) {", "for (int j = 0; j < n - 1; j++) {", "if (v[j] > v[j + 1]) {", "int t = v[j];", "v[j] = v[j + 1];", "v[j + 1] = t;", "}", "}", "}"]],
-}
-## Soluciones con otro formato, y trampas o errores que no deben aprobar: tarea, código, nota mínima y máxima.
-const VARIANTS: Array[Array] = [
-	["hola", "printf(\"hola ecci\");", 95, 100],
-	["promedio", "float a, b, c; scanf(\"%f %f %f\", &a, &b, &c); printf(\"El promedio es: %.3f\\n\", (a + b + c) / 3);", 85, 95],
-	["promedio", "int a, b, c; scanf(\"%d %d %d\", &a, &b, &c); printf(\"%d\\n\", (a + b + c) / 3);", 0, 69],
-	["primo", "int n; int d = 0; scanf(\"%d\", &n); for (int i = 1; i <= n; i++) if (n % i == 0) d++; if (d == 2) printf(\"%d es primo\\n\", n); else printf(\"%d no es primo\\n\", n);", 85, 95],
-	["primo", "printf(\"primo\\n\");", 0, 69],
-	["factorial", "int n; int r = 1; scanf(\"%d\", &n); for (int i = 2; i <= n; i++) r = r * i; printf(\"%d\\n\", r);", 70, 89],
-	["ordenar", "printf(\"1 2 7 9\\n\");", 0, 69],
-]
 ## Programas sueltos que ejercitan el compilador: cuerpo de main, entrada y salida.
 const PROGRAMS: Array[Array] = [
 	["printf(\"%d %d %d %d\", 7 / 2, -7 / 2, -7 % 3, 2 + 3 * 4 - 1);", "", "3 -3 -1 13"],
@@ -80,19 +60,26 @@ func _check_language() -> void:
 
 func _check_tasks() -> void:
 	for task in Task.all():
-		var solution := SOLUTIONS[task.id()]
-		var code := task.starter.replace(solution[0], "\n".join(solution[1]))
-		for line: String in solution[1]:
+		var solution := TaskSolution.for_task(task)
+		if not solution:
+			errors.append("Falta tools/solutions/%s.tres para %s" % [task.id(), task.title])
+			continue
+		if solution.placeholder.is_empty() or solution.lines.is_empty() or task.starter.count(solution.placeholder) != 1:
+			errors.append("Tarea %s: revisa el marcador y los bloques de la solución" % task.id())
+			continue
+		if task.tests.is_empty() or task.skills.is_empty() or not Array(task.skills).all(func(skill: String) -> bool: return Grading.SKILLS.has(skill)):
+			errors.append("Tarea %s: faltan ejemplos o habilidades válidas" % task.id())
+			continue
+		var code := solution.program(task)
+		for line in solution.lines:
 			expect(line in task.blocks, "Tarea %s: falta el bloque %s" % [task.id(), line])
-		expect(code != task.starter, "Tarea %s: la solución ya no encaja en su plantilla" % task.id())
 		var best := Grading.grade(task, code, 100)
 		expect(best.grade == 100, "Tarea %s: la solución de referencia saca %d: %s" % [task.id(), best.grade, best.comment])
 		var blank := Grading.grade(task, task.starter, 100).grade
 		expect(blank < Progress.PASSING_GRADE, "Tarea %s: la plantilla sin resolver saca %d" % [task.id(), blank])
-	for variant: Array in VARIANTS:
-		var task: Task = load("%s/%s.tres" % [Task.FOLDER, variant[0]])
-		var review := Grading.grade(task, MAIN % variant[1], 100)
-		expect(review.grade >= variant[2] and review.grade <= variant[3], "Tarea %s: esta variante saca %d y se esperaba %d-%d (%s): %s" % [variant[0], review.grade, variant[2], variant[3], review.comment, variant[1]])
+		for sample in solution.variants:
+			var review := Grading.grade(task, MAIN % sample.body, 100)
+			expect(review.grade >= sample.low and review.grade <= sample.high, "Tarea %s: nota %d fuera de %d-%d" % [task.id(), review.grade, sample.low, sample.high])
 
 
 func _check_circuits() -> void:

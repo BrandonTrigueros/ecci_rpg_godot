@@ -1,142 +1,140 @@
 extends Node
-## Avance de la partida: dinero, mochila, tareas y archivos. Se guarda solo con cada cambio.
+## Fachada de la partida. Cada acción confirma juntos los cambios de varios componentes.
+const PASSING_GRADE := AcademicProgress.PASSING_GRADE
 
-const SECTION := "partida"
-const STARTING_MONEY := 3000
-const STARTING_SHEETS := 2
-const SHEETS_PER_PACK := 5
-const PASSING_GRADE := 70
-## Lo que se guarda.
-const FIELDS: PackedStringArray = ["character", "money", "sheets", "items", "files", "tasks", "grades", "circuits", "prints", "boards", "records"]
-
-## Archivo de content/people, sin extensión.
 var character := "player"
-var money := STARTING_MONEY
-var sheets := STARTING_SHEETS
-## Cantidad de cada objeto, por su archivo de content/items.
-var items: Dictionary[String, int] = {}
-## Archivos de la computadora: ruta y contenido.
-var files: Dictionary[String, String] = {}
-## Tareas aprobadas.
-var tasks: PackedStringArray = []
-## Mejor nota de cada tarea entregada.
-var grades: Dictionary[String, int] = {}
-## Circuitos resueltos.
-var circuits: PackedStringArray = []
-## Hojas impresas: { file, code, quality }, con la calidad de 0 a 100.
-var prints: Array[Dictionary] = []
-## Dibujos de las pizarras, como PNG.
+var wallet := Wallet.new()
+var inventory := Inventory.new()
+var academics := AcademicProgress.new()
 var boards: Dictionary[String, PackedByteArray] = {}
-## Mejor puntaje en cada juego.
 var records: Dictionary[String, int] = {}
+var money: int:
+	get: return wallet.balance
 
-## Las pruebas trabajan sin tocar la partida real.
 var saving := true
-var path := "user://partida.cfg"
+var store := SaveStore.new("user://partida.cfg")
 
 
 func _ready() -> void:
-	load_game()
+	var error := load_game()
+	if error != OK and error != ERR_FILE_NOT_FOUND:
+		push_warning("Partida incompatible o dañada. Guardado desactivado para proteger el archivo (%s)." % error_string(error))
 
 
-func load_game() -> void:
-	var stored := ConfigFile.new()
-	if stored.load(path) != OK:
-		return
-	for field in FIELDS:
-		set(field, stored.get_value(SECTION, field, get(field)))
+func snapshot() -> Dictionary:
+	return {
+		"character": character, "money": money, "sheets": inventory.sheets,
+		"items": inventory.items, "files": academics.files, "tasks": academics.tasks,
+		"grades": academics.grades, "circuits": academics.circuits,
+		"prints": academics.prints, "boards": boards, "records": records,
+	}
 
 
-## Partida nueva. Las pizarras son del edificio y se conservan.
-func restart(new_character: String) -> void:
-	var kept := boards
-	reset()
-	character = new_character
-	boards = kept
-	save()
-
-
-## Partida nueva desde cero, también sin dibujos en las pizarras. Conserva el personaje.
-func reset() -> void:
-	money = STARTING_MONEY
-	sheets = STARTING_SHEETS
-	items = {}
-	files = {}
-	tasks = []
-	grades = {}
-	circuits = []
-	prints = []
-	boards = {}
-	records = {}
-	save()
+func load_game() -> Error:
+	var data := {}
+	var error := store.read(data)
+	if error != OK:
+		return error
+	character = data.character
+	wallet.balance = data.money
+	inventory.sheets = data.sheets
+	inventory.items.assign(data.items)
+	academics.files.assign(data.files)
+	academics.tasks = data.tasks
+	academics.grades.assign(data.grades)
+	academics.circuits = data.circuits
+	academics.prints.assign(data.prints)
+	boards.assign(data.boards)
+	records.assign(data.records)
+	return OK
 
 
 func save() -> void:
 	if not saving:
 		return
-	var stored := ConfigFile.new()
-	for field in FIELDS:
-		stored.set_value(SECTION, field, get(field))
-	var error := stored.save(path)
-	if error:
-		push_warning("No se pudo guardar la partida: %s." % error_string(error))
+	var error := store.write(snapshot())
+	if error != OK:
+		push_warning("No se pudo guardar la partida (%s)." % error_string(error))
 
 
-func earn(amount: int) -> void:
-	money += amount
+## Al cambiar de personaje las pizarras permanecen en el edificio.
+func restart(new_character: String) -> void:
+	character = new_character
+	reset(true)
+
+
+func reset(keep_boards := false) -> void:
+	wallet = Wallet.new()
+	inventory = Inventory.new()
+	academics = AcademicProgress.new()
+	records = {}
+	if not keep_boards:
+		boards = {}
 	save()
 
 
-## Paga `amount` o, si no alcanza, todo lo que haya. Devuelve lo pagado.
 func pay(amount: int) -> int:
-	var paid := mini(amount, money)
-	money -= paid
+	var paid := wallet.pay(amount)
 	save()
 	return paid
 
 
 func count(item_id: String) -> int:
-	return items.get(item_id, 0)
+	return inventory.count(item_id)
 
 
-## Agrega objetos a la mochila; con un número negativo los quita.
 func give(item_id: String, amount := 1) -> void:
-	items[item_id] = maxi(count(item_id) + amount, 0)
+	inventory.give(item_id, amount)
 	save()
 
 
 func buy(item: Item) -> bool:
-	if money < item.price:
+	if not wallet.try_pay(item.price):
 		return false
-	money -= item.price
-	if item.id() == "hojas":
-		sheets += SHEETS_PER_PACK
-	else:
-		items[item.id()] = count(item.id()) + 1
+	inventory.receive(item)
 	save()
 	return true
 
 
-## Usa un objeto de la mochila y devuelve lo que pasó.
 func use(item: Item) -> String:
-	match item.id():
-		"calculadora": return "La calculadora se usa sola en los bancos de circuitos."
-		"raquetas": return "Se usan en la mesa de ping pong de la asocia. Luego se devuelven en la tienda."
-	if count(item.id()) == 0:
+	if item.use_hint:
+		return item.use_hint
+	if not inventory.consume(item):
 		return "Ya no te queda."
-	give(item.id(), -1)
+	save()
 	if item.boost_speed == 0:
 		return "Un poco mejor."
 	Game.speed_up(item.boost_speed, item.boost_seconds)
 	return "%s: caminas más rápido por %d s." % [item.name, item.boost_seconds]
 
 
-func set_file(path: String, text: String) -> void:
-	files[path] = text
+func take_sheet() -> bool:
+	if not inventory.take_sheet():
+		return false
+	save()
+	return true
+
+
+func add_print(path: String, code: String, quality: int) -> void:
+	academics.add_print(path, code, quality)
 	save()
 
 
-## Guarda el puntaje si supera el anterior y dice si fue récord.
+func set_file(path: String, text: String) -> void:
+	academics.files[path] = text
+	save()
+
+
+func erase_file(path: String) -> void:
+	academics.files.erase(path)
+	save()
+
+
+func draw_on_board(id: String, png: PackedByteArray) -> void:
+	boards[id] = png
+	save()
+
+
 func score(game: String, points: int) -> bool:
 	if points <= records.get(game, 0):
 		return false
@@ -145,27 +143,16 @@ func score(game: String, points: int) -> bool:
 	return true
 
 
-## Marca un circuito como resuelto; solo la primera vez paga y devuelve true.
 func solve_circuit(id: String, reward: int) -> bool:
-	if circuits.has(id):
+	if not academics.solve_circuit(id):
 		return false
-	circuits.append(id)
-	earn(reward)
+	wallet.earn(reward)
+	save()
 	return true
 
 
-## Entrega una impresión con su nota; paga lo que mejore la anterior y devuelve el pago.
 func hand_in(sheet: Dictionary, task: Task, grade: int) -> int:
-	var best: int = grades.get(task.id(), 0)
-	var payment := maxi(_scholarship(task.reward, grade) - _scholarship(task.reward, best), 0)
-	prints.erase(sheet)
-	grades[task.id()] = maxi(best, grade)
-	if grade >= PASSING_GRADE and not tasks.has(task.id()):
-		tasks.append(task.id())
-	earn(payment)
+	var payment := academics.hand_in(sheet, task, grade)
+	wallet.earn(payment)
+	save()
 	return payment
-
-
-## Beca de una tarea según su nota; sin aprobar no paga.
-static func _scholarship(reward: int, grade: int) -> int:
-	return roundi(reward * grade / 100.0) if grade >= PASSING_GRADE else 0

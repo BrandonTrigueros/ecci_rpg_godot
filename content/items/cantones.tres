@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "cantones"
 name = "Arroz cantonés"
 price = 2600
 description = "Porción para dos. O para uno. 140 s."

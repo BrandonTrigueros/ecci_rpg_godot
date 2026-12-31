@@ -1,6 +1,8 @@
 class_name Person extends Resource
 ## Alguien que puede aparecer en el mapa y hablar. Se guarda en content/people.
 
+## Clave permanente de la partida. Al duplicar el recurso, dale una clave nueva.
+@export var stable_id := ""
 @export var name := ""
 ## Hoja de cuatro filas (abajo, izquierda, derecha y arriba) con fotogramas cuadrados.
 @export var sheet: Texture2D

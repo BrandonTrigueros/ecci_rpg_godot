@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "teriyaki"
 name = "Pollo teriyaki"
 price = 3000
 description = "Con arroz y vegetales. 120 s."

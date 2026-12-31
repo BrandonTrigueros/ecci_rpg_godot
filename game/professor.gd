@@ -14,7 +14,7 @@ var _thread: Thread
 
 ## Hojas impresas que se pueden entregar.
 func offers() -> Array[Dictionary]:
-	var sheets := Progress.prints.filter(func(sheet: Dictionary) -> bool: return _task_of(sheet) != null)
+	var sheets := Progress.academics.prints.filter(func(sheet: Dictionary) -> bool: return _task_of(sheet) != null)
 	return sheets.slice(0, MAX_OFFERS)
 
 
@@ -42,7 +42,4 @@ func show_review() -> void:
 
 
 static func _task_of(sheet: Dictionary) -> Task:
-	for task in Task.all():
-		if task.file == sheet.file:
-			return task
-	return null
+	return Task.find(sheet.task_id)

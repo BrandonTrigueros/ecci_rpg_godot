@@ -8,6 +8,7 @@ const PARTS: Dictionary[String, String] = {
 	"tareas": "res://tools/checks/check_tasks.gd",
 	"mapa": "res://tools/checks/check_map.gd",
 	"recorrido": "res://tools/checks/check_walk.gd",
+	"guardado": "res://tools/checks/check_save.gd",
 	"partida": "res://tools/checks/check_play.gd",
 }
 
@@ -29,7 +30,16 @@ func _ready() -> void:
 	var names := OS.get_cmdline_user_args()
 	var failed := false
 	for part: String in names if names else PackedStringArray(PARTS.keys()):
-		var check: Check = (load(PARTS[part]) as GDScript).new()
+		if not PARTS.has(part):
+			printerr("Grupo de pruebas desconocido: %s" % part)
+			get_tree().quit(1)
+			return
+		var script := load(PARTS[part]) as GDScript
+		if not script or not script.can_instantiate():
+			printerr("No se pudo cargar la validación de %s" % part)
+			get_tree().quit(1)
+			return
+		var check: Check = script.new()
 		add_child(check)
 		@warning_ignore("redundant_await")
 		await check.run()

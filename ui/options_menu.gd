@@ -49,7 +49,7 @@ func _show_main() -> void:
 
 
 func _show_characters() -> void:
-	_show_section(_characters, _character_list.get_node(Progress.character))
+	_show_section(_characters, _character_list.get_node(Progress.character if _character_list.has_node(Progress.character) else "player"))
 
 
 func _show_section(section: Control, focused: Control) -> void:

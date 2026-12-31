@@ -54,6 +54,7 @@ FizzBuzz"
 
 [resource]
 script = ExtResource("1")
+stable_id = "fizzbuzz"
 title = "FizzBuzz"
 file = "tareas/3_fizzbuzz.c"
 reward = 700

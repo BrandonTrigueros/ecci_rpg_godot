@@ -30,6 +30,7 @@ output = "3628800"
 
 [resource]
 script = ExtResource("1")
+stable_id = "factorial"
 title = "Factorial recursivo"
 file = "tareas/5_factorial.c"
 reward = 900

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1")
+stable_id = "subveggie"
 name = "Sub vegetariano"
 price = 2500
 description = "Con todos los vegetales. 120 s."

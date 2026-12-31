@@ -119,11 +119,11 @@ static func _pages() -> Array[WebPage]:
 static func _tasks_page() -> WebPage:
 	var tasks := Task.all()
 	var blocks: PackedStringArray = [
-		"Aprobadas: %d de %d. Se entregan impresas a la profesora, en el Laboratorio 101." % [Progress.tasks.size(), tasks.size()],
+		"Aprobadas: %d de %d. Se entregan impresas a la profesora, en el Laboratorio 101." % [Progress.academics.tasks.size(), tasks.size()],
 		"La nota: %d puntos por la salida, %d por la implementación y %d por la impresión. Se aprueba con %d." % [Grading.OUTPUT_POINTS, Grading.IMPLEMENTATION_POINTS, Grading.PRESENTATION_POINTS, Progress.PASSING_GRADE],
 	]
 	for task in tasks:
-		var status := "nota %d" % Progress.grades[task.id()] if Progress.grades.has(task.id()) else "pendiente"
+		var status := "nota %d" % Progress.academics.grades[task.id()] if Progress.academics.grades.has(task.id()) else "pendiente"
 		blocks.append("%s (%s): %s. Beca de hasta %s. Teoría:" % [task.title, task.file, status, Game.money(task.reward)])
 		blocks.append("> " + task.theory)
 	return WebPage.create("tareas.ecci", "Tareas del curso", blocks)

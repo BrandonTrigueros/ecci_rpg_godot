@@ -21,8 +21,8 @@ func _ready() -> void:
 		(_rows.values()[0] as ItemRow).button.grab_focus()
 	else:
 		_message.text = "La mochila está vacía."
-	var lines: PackedStringArray = ["Dinero: %s · Hojas: %d · Tareas: %d · Circuitos: %d" % [Game.money(Progress.money), Progress.sheets, Progress.tasks.size(), Progress.circuits.size()]]
-	for sheet in Progress.prints:
+	var lines: PackedStringArray = ["Dinero: %s · Hojas: %d · Tareas: %d · Circuitos: %d" % [Game.money(Progress.money), Progress.inventory.sheets, Progress.academics.tasks.size(), Progress.academics.circuits.size()]]
+	for sheet in Progress.academics.prints:
 		lines.append("Impreso: %s (%d %%)" % [sheet.file, sheet.quality])
 	(%Summary as Label).text = "\n".join(lines)
 

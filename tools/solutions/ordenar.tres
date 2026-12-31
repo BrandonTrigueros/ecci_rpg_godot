@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskSolution" format=3]
+
+[ext_resource type="Script" path="res://tools/checks/task_solution.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+placeholder = "  // Ordena v aqui"
+lines = PackedStringArray("for (int i = 0; i < n; i++) {", "for (int j = 0; j < n - 1; j++) {", "if (v[j] > v[j + 1]) {", "int t = v[j];", "v[j] = v[j + 1];", "v[j + 1] = t;", "}", "}", "}")
+variants = Array[Dictionary]([
+  {
+    "body": "printf(\"1 2 7 9\\n\");",
+    "low": 0,
+    "high": 69
+  }
+])

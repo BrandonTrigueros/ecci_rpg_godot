@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TaskSolution" format=3]
+
+[ext_resource type="Script" path="res://tools/checks/task_solution.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+placeholder = "  // Devuelve 1 si n es primo y 0 si no\n  return 0;"
+lines = PackedStringArray("if (n < 2) return 0;", "for (int i = 2; i * i <= n; i++) {", "if (n % i == 0) return 0;", "}", "return 1;")
+variants = Array[Dictionary]([
+  {
+    "body": "int n; int d = 0; scanf(\"%d\", &n); for (int i = 1; i <= n; i++) if (n % i == 0) d++; if (d == 2) printf(\"%d es primo\\n\", n); else printf(\"%d no es primo\\n\", n);",
+    "low": 85,
+    "high": 95
+  },
+  {
+    "body": "printf(\"primo\\n\");",
+    "low": 0,
+    "high": 69
+  }
+])

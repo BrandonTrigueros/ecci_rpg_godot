@@ -43,8 +43,8 @@ func _show_folder(folder: String) -> void:
 func _add_file(path: String) -> void:
 	var detail := ""
 	for task in Task.all():
-		if task.file == path and Progress.grades.has(task.id()):
-			detail = "\nnota %d" % Progress.grades[task.id()]
+		if task.file == path and Progress.academics.grades.has(task.id()):
+			detail = "\nnota %d" % Progress.academics.grades[task.id()]
 	_add_shortcut(path.get_file() + detail, Computer.CODE_ICON if path.ends_with(".c") else Computer.TEXT_ICON, file_opened.emit.bind(path))
 	if ComputerFiles.defaults().has(path):
 		return
@@ -52,8 +52,7 @@ func _add_file(path: String) -> void:
 	erase.text = "Borrar"
 	erase.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	erase.pressed.connect(func() -> void:
-		Progress.files.erase(path)
-		Progress.save()
+		Progress.erase_file(path)
 		_show_folder(OWN_FOLDER))
 	_items.add_child(erase)
 
