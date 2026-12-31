@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screens/group_phone.gd" id="1"]
+
+[node name="Grupo" type="Control"]
+script = ExtResource("1")
+title = "La última hoja"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 38.0
+offset_right = -52.0
+offset_bottom = -38.0
+theme_override_constants/separation = 28
+
+[node name="Left" type="PanelContainer" parent="Row"]
+size_flags_horizontal = 3
+
+[node name="Chat" type="VBoxContainer" parent="Row/Left"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+
+[node name="Right" type="PanelContainer" parent="Row"]
+custom_minimum_size = Vector2(425, 0)
+
+[node name="Contacts" type="VBoxContainer" parent="Row/Right"]
+unique_name_in_owner = true
+theme_override_constants/separation = 13

@@ -18,7 +18,11 @@ var _time := 0.0
 func _ready() -> void:
 	super()
 	var pending := Circuit.all().filter(func(circuit: Circuit) -> bool: return not Progress.academics.circuits.has(circuit.id))
-	show_circuit(pending[0] if pending else Circuit.all()[0])
+	if Progress.episode.step == "rescue" and Progress.episode.helpers.has("hint"):
+		show_circuit(Circuit.all()[0])
+		_say("Esquema de TI. Probá con 390 ohmios y energizá para enviar.")
+	else:
+		show_circuit(pending[0] if pending else Circuit.all()[0])
 
 
 func paint(step: float) -> void:
@@ -72,9 +76,12 @@ func toggle_power() -> void:
 		_say("Circuito apagado.")
 		return
 	_outcome = _circuit.evaluate.call(_values)
+	var sent := _outcome.solved and Progress.episode.step == "rescue"
 	var message := _outcome.message
 	if _outcome.solved and Progress.solve_circuit(_circuit.id, _circuit.reward):
 		message += " Ganaste %s." % Game.money(_circuit.reward)
+	if sent:
+		message = "¡Envío listo! Defendé en el 101. " + message
 	_say(message, "#8dffb0" if _outcome.solved else "#ffb09f")
 
 

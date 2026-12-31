@@ -31,6 +31,17 @@ Yo: Me llevo uno, por si acaso.
 => END
 
 ~ bus
+if Game.floor_id() == "campus" and Progress.episode.step == "bus"
+	if Progress.episode.promise
+		Yo: Quedamos en guardarnos campo. Ahí viene el bus y todavía faltan tres.
+	else
+		Yo: Quedamos en irnos por separado. Pero si me quedo un rato, nos vamos los cuatro.
+	- Esperar al grupo y subir juntos
+		do Game.last_bus(true)
+	- Subir de una vez
+		do Game.last_bus(false)
+	- Todavía no
+	=> END
 if Game.floor_id() == "campus"
 	Yo: Ahí viene el bus interno. ¿Voy a la calle de comidas?
 	- Subir

@@ -1,0 +1,65 @@
+~ promedio
+Dav: Mae, sumé 70, 80 y 95. La compu imprime 81 y la calculadora dice 81,67.
+if Progress.character == "red"
+	Yo: Un toque. Cinco entre dos me da dos. Se está comiendo los decimales.
+BT: ¿Qué probamos con las tres notas?
+- Sumar primero y dividir entre 3.0
+	do Game.fix_average()
+	if Progress.episode.step == "printer"
+		Marquito: ¡Pasó las pruebas! Imprimí el promedio. Revisá que la hoja no sea la del menú.
+	else
+		Dav: Sigue fallando. Dejame ver el archivo en el editor.
+- Sumar primero y dividir entre 3
+	Dav: Ahí está la vara. Con enteros se pierde la fracción antes de imprimir.
+	=> promedio
+- Abrir el editor y probar mi solución
+	do Game.open_screen("computer")
+- Lo reviso después
+=> END
+
+~ espera
+Jose: Mae, ¿por qué el bus arrancó dos veces?
+Marquito: La primera vez era yo empujando la puerta para que no cerrara.
+if Progress.episode.promise
+	Dav: Gracias por guardar campo. Por un toque pensé que me habían dejado.
+else
+	Dav: ¿Se quedaron? Yo ya estaba haciendo el cálculo de cuánto me costaba caminar.
+=> END
+
+~ solo
+if Progress.episode.promise
+	if Progress.character == "red"
+		Jose: Mae, ¿ese era el bus en el que íbamos juntos?
+	else
+		Dav: Acabo de llegar a la parada. ¿Ese era el bus en el que me guardaron campo?
+	Yo: ...Sí.
+else
+	if Progress.character == "purple"
+		Marquito: Vi pasar el bus. ¡Guardeme una empanada!
+	else
+		BT: Vi pasar el bus. Por dicha avisaste, pedimos las empanadas de una vez.
+=> END
+
+~ recado
+Yo: En una esquina de la pizarra hay un recado. «{{Progress.board_message()}}»
+if Progress.episode.memory() == "broken"
+	Yo: Todavía puedo contestar.
+	- Dejar una disculpa y apartar cuatro campos
+		do Progress.apologize()
+		if Progress.character == Progress.episode.helpers.bus
+			Yo: Perdón por jalar sin avisar. Mañana yo llego temprano.
+		else
+			Yo: La próxima nos avisamos. Mañana yo llego temprano y guardo campo.
+		if Progress.character == "red"
+			Jose: ¿Cuatro campos? ¿Y el del bulto?
+		else
+			Dav: ¿Cuatro campos? ¿Y el del bulto?
+		=> END
+	- Abrir la pizarra para dibujar
+		do Game.open_screen("whiteboard")
+	- Mejor después
+else
+	- Abrir la pizarra para dibujar
+		do Game.open_screen("whiteboard")
+	- Volver
+=> END

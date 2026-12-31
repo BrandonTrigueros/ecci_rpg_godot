@@ -47,7 +47,7 @@ func paint(step: float) -> void:
 	panel(250, 76, 130, 38, "#1d2b3c")
 	text("Salida   %d/%d" % [_review.output, Grading.OUTPUT_POINTS], 256, 80)
 	text("Código   %d/%d" % [_review.implementation, Grading.IMPLEMENTATION_POINTS], 256, 91)
-	text("Papel    %d/%d" % [_review.presentation, Grading.PRESENTATION_POINTS], 256, 102)
+	text("Formato  %d/%d" % [_review.presentation, Grading.PRESENTATION_POINTS], 256, 102)
 
 	panel(250, 118, 130, 92, "#141d2a")
 	paragraph(_review.comment.left(int(_time * 45)), 255, 123, 15, INK, 7 if Professor.payment > 0 else 8)

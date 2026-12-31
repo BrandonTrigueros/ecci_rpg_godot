@@ -3,6 +3,17 @@ if Professor.offers().is_empty()
 	=> {{Game.next("charla")}}
 Profesora: ¿Me traes algo? A ver, ¿cuál reviso?
 - {{Professor.offer_text(0)}} [if Professor.offers().size() > 0 /]
+	if Progress.episode.step == "review"
+		if Progress.character == "player"
+			Jose: En la pizarra puedo repartir cinco cafés entre dos mesas. A cada mesa le tocan dos y sobra uno.
+		Profesora: Antes de poner la nota. ¿Qué pasa si divido cinco entre dos enteros en C?
+		- Da dos. La parte decimal se pierde.
+			Profesora: Bien. Entonces probemos con datos que no conocen.
+		- Da dos y medio.
+			Profesora: Eso si uno es decimal. Probá con dos enteros y volvé a explicármelo.
+			=> END
+		- Que la defienda otro del grupo
+			=> END
 	do Professor.start_review(0)
 - {{Professor.offer_text(1)}} [if Professor.offers().size() > 1 /]
 	do Professor.start_review(1)

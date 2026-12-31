@@ -21,7 +21,9 @@ func _ready() -> void:
 		_close()
 		new_game.emit())
 	%Resume.pressed.connect(_close)
-	%Quit.pressed.connect(get_tree().quit)
+	%Quit.pressed.connect(func() -> void:
+		Progress.save()
+		get_tree().quit())
 	_fullscreen.pressed.connect(_toggle_fullscreen)
 	for id in Game.people:
 		if Game.people[id].playable:
@@ -72,9 +74,8 @@ func _add_character(id: String, person: Person) -> void:
 	option.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	option.custom_minimum_size = Vector2(110, 124)
 	option.pressed.connect(func() -> void:
-		Progress.restart(id)
-		_close()
-		new_game.emit())
+		await _close()
+		Game.main.change_friend(id))
 	_character_list.add_child(option)
 
 

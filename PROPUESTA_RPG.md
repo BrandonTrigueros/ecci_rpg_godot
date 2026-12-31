@@ -1,6 +1,6 @@
 # ECCI RPG · Guardame campo
 
-**Propuesta para un jugador y cuatro protagonistas.** Título de trabajo. Este documento propone sistemas y escenas para probar. El juego actual todavía reinicia la partida al elegir personaje. El cambio de perspectiva con progreso compartido pertenece a esta propuesta.
+**Propuesta para un jugador y cuatro protagonistas.** Título de trabajo. Este documento propone sistemas y escenas para probar. Ya se puede jugar [La última hoja](README.md#la-última-hoja--cómo-jugar) y cambiar de protagonista en una sola partida. La campaña completa, los encargos autónomos, la matrícula por semestre y las seis relaciones permanentes siguen en diseño. Para convertir el archivo del grupo en capítulos, ver [De WhatsApp a una escena](RECUERDOS.md).
 
 > Primer día. Alguien pregunta por el chat si le guardan campo en el laboratorio. Años después, la misma persona pregunta si le guardan campo en una foto. Entre esos dos mensajes se juega la carrera.
 
@@ -62,7 +62,7 @@ Cualquiera puede terminar la historia. Cada especialidad abre un atajo, una esce
 | Grupo | Archivos compartidos, recuerdos, encargos y fondo común opcional | El grupo guarda una copia del proyecto. |
 | Cada pareja | Confianza, asuntos pendientes y recuerdos concretos | BT prometió cubrir a Marquito en una exposición. |
 
-Al migrar a la campaña, asignar los bienes y el expediente actuales al personaje elegido. Conservar las pizarras como estado del campus. Definir condiciones iniciales modestas para los otros tres. Cambiar de protagonista nunca entrega dinero adicional ni duplica becas. Este cambio futuro requerirá una nueva versión de guardado.
+El guardado v2 conserva los bienes y el expediente del protagonista anterior. Los otros tres empiezan sin saldo. Las pizarras permanecen en el campus y cambiar de amigo no duplica becas. En el primer episodio la confianza se expresa mediante la promesa de la parada, su cumplimiento y la posibilidad de reparar el vínculo.
 
 ## 3. El calendario salta a los días que importan
 
@@ -202,6 +202,29 @@ Objetivo de 20 a 30 minutos. Reutilizar el 101, el cuarto de TI, la tienda del s
 > —Esa sí la perdimos.
 
 **Dos cierres posibles con la misma nota.** En uno, el chat termina con una foto borrosa de los cuatro en el bus. En el otro, alguien deja en la pizarra del 101 «La próxima avisen». El segundo cierre abre una oportunidad de reparación. El jugador debería recordar por qué cambió la escena incluso si olvidó el número de la nota.
+
+### Recorrido implementado
+
+Las franjas cambian con los hitos. Caminar, leer y cambiar de amigo no consumen minutos. La duración de la tabla es una meta pendiente de medir con jugadores. Para este ensayo elegimos la defensa por diálogo y el cambio manual de protagonista. El dibujo de TI es una pista textual. Los mensajes del grupo son escenas de ficción.
+
+```mermaid
+flowchart TD
+    A[Respuesta del grupo] --> B[PC y pruebas]
+    B --> C[Impresora atascada]
+    C --> D[Buzón de TI]
+    C --> E[Esquema opcional y circuito]
+    C --> F[Papel y reimpresión]
+    D --> G[Defensa en el 101]
+    E --> G
+    F --> G
+    G -->|Reintentar| B
+    G -->|Aprobar| H[Parada del campus]
+    H --> I[Reunión de los cuatro]
+    H --> J[Viaje individual]
+    I --> K[Recado en la pizarra]
+    J --> K
+    K -->|Promesa incumplida| L[Posible disculpa]
+```
 
 ## 9. Orden de implementación y prueba
 

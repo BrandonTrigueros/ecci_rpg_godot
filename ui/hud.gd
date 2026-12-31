@@ -22,7 +22,8 @@ func show_place(text: String) -> void:
 
 
 func show_status(money: int, boost_left: float) -> void:
-	_status.text = Game.money(money) + (" · Energía %d s" % ceili(boost_left) if boost_left > 0 else "")
+	%Mission.text = "%s · Grupo     /     %s" % [InputDevice.key_name("grupo"), LastSheetText.goal(Progress.episode)]
+	_status.text = Game.player.person.name + " · " + Game.money(money) + (" · Energía %d s" % ceili(boost_left) if boost_left > 0 else "")
 
 
 ## Tecla de interacción a los pies del personaje; sin texto se oculta.

@@ -73,6 +73,7 @@ func _run() -> void:
 
 
 func _test() -> void:
+	var tested := _code.text
 	_show_output("Probando los ejemplos...")
 	var results := await _execute(PackedStringArray(_task.tests.map(func(case: TaskCase) -> String: return case.input)))
 	for i in results.size():
@@ -82,6 +83,14 @@ func _test() -> void:
 			continue
 		var received := result.error if result.error else result.output if result.output else "(nada)"
 		_show_output("Ejemplo %d de %d\nEntrada: %s\nSe esperaba:\n%s\nSe obtuvo:\n%s" % [i + 1, _task.tests.size(), case.input if case.input else "(ninguna)", case.output, received], BAD_COLOR)
+		return
+	if _task.id() == LastSheet.TASK and Progress.episode.step == "debug":
+		if tested != _code.text or results.size() != _task.tests.size():
+			_show_output("Cambió el programa. Volvé a probarlo.", BAD_COLOR)
+			return
+		_save()
+		Progress.tested_average(tested)
+		_show_output("¡Listo! Imprimí 2_promedio.c en el 101 o el 103.", GOOD_COLOR)
 		return
 	_show_output("Cumple con los ejemplos. Imprímela y entrégasela a la profesora en el Laboratorio 101.", GOOD_COLOR)
 

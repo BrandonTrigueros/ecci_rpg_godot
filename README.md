@@ -22,7 +22,24 @@ Juego de rol ambientado en la Escuela de Ciencias de la Computación e Informát
 | `WASD` o flechas | Palanca o cruceta | Moverse |
 | `E` | A | Interactuar |
 | `I` | Y | Mochila |
+| `Tab` | X | Abrir o cerrar el grupo, responder y cambiar de protagonista |
 | `Esc` | Start / B | Opciones / salir de una pantalla |
+
+## La última hoja · Cómo jugar
+
+Abrí el grupo con **Tab** o **X** durante la exploración. Podés elegir a cualquiera antes de contestar. Movete con WASD o la cruceta y elegí con E o A. La primera respuesta establece si prometen esperar el bus juntos. El panel indica el objetivo inmediato, quién participó y dónde está cada amigo. El episodio se puede completar con un personaje o entre los cuatro.
+
+**Recorrido para probar los cuatro puntos de vista**
+
+1. Con **Dav**, en el 103, usá una PC. Elegí una solución guiada o abrí el editor y pulsá **Probar**. Si usás la opción guiada sobre un intento manual, el intento queda en `documentos/intento_N.c` en la PC. Usá la impresora con `2_promedio.c`.
+2. Pasá a **BT** en el cuarto de TI. Hablá con Soporte y pedí el esquema del circuito. Aparece una pista en el grupo.
+3. Pasá a **Marquito**. Usá un banco del 105 y encendé el LED con la resistencia indicada. El enlace envía el último programa probado. También podés saltarte el circuito enviando directamente desde TI o comprando papel en el segundo piso y volviendo a imprimir.
+4. Con **Jose**, entrá al 101 al extremo izquierdo del pasillo. Hablá con la profesora y defendé la entrega. Podés volver con otro amigo antes de defenderla. Si no alcanza la nota, corregí el programa y reintentá.
+5. Salí por la entrada principal. Desde la puerta caminá a la derecha por la acera del campus. Elegí en la parada si te vas o esperás. Después de viajar revisá el grupo y la pizarra del 101. La promesa inicial cambia lo que queda escrito, incluso con idéntica nota.
+
+**Guardar y retomar**. Cambiar desde el grupo o desde Opciones conserva ubicación, orientación, energía, dinero, mochila y expediente de cada amigo. Solo «Partida nueva» borra el progreso. El cambio espera a que cierres el diálogo, la tienda o el minijuego actual. Al viajar juntos se reúnen en la otra parada. Si viajás solo, cada amigo sigue donde quedó.
+
+En una partida nueva Jose tiene ₡3 000 y los demás empiezan sin saldo. Hay una hoja para todos. Las hojas, archivos, entregas pendientes, circuitos, pizarras y récords se comparten. La nota personal corresponde a quien defiende. La beca se calcula por la mejora sobre la mejor nota del grupo para esa tarea. Las dos rutas digitales funcionan sin plata.
 
 ## Cambiar algo
 
@@ -33,6 +50,7 @@ Juego de rol ambientado en la Escuela de Ciencias de la Computación e Informát
 | Unir dos salas | Pon `scenes/world/doorway.tscn` o `door.tscn` sobre la línea que las separa |
 | Agregar un mueble | Arrastra una escena de `scenes/props/` dentro de la sala |
 | Hacer que un objeto haga algo | En el Inspector, llena `prompt` y un `dialogue` con su `cue`, o un `screen` |
+| Ajustar el episodio | [Mensajes del grupo](content/last_sheet_text.gd), [diálogos](content/dialogue/ultima_hoja.dialogue), [transiciones](game/state/last_sheet.gd) y [perfiles](game/state/party.gd) |
 | Cambiar un diálogo | `content/dialogue/` (pestaña **Dialogue** de Godot) |
 | Agregar una persona, un objeto o una tarea | Duplicá un recurso en `content/people/`, `items/` o `tasks/` y seguí la guía de identidad y guardado |
 | Cambiar una página del navegador | `content/web/` |
@@ -77,9 +95,9 @@ Para pedir el cambio a un agente, indicá piso, ruta del nodo, desplazamiento y 
 - En `content/people/`, `content/items/` y `content/tasks/`, `stable_id` es la identidad de cada recurso. Para crear uno por duplicación, cambiá esa clave. Para renombrar un archivo, mantenela. Usá letras, números y guiones bajos. Mantené las referencias de Godot al mover recursos. Cada instancia de pizarra necesita un `board_id` único y permanente.
 - La ruta `file` de una tarea identifica el archivo que ve el estudiante. Mantenela estable para recuperar el código del estudiante. Cada tarea necesita también `tools/solutions/<stable_id>.tres`. Duplicá [este ejemplo](tools/solutions/hola.tres), ajustá el texto exacto `placeholder`, los bloques ordenados `lines` y las pruebas opcionales `variants`. Las soluciones quedan fuera de la exportación. Las habilidades de calificación nuevas sí requieren programar su regla.
 - `Progress` coordina las acciones. [Wallet](game/state/wallet.gd), [Inventory](game/state/inventory.gd) y [AcademicProgress](game/state/academic_progress.gd) contienen las reglas. Usá las acciones de `Progress` para modificar la partida desde pantallas o diálogos. Así una compra se guarda entera.
-- [SaveStore](game/state/save_store.gd) lee `user://partida.cfg`. Al guardar por primera vez una partida antigua, conserva el original en `user://partida.cfg.v0.bak` y escribe la versión 1. Las claves históricas siguen vigentes. Un archivo incompatible o de versión posterior queda protegido contra sobrescritura. Si ocurre, conservá una copia y abrilo con una versión compatible antes de seguir jugando.
+- [SaveStore](game/state/save_store.gd) lee `user://partida.cfg`. Al guardar por primera vez una partida antigua, conserva el original en `user://partida.cfg.v0.bak` o `user://partida.cfg.v1.bak` y escribe la versión 2. El protagonista anterior conserva su inventario y su saldo. Los demás aparecen en sus posiciones iniciales. Las claves históricas siguen vigentes. Un archivo incompatible o de versión posterior queda protegido contra sobrescritura. Si ocurre, conservá una copia y abrilo con una versión compatible antes de seguir jugando.
 
-La [propuesta de campaña](PROPUESTA_RPG.md) describe el diseño futuro de la historia y los sistemas pendientes.
+La [propuesta de campaña](PROPUESTA_RPG.md) distingue el episodio disponible de los sistemas futuros. La [guía de recuerdos](RECUERDOS.md) incluye la herramienta opcional para buscar fechas en archivos privados fuera de Git.
 
 ## Revisar que todo siga bien
 
@@ -87,7 +105,7 @@ La [propuesta de campaña](PROPUESTA_RPG.md) describe el diseño futuro de la hi
 godot --headless --path . res://tools/validate.tscn
 ```
 
-Encuentra muebles encimados, salas o puertas bloqueadas, recorridos que atraviesan cosas, diálogos o pantallas que no existen y tareas sin solución; además juega una partida corta. También comprueba las migraciones de partidas. Para revisar solo una parte, agregá al final `-- contenido`, `-- tareas`, `-- mapa`, `-- recorrido`, `-- guardado` o `-- partida`.
+Encuentra muebles encimados, salas o puertas bloqueadas, recorridos que atraviesan cosas, diálogos o pantallas que no existen y tareas sin solución; además juega una partida corta. También comprueba las migraciones de partidas. Para revisar solo una parte, agregá al final `-- contenido`, `-- tareas`, `-- mapa`, `-- recorrido`, `-- guardado`, `-- episodio` o `-- partida`.
 
 ## Generar el juego para publicar
 

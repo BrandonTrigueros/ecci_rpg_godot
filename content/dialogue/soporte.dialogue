@@ -1,3 +1,19 @@
+~ inicio
+if Progress.episode.step == "rescue"
+	Soporte TI: ¿Otra vez el rodillo? La profe acepta el archivo si lo mandás por el buzón de TI.
+	if Progress.character == "purple"
+		BT: Le traje el pedacito de hoja que devolvió. ¿Cuenta como comprobante?
+	- Mandar la última versión probada
+		do Progress.digital_delivery("support")
+		Soporte TI: Recibido. Ahora alguien tiene que defenderlo en el 101.
+	- Pedir el esquema para el 105
+		do Progress.share_diagram()
+		Soporte TI: Para el primer banco, usá una resistencia de 390 ohmios. Si enciende, se manda solo.
+		Marquito: Ya me llegó el dibujo. Déjenme el LED a mí.
+	- Voy a buscar otra forma
+	=> END
+=> {{Game.next("charla")}}
+
 ~ charla_1
 Soporte TI: ¿Ya probaste a apagarlo y encenderlo?
 => END

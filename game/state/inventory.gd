@@ -1,7 +1,7 @@
 class_name Inventory extends RefCounted
 ## Existencias de la mochila y papel de impresora.
 var items: Dictionary[String, int] = {}
-var sheets := 2
+var sheets := 1
 
 
 func count(id: String) -> int:

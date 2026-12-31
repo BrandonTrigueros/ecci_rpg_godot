@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cr3u41frprj0a"
+path="res://.godot/imported/ultima_hoja.dialogue-804ba8972a306c7418c52bb1cbf28c3e.tres"
+
+[deps]
+
+source_file="res://content/dialogue/ultima_hoja.dialogue"
+dest_files=["res://.godot/imported/ultima_hoja.dialogue-804ba8972a306c7418c52bb1cbf28c3e.tres"]
+
+[params]
+
+defaults=true
