@@ -23,7 +23,10 @@ func _ready() -> void:
 		_message.text = "La mochila está vacía."
 	var lines: PackedStringArray = ["Dinero: %s · Hojas: %d · Tareas: %d · Circuitos: %d" % [Game.money(Progress.money), Progress.inventory.sheets, Progress.academics.tasks.size(), Progress.academics.circuits.size()]]
 	for sheet in Progress.academics.prints:
-		lines.append("Impreso: %s (%d %%)" % [sheet.file, sheet.quality])
+		if sheet.get("digital", false):
+			lines.append("Buzón del grupo · %s" % sheet.file)
+		else:
+			lines.append("Impreso: %s (%d %%)" % [sheet.file, sheet.quality])
 	(%Summary as Label).text = "\n".join(lines)
 
 

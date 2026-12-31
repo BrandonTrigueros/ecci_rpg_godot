@@ -3,6 +3,7 @@ extends Node
 
 const PEOPLE_FOLDER := "res://content/people"
 
+var requested_friend := ""
 var main: Main
 var player: Player
 var floor_node: Floor
@@ -76,6 +77,10 @@ func open_screen(id: String) -> void:
 
 func speed_up(speed: float, seconds: float) -> void:
 	player.speed_up(speed, seconds)
+	if Progress.party.positions.has(Progress.character):
+		var spot: Dictionary = Progress.party.positions[Progress.character]
+		spot.speed = speed
+		spot.left = seconds
 
 
 func is_boosted() -> bool:
@@ -90,6 +95,34 @@ func floor_id() -> String:
 ## Llama al bus interno en la parada que se está usando y viaja en él.
 func ride_bus() -> void:
 	await main.ride_bus(target as Node3D)
+
+
+## La alternativa guiada genera el mismo archivo que el editor, sin borrar un intento manual.
+func fix_average() -> void:
+	var task := Task.find(LastSheet.TASK)
+	var code := ""
+	for block in task.blocks:
+		var candidate := task.starter.replace("return 0;", block + "\n  return 0;")
+		if Grading.grade(task, candidate, 100).grade == 100:
+			code = candidate
+			break
+	if code.is_empty():
+		return
+	var previous := ComputerFiles.read(task.file)
+	if previous != task.starter and previous != code:
+		var n := 1
+		while ComputerFiles.exists("documentos/intento_%d.c" % n):
+			n += 1
+		Progress.set_file("documentos/intento_%d.c" % n, previous)
+	Progress.set_file(task.file, code)
+	Progress.tested_average(code)
+
+
+## El cierre solo se confirma al llegar a la otra parada.
+func last_bus(wait: bool) -> void:
+	await main.ride_bus(target, wait)
+	Progress.finish_episode(wait)
+	await talk(load("res://content/dialogue/ultima_hoja.dialogue"), "espera" if wait else "solo")
 
 
 static func money(amount: int) -> String:

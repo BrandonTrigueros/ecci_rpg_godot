@@ -9,6 +9,7 @@ const PARTS: Dictionary[String, String] = {
 	"mapa": "res://tools/checks/check_map.gd",
 	"recorrido": "res://tools/checks/check_walk.gd",
 	"guardado": "res://tools/checks/check_save.gd",
+	"episodio": "res://tools/checks/check_episode.gd",
 	"partida": "res://tools/checks/check_play.gd",
 }
 
@@ -52,4 +53,5 @@ func _ready() -> void:
 		print("%s: %s" % [part, "%d errores" % check.errors.size() if check.errors else "OK"])
 		failed = failed or not check.errors.is_empty()
 		check.queue_free()
+		await get_tree().process_frame
 	get_tree().quit(1 if failed else 0)

@@ -225,6 +225,17 @@ shape = SubResource("s4")
 [node name="Llegada" type="Marker3D" parent="calle-57/bus"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.1, 0, 8.5)
 
+[node name="Grupo" type="Node3D" parent="calle-57/bus"]
+
+[node name="Izquierda" type="Marker3D" parent="calle-57/bus/Grupo"]
+position = Vector3(247.1, 0, 8.5)
+
+[node name="Centro" type="Marker3D" parent="calle-57/bus/Grupo"]
+position = Vector3(248.1, 0, 8.5)
+
+[node name="Derecha" type="Marker3D" parent="calle-57/bus/Grupo"]
+position = Vector3(250.1, 0, 8.5)
+
 [node name="tracks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
 script = ExtResource("2")

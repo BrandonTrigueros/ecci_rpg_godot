@@ -3,8 +3,8 @@ extends Node
 
 signal changed
 
-const KEYBOARD: Dictionary[String, String] = { "interactuar": "E", "mochila": "I", "menu": "Esc", "volver": "Esc", "continuar": "E" }
-const GAMEPAD: Dictionary[String, String] = { "interactuar": "A", "mochila": "Y", "menu": "Start", "volver": "B", "continuar": "A" }
+const KEYBOARD: Dictionary[String, String] = { "grupo": "Tab", "interactuar": "E", "mochila": "I", "menu": "Esc", "volver": "Esc", "continuar": "E" }
+const GAMEPAD: Dictionary[String, String] = { "grupo": "X", "interactuar": "A", "mochila": "Y", "menu": "Start", "volver": "B", "continuar": "A" }
 
 var gamepad := false
 

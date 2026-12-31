@@ -2,6 +2,8 @@ extends Node
 ## Fachada de la partida. Cada acción confirma juntos los cambios de varios componentes.
 const PASSING_GRADE := AcademicProgress.PASSING_GRADE
 
+var party := Party.new()
+var episode := LastSheet.new()
 var character := "player"
 var wallet := Wallet.new()
 var inventory := Inventory.new()
@@ -23,6 +25,7 @@ func _ready() -> void:
 
 func snapshot() -> Dictionary:
 	return {
+		"party": party.snapshot(), "episode": episode.snapshot(),
 		"character": character, "money": money, "sheets": inventory.sheets,
 		"items": inventory.items, "files": academics.files, "tasks": academics.tasks,
 		"grades": academics.grades, "circuits": academics.circuits,
@@ -36,6 +39,11 @@ func load_game() -> Error:
 	if error != OK:
 		return error
 	character = data.character
+	party = Party.new()
+	party.positions = data.party.positions
+	party.inactive = data.party.inactive
+	episode = LastSheet.new()
+	episode.restore(data.episode)
 	wallet.balance = data.money
 	inventory.sheets = data.sheets
 	inventory.items.assign(data.items)
@@ -57,19 +65,33 @@ func save() -> void:
 		push_warning("No se pudo guardar la partida (%s)." % error_string(error))
 
 
-## Al cambiar de personaje las pizarras permanecen en el edificio.
-func restart(new_character: String) -> void:
-	character = new_character
-	reset(true)
+## El papel, la bandeja, las PC, los circuitos y las pizarras se comparten.
+## La primera ficha ya posee los fondos de la partida. El resto empieza sin saldo.
+func switch_to(id: String) -> bool:
+	if id == character or not Game.people.has(id) or not Game.people[id].playable:
+		return false
+	party.inactive[character] = {"money": money, "items": inventory.items.duplicate(),
+		"tasks": academics.tasks.duplicate(), "grades": academics.grades.duplicate()}
+	var incoming: Dictionary = party.inactive.get(id, {})
+	character = id
+	party.inactive.erase(id)
+	wallet.balance = incoming.get("money", 0)
+	inventory.items.assign(incoming.get("items", {}))
+	academics.tasks = incoming.get("tasks", PackedStringArray())
+	academics.grades.assign(incoming.get("grades", {}))
+	save()
+	return true
 
 
-func reset(keep_boards := false) -> void:
+func reset() -> void:
+	character = "player"
+	party = Party.new()
+	episode = LastSheet.new()
 	wallet = Wallet.new()
 	inventory = Inventory.new()
 	academics = AcademicProgress.new()
 	records = {}
-	if not keep_boards:
-		boards = {}
+	boards = {}
 	save()
 
 
@@ -101,10 +123,11 @@ func use(item: Item) -> String:
 		return item.use_hint
 	if not inventory.consume(item):
 		return "Ya no te queda."
-	save()
 	if item.boost_speed == 0:
+		save()
 		return "Un poco mejor."
 	Game.speed_up(item.boost_speed, item.boost_seconds)
+	save()
 	return "%s: caminas más rápido por %d s." % [item.name, item.boost_seconds]
 
 
@@ -115,8 +138,66 @@ func take_sheet() -> bool:
 	return true
 
 
+func begin_episode(wait: bool) -> void:
+	episode.begin(wait, character)
+	save()
+
+
+func tested_average(code: String) -> void:
+	episode.tested(character, code)
+	save()
+
+
+func jam_printer() -> void:
+	if episode.step == "printer":
+		inventory.take_sheet()
+		episode.jam(character)
+		save()
+
+
 func add_print(path: String, code: String, quality: int) -> void:
 	academics.add_print(path, code, quality)
+	if episode.step == "rescue" and path == Task.find(LastSheet.TASK).file:
+		episode.submitted(character, "paper")
+		academics.prints[-1].episode = true
+	save()
+
+
+func digital_delivery(method: String) -> void:
+	if episode.step != "rescue" or method not in ["support", "circuit"]:
+		return
+	_queue_digital(method)
+	save()
+
+
+func _queue_digital(method: String) -> void:
+	episode.submitted(character, method)
+	academics.add_print(Task.find(LastSheet.TASK).file, episode.tested_code, 100)
+	academics.prints[-1].episode = true
+	academics.prints[-1].digital = true
+
+
+func share_diagram() -> void:
+	if episode.step == "rescue" and not episode.helpers.has("hint"):
+		episode.helpers["hint"] = character
+		save()
+
+
+func board_message() -> String:
+	if not episode.helpers.has("read"):
+		episode.helpers["read"] = character
+		save()
+	return LastSheetText.NOTES[episode.memory()]
+
+
+func apologize() -> void:
+	if episode.step == "end" and episode.memory() == "broken":
+		episode.helpers["apology"] = character
+		save()
+
+
+func finish_episode(wait: bool) -> void:
+	episode.finish(character, wait)
 	save()
 
 
@@ -144,15 +225,25 @@ func score(game: String, points: int) -> bool:
 
 
 func solve_circuit(id: String, reward: int) -> bool:
-	if not academics.solve_circuit(id):
-		return false
-	wallet.earn(reward)
+	if episode.step == "rescue":
+		_queue_digital("circuit")
+	var first := academics.solve_circuit(id)
+	if first:
+		wallet.earn(reward)
 	save()
-	return true
+	return first
 
 
 func hand_in(sheet: Dictionary, task: Task, grade: int) -> int:
-	var payment := academics.hand_in(sheet, task, grade)
+	if not academics.prints.has(sheet) or sheet.get("task_id") != task.id():
+		return 0
+	# Cada participante conserva su nota. Cambiar de protagonista no multiplica becas.
+	var best := 0
+	for profile: Dictionary in party.inactive.values():
+		best = maxi(best, profile.grades.get(task.id(), 0))
+	var payment := academics.hand_in(sheet, task, grade, best)
+	if sheet.get("episode", false):
+		episode.reviewed(character, grade)
 	wallet.earn(payment)
 	save()
 	return payment

@@ -1,11 +1,11 @@
 class_name SaveStore extends RefCounted
 ## Formato en disco. Una lectura fallida bloquea la escritura sobre ese archivo.
-const VERSION := 1
+const VERSION := 2
 const SECTION := "partida"
 
 var path: String
 var _writable := false
-var _legacy := false
+var _legacy := -1
 
 
 func _init(file_path: String) -> void:
@@ -15,7 +15,7 @@ func _init(file_path: String) -> void:
 ## El llamador solo aplica los datos después de validar el documento entero.
 func read(data: Dictionary) -> Error:
 	_writable = false
-	_legacy = false
+	_legacy = -1
 	data.clear()
 	if not FileAccess.file_exists(path):
 		_writable = true
@@ -35,10 +35,24 @@ func read(data: Dictionary) -> Error:
 		return ERR_FILE_CORRUPT
 	if version == 0:
 		_migrate_v0(data)
-		_legacy = true
+	if version < 2:
+		data.party = Party.new().snapshot()
+		data.episode = LastSheet.new().snapshot()
+		_legacy = version
+	if data.get("party") is not Dictionary or not Party.valid(data.party, data.character):
+		return ERR_FILE_CORRUPT
+	if data.get("episode") is not Dictionary or not LastSheet.valid(data.episode):
+		return ERR_FILE_CORRUPT
+	var submissions := 0
 	for sheet: Dictionary in data.prints:
-		if sheet.get("task_id") is not String:
+		if sheet.get("task_id") is not String or sheet.get("episode", false) is not bool:
 			return ERR_FILE_CORRUPT
+		if sheet.get("episode", false):
+			if sheet.task_id != LastSheet.TASK:
+				return ERR_FILE_CORRUPT
+			submissions += 1
+	if submissions != (1 if data.episode.step == "review" else 0):
+		return ERR_FILE_CORRUPT
 	_writable = true
 	return OK
 
@@ -52,7 +66,7 @@ static func _migrate_v0(data: Dictionary) -> void:
 
 
 static func _valid(d: Dictionary) -> bool:
-	if d.get("character") is not String or d.character.is_empty():
+	if d.get("character") not in LastSheet.FRIENDS:
 		return false
 	for key: String in ["money", "sheets"]:
 		if d.get(key) is not int or d[key] < 0:
@@ -79,8 +93,9 @@ static func _valid(d: Dictionary) -> bool:
 func write(data: Dictionary) -> Error:
 	if not _writable:
 		return ERR_FILE_NO_PERMISSION
-	if _legacy and not FileAccess.file_exists(path + ".v0.bak"):
-		var backup := DirAccess.copy_absolute(path, path + ".v0.bak")
+	var original := path + ".v%d.bak" % _legacy
+	if _legacy >= 0 and not FileAccess.file_exists(original):
+		var backup := DirAccess.copy_absolute(path, original)
 		if backup != OK:
 			return backup
 	var cfg := ConfigFile.new()
@@ -91,5 +106,5 @@ func write(data: Dictionary) -> Error:
 	if error == OK:
 		error = DirAccess.rename_absolute(path + ".tmp", path)
 	if error == OK:
-		_legacy = false
+		_legacy = -1
 	return error

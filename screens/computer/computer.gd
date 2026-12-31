@@ -33,6 +33,8 @@ func _ready() -> void:
 	(%Off as Button).pressed.connect(close)
 	(%Start as Button).pressed.connect(_toggle_menu)
 	(%Files as Button).grab_focus()
+	if Progress.episode.step == "debug":
+		open_file.call_deferred(Task.find(LastSheet.TASK).file)
 
 
 func _process(_delta: float) -> void:

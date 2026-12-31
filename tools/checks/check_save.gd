@@ -10,11 +10,12 @@ func run() -> void:
 	Progress.reset()
 	_check_rules()
 	_check_upgrade()
+	_check_version_one()
 	_check_incompatible()
 	Progress.store = old_store
 	Progress.character = previous_character
 	Progress.reset()
-	for suffix: String in ["", ".v0.bak", ".tmp"]:
+	for suffix: String in ["", ".v0.bak", ".v1.bak", ".tmp"]:
 		if FileAccess.file_exists(_path + suffix):
 			DirAccess.remove_absolute(_path + suffix)
 
@@ -41,8 +42,8 @@ func _check_rules() -> void:
 	Progress.add_print(task.file, "otro intento", 100)
 	expect(Progress.hand_in(Progress.academics.prints[0], task, 90) == 0 and Progress.academics.grades[task.id()] == 100, "Una nota inferior reemplazó la mejor")
 	Progress.draw_on_board("aula", PackedByteArray([1, 2]))
-	Progress.restart("purple")
-	expect(Progress.boards.has("aula") and Progress.academics.tasks.is_empty(), "Cambiar de personaje debe conservar solo las pizarras")
+	Progress.switch_to("purple")
+	expect(Progress.boards.has("aula") and Progress.academics.tasks.is_empty(), "La pizarra es compartida y el expediente es personal")
 
 
 func _check_upgrade() -> void:
@@ -75,6 +76,20 @@ func _check_upgrade() -> void:
 	expect(current.load(_path) == OK and current.get_value("meta", "version") == SaveStore.VERSION, "Falta la versión del archivo")
 	Progress.reset()
 	expect(Progress.load_game() == OK and Progress.snapshot() == expected, "El guardado migrado no es estable")
+
+
+func _check_version_one() -> void:
+	var version_one := ConfigFile.new()
+	version_one.set_value("meta", "version", 1)
+	var saved := Progress.snapshot()
+	for key: String in saved:
+		if key not in ["party", "episode"]:
+			version_one.set_value("partida", key, saved[key])
+	expect(version_one.save(_path) == OK, "No se preparó el formato 1")
+	var original := FileAccess.get_file_as_bytes(_path)
+	Progress.reset()
+	expect(Progress.load_game() == OK and Progress.snapshot() == saved, "Se perdió el progreso del formato 1")
+	expect(Progress.store.write(saved) == OK and FileAccess.get_file_as_bytes(_path + ".v1.bak") == original, "Falta el respaldo del formato 1")
 
 
 func _check_incompatible() -> void:

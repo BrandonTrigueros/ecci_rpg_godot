@@ -22,7 +22,7 @@ func solve_circuit(id: String) -> bool:
 
 
 ## Consume una impresión y calcula únicamente la mejora de beca.
-func hand_in(sheet: Dictionary, task: Task, grade: int) -> int:
+func hand_in(sheet: Dictionary, task: Task, grade: int, group_best := 0) -> int:
 	if not prints.has(sheet) or sheet.task_id != task.id():
 		return 0
 	prints.erase(sheet)
@@ -30,7 +30,7 @@ func hand_in(sheet: Dictionary, task: Task, grade: int) -> int:
 	grades[task.id()] = maxi(best, grade)
 	if grade >= PASSING_GRADE and not tasks.has(task.id()):
 		tasks.append(task.id())
-	return maxi(_scholarship(task.reward, grade) - _scholarship(task.reward, best), 0)
+	return maxi(_scholarship(task.reward, grade) - _scholarship(task.reward, maxi(group_best, best)), 0)
 
 
 static func _scholarship(reward: int, grade: int) -> int:

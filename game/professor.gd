@@ -15,6 +15,10 @@ var _thread: Thread
 ## Hojas impresas que se pueden entregar.
 func offers() -> Array[Dictionary]:
 	var sheets := Progress.academics.prints.filter(func(sheet: Dictionary) -> bool: return _task_of(sheet) != null)
+	for index in sheets.size():
+		if sheets[index].get("episode", false):
+			sheets.push_front(sheets.pop_at(index))
+			break
 	return sheets.slice(0, MAX_OFFERS)
 
 
@@ -22,6 +26,8 @@ func offer_text(index: int) -> String:
 	if index >= offers().size():
 		return ""
 	var sheet := offers()[index]
+	if sheet.get("episode", false):
+		return "La última hoja · %s" % ("entrega digital" if sheet.get("digital", false) else "entrega impresa")
 	return "%s (impresión %d %%)" % [_task_of(sheet).title, sheet.quality]
 
 

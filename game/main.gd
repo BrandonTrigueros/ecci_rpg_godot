@@ -7,6 +7,8 @@ const CLINIC_COST := 500
 @export var start_floor := "first"
 
 var _here: Node3D
+var _dirty := false
+var _checkpoint := 0.0
 
 @onready var hud: Hud = $Hud
 @onready var balloon: Balloon = $Balloon
@@ -35,26 +37,87 @@ func _ready() -> void:
 	start_game()
 
 
-## Coloca al personaje de la partida en el punto de inicio.
+## Cada cambio toma una instantánea antes de reemplazar al personaje activo.
 func start_game() -> void:
 	_player.person = Game.people.get(Progress.character, Game.people.player)
-	_player.boost_left = 0.0
-	load_floor(start_floor)
-	_put_player(_floor().get_node("%Inicio").global_position, Facing.UP)
+	var positions := Progress.party.positions
+	var saved: Dictionary = positions.get(Progress.character, {})
+	load_floor(saved.get("floor", start_floor))
+	saved = positions.get(Progress.character, {})
+	_player.boost_left = saved.get("left", 0.0)
+	_player.boost_speed = saved.get("speed", 1.0)
+	if saved.is_empty():
+		_put_player(_floor().get_node("%Inicio").global_position, Facing.UP)
+	else:
+		_put_player(saved.at, saved.facing)
+	_here = null
+	_remember()
 
 
-func load_floor(id: String) -> void:
+func change_friend(id: String) -> void:
+	if Game.is_busy() or id == Progress.character:
+		return
+	_remember()
+	if Progress.switch_to(id):
+		start_game()
+
+
+func _remember() -> void:
+	var room := _floor().room_at(_player.place())
+	Progress.party.remember(Progress.character, Game.floor_id(), _player.global_position,
+			_player.facing, room.title if room else _floor().title, _player.boost_speed, _player.boost_left)
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED] and is_node_ready() and Game.floor_node:
+		_remember()
+		Progress.save()
+
+
+## Las posiciones iniciales se editan directamente en la escena del piso.
+func _place_friends(scene: Floor, floor_id: String) -> void:
+	var party := Progress.party
+	for npc: Npc in scene.npcs.duplicate():
+		if not npc.person.playable:
+			continue
+		var id := npc.person.stable_id
+		if not party.positions.has(id):
+			var at := npc.global_position
+			var facing := npc.facing
+			if id == "player" and scene.has_node("%Inicio"):
+				at = scene.get_node("%Inicio").global_position
+				facing = Facing.UP
+			var room := scene.room_at(Vector2(at.x, at.z))
+			party.remember(id, floor_id, at, facing, room.title if room else scene.title)
+		scene.npcs.erase(npc)
+		npc.free()
+	for id: String in party.positions:
+		var spot: Dictionary = party.positions[id]
+		if id == Progress.character or spot.floor != floor_id or not Game.people.has(id):
+			continue
+		var friend: Npc = preload("res://scenes/world/npc.tscn").instantiate()
+		friend.person = Game.people[id]
+		friend.facing = spot.facing
+		var parent: Node3D = scene.room_at(Vector2(spot.at.x, spot.at.z))
+		if not parent:
+			parent = scene
+		friend.position = parent.to_local(spot.at)
+		# Un amigo estacionado en una puerta nunca obstruye el paso.
+		friend.collision_layer = 0
+		parent.add_child(friend)
+		scene.npcs.append(friend)
+
+
+func load_floor(id: String, meeting := "") -> void:
 	if Game.floor_node:
 		Game.floor_node.free()
 	var scene: Floor = (load(FLOORS % id) as PackedScene).instantiate()
 	_world.add_child(scene)
 	Game.floor_node = scene
 	_player.floor_node = scene
-	for npc in scene.npcs.duplicate():
-		# El amigo que se está jugando no aparece en el mapa.
-		if npc.person == _player.person:
-			scene.npcs.erase(npc)
-			npc.free()
+	if meeting:
+		_gather_at_stop(scene.find_portal(meeting))
+	_place_friends(scene, id)
 	if scene.traffic:
 		scene.traffic.player_hit.connect(_on_player_hit)
 	_light.set_indoor(scene.indoor)
@@ -63,26 +126,42 @@ func load_floor(id: String) -> void:
 
 
 ## Funde a negro, cambia de piso y aparece en uno de sus portales.
-func travel(floor_id: String, portal_id: String) -> void:
+func travel(floor_id: String, portal_id: String, together := false) -> void:
 	Game.lock()
 	await hud.fade(true)
-	load_floor(floor_id)
+	load_floor(floor_id, portal_id if together else "")
 	var portal := _floor().find_portal(portal_id)
 	_put_player(portal.arrival(), portal.arrive_facing)
+	_remember()
+	Progress.save()
 	Game.unlock()
 	hud.fade(false)
 
 
-func ride_bus(stop: Node3D) -> void:
+## Solo la decisión explícita de viajar juntos cambia la posición de los demás.
+func _gather_at_stop(portal: Portal) -> void:
+	var spots := portal.get_node("Grupo").get_children()
+	var party := Progress.party
+	for id: String in LastSheet.FRIENDS:
+		if id == Progress.character:
+			continue
+		var marker: Marker3D = spots.pop_front()
+		var previous: Dictionary = party.positions[id]
+		party.remember(id, Game.floor_id(), marker.global_position, Facing.DOWN,
+				portal.get_parent().title, previous.speed, previous.left)
+
+
+func ride_bus(stop: Node3D, together := false) -> void:
 	Game.lock()
 	await _floor().traffic.call_bus(Vector2(stop.global_position.x, stop.global_position.z))
 	var portal := _bus_portal()
-	await travel(portal.target_floor, portal.target_portal)
+	await travel(portal.target_floor, portal.target_portal, together)
 	Game.unlock()
 
 
 func interact(node: Node3D) -> void:
 	Game.lock()
+	_remember()
 	Game.target = node
 	var npc := node as Npc
 	if npc:
@@ -95,7 +174,17 @@ func interact(node: Node3D) -> void:
 			npc.talking = false
 			npc.facing = facing
 	else:
-		await (node as Prop).interact()
+		var prop := node as Prop
+		# La parada se libera durante el viaje. La espera debe pertenecer a Main.
+		if prop.cue == "bus":
+			await Game.talk(prop.dialogue, prop.cue)
+		elif prop.screen == "computer" and Progress.episode.step == "debug":
+			await Game.talk(load("res://content/dialogue/ultima_hoja.dialogue"), "promedio")
+		else:
+			if prop is Whiteboard and prop.key() == LastSheet.BOARD and Progress.episode.step == "end":
+				await Game.talk(load("res://content/dialogue/ultima_hoja.dialogue"), "recado")
+			else:
+				await prop.interact()
 	Game.target = null
 	Game.unlock()
 
@@ -109,6 +198,17 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if not Game.is_busy():
+		var last: Dictionary = Progress.party.positions.get(Progress.character, {})
+		var moved: bool = last.get("at") != _player.global_position or last.get("facing") != _player.facing
+		if moved or _player.boost_left != last.get("left"):
+			_remember()
+			_dirty = true
+		_checkpoint += delta
+		if _dirty and (_checkpoint >= 3.0 or (not moved and _player.boost_left == 0)):
+			Progress.save()
+			_dirty = false
+			_checkpoint = 0
 	var at := _player.get_global_transform_interpolated().origin
 	_camera.follow(at, delta)
 	_light.position = _camera.position - FollowCamera.OFFSET
@@ -123,6 +223,21 @@ func _process(delta: float) -> void:
 	_here = null if Game.is_busy() else Interaction.nearest(_floor(), _player)
 	var feet := _camera.unproject_position(at + Vector3(0, _player.height(), 0.35))
 	hud.show_prompt(Interaction.label(_here) if _here else "", feet / Vector2(_view.size) * _picture.size)
+
+
+func _input(event: InputEvent) -> void:
+	if not Game.is_busy() and not event.is_echo() and event.is_action_pressed("grupo"):
+		get_viewport().set_input_as_handled()
+		_open_group()
+
+
+func _open_group() -> void:
+	_remember()
+	Game.requested_friend = ""
+	await Game.open_screen("grupo")
+	if Game.requested_friend:
+		change_friend(Game.requested_friend)
+		Game.requested_friend = ""
 
 
 func _unhandled_input(event: InputEvent) -> void:

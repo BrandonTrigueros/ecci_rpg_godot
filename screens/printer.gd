@@ -35,6 +35,10 @@ func _ready() -> void:
 	_files = ComputerFiles.paths()
 	_files.reverse()
 	_file = _files[0]
+	if Progress.episode.step in ["printer", "rescue"]:
+		_choose(Task.find(LastSheet.TASK).file)
+		_page = floori(float(_files.find(_file)) / FILES_PER_PAGE)
+		_message = "Promedio elegido. Pulsá IMPRIMIR para la entrega del grupo."
 
 
 func paint(step: float) -> void:
@@ -59,6 +63,11 @@ func paint(step: float) -> void:
 
 
 func _start() -> void:
+	if Progress.episode.step == "printer" and _file == Task.find(LastSheet.TASK).file:
+		var empty := Progress.inventory.sheets == 0
+		Progress.jam_printer()
+		_message = ("Sin hojas." if empty else "¡Se atascó la hoja!") + " Buscá a TI, un circuito o más papel."
+		return
 	if not Progress.take_sheet():
 		_message = "No hay hojas. Se compran en la tienda del segundo piso."
 		return
