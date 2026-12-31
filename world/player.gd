@@ -18,6 +18,7 @@ var floor_node: Floor
 var boost_speed := 1.0
 var boost_left := 0.0
 
+var _posed := false
 var _walk_time := 0.0
 var _tumble := 0.0
 var _push := Vector2.ZERO
@@ -98,7 +99,30 @@ func _next_facing(input: Vector2) -> int:
 	return Facing.towards(input)
 
 
+func face(point: Vector3) -> void:
+	facing = Facing.towards(Vector2(point.x, point.z) - place())
+	_show(person.idle)
+
+
+func pose_at(marker: Marker3D, prop: Prop) -> void:
+	_posed = true
+	sprite.global_position = marker.global_position
+	var front := prop.global_basis.z
+	facing = Facing.towards(Vector2(front.x, front.z)) if prop.cue == "sofa" else Facing.towards(Vector2(-front.x, -front.z))
+	_show(person.idle)
+
+
+func end_pose(previous: int) -> void:
+	_posed = false
+	sprite.position = Vector3.ZERO
+	facing = previous
+	_show(person.idle)
+	_place_sprite()
+
+
 func _place_sprite() -> void:
+	if _posed:
+		return
 	sprite.position.y = height() + sin(_tumble * PI) * 1.4 + _tumble * 0.3
 	sprite.rotation.z = -_tumble * PI * 1.5
 

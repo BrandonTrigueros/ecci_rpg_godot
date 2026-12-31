@@ -50,3 +50,22 @@ static func outline_of(place: Transform3D, size: Vector3) -> PackedVector2Array:
 		var point := place * Vector3(corner.x * size.x, 0, corner.y * size.z)
 		points.append(Vector2(point.x, point.z))
 	return points
+
+
+## Puntos locales en el prefab. Una persona cercana reserva el asiento.
+func seat_for(at: Vector3, people: Array[Npc]) -> Marker3D:
+	var best: Marker3D
+	var distance := 2.4
+	for id: String in ["Seat", "Left", "Right"]:
+		var seat := get_node_or_null(id) as Marker3D
+		if not seat or at.distance_to(seat.global_position) >= distance:
+			continue
+		var occupied := false
+		for person in people:
+			if person.global_position.distance_to(seat.global_position) < 0.72:
+				occupied = true
+				break
+		if not occupied:
+			best = seat
+			distance = at.distance_to(seat.global_position)
+	return best

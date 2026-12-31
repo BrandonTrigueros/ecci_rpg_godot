@@ -253,6 +253,12 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.85, 0, 11)
 [node name="bin" parent="hall-south" instance=ExtResource("12")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 12.6)
 
+[node name="Ronda" type="Marker3D" parent="hall-south"]
+position = Vector3(4.5, 0, 11)
+
+[node name="Entrada" type="Marker3D" parent="hall-south"]
+position = Vector3(4.5, 0, 19)
+
 [node name="guard-desk" parent="hall-south" instance=ExtResource("24")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 18.4)
 

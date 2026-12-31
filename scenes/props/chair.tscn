@@ -15,3 +15,9 @@ height = 0.92
 [node name="Caja1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
 shape = SubResource("s1")
+
+[node name="Seat" type="Marker3D" parent="."]
+position = Vector3(0, 0.32, 0)
+
+[node name="Approach" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.8)

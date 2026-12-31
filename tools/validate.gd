@@ -9,6 +9,7 @@ const PARTS: Dictionary[String, String] = {
 	"mapa": "res://tools/checks/check_map.gd",
 	"recorrido": "res://tools/checks/check_walk.gd",
 	"guardado": "res://tools/checks/check_save.gd",
+	"campus": "res://tools/checks/check_campus.gd",
 	"episodio": "res://tools/checks/check_episode.gd",
 	"partida": "res://tools/checks/check_play.gd",
 }

@@ -9,6 +9,22 @@ Juego de rol ambientado en la Escuela de Ciencias de la Computación e Informát
 - Armar circuitos, dibujar en las pizarras y jugar ping pong, futbolín o la consola retro.
 - Viajar en el bus interno y cruzar la calle con cuidado: los carros atropellan.
 
+## El campus en La última hoja
+
+El episodio avanza de mañana a noche por hitos. Cuando se atasca la impresora llueve, al entregar despeja y al terminar cae la noche. El cambio se oye también dentro del edificio. Los ventanales usan haces estilizados y hasta tres monitores cercanos iluminan el laboratorio. El material de las maquetas agrupa tonos y añade grano en coordenadas locales.
+
+**Recuerdos.** En el primer piso, acercate de frente a un sillón del pasillo principal y usá la interacción. Volvé con cada amigo desde el menú de grupo. Con **R** o **Back** del mando podés leer lo que descubrieron. La cuarta versión revela un cierre compartido. «El campo del medio» es un ejemplo ficticio para sustituir por una anécdota del grupo.
+
+**Taller en depuración.** Abrí **F2** mientras explorás. F2 de nuevo permite jugar la prueba con el guardado suspendido. El aviso «PRUEBA F2» permanece en el HUD. Para recuperar el progreso inicial, usá **Restaurar partida y salir** dentro del taller. Las marcas son temporales.
+
+- Elegí un piso y una sala o ensayá un hito de la ruta de soporte. Los hitos reinician la simulación.
+- Alterná la hora, lluvia, textura y audio. Mové el encuadre con WASD, ajustá el ángulo de visión con Q/E y guardá una captura en la carpeta de datos del usuario.
+- Abrí F2 junto a un objeto interactivo para ver las condiciones de sus eventos. «Colisiones» dibuja límites, marcadores y rutas en el momento de activarlo.
+
+**Para editar contenido** abrí `content/campus_story.gd`. En EVENTS gana la primera regla que cumpla todas sus condiciones. Usá un ID estable, asociá la acción memory con una entrada de MEMORIES y escribí las cuatro voces y el cierre. Los recuerdos y eventos únicos se guardan en facts. SKY elige luz y lluvia según el hito. SHIFTS indica los cuatro destinos diarios del guarda y el estudiante. Cada recorrido queda dentro de una sala. Para volver al origen se usa la ruta del propio NPC.
+
+En Godot, mové los Marker3D locales de los muebles. Approach indica una posición de acercamiento, Look orienta al jugador y Seat, Left y Right permiten situar el sprite sin mover su cuerpo físico. No hay animación nueva de sentado. Para comprobar el recuerdo, el guardado, las rutas y el taller ejecutá `godot --headless res://tools/validate.tscn -- campus`.
+
 ## Cómo abrirlo
 
 1. Descarga [Godot 4.8](https://godotengine.org/download) (la edición normal, sin .NET).

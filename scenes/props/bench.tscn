@@ -17,3 +17,9 @@ screen = "bench"
 [node name="Caja1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -0.025)
 shape = SubResource("s1")
+
+[node name="Approach" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.65)
+
+[node name="Look" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)

@@ -23,7 +23,7 @@ func show_place(text: String) -> void:
 
 func show_status(money: int, boost_left: float) -> void:
 	%Mission.text = "%s · Grupo     /     %s" % [InputDevice.key_name("grupo"), LastSheetText.goal(Progress.episode)]
-	_status.text = Game.player.person.name + " · " + Game.money(money) + (" · Energía %d s" % ceili(boost_left) if boost_left > 0 else "")
+	_status.text = ("PRUEBA F2 · " if Game.main.studio and not Game.main.studio.initial.is_empty() else "") + Game.player.person.name + " · " + Game.money(money) + (" · Energía %d s" % ceili(boost_left) if boost_left > 0 else "")
 
 
 ## Tecla de interacción a los pies del personaje; sin texto se oculta.
@@ -46,3 +46,6 @@ func _show_controls() -> void:
 	_controls.text = "%s: moverse · %s: interactuar · %s: mochila · %s: opciones" % [
 		"Palanca" if InputDevice.gamepad else "WASD", InputDevice.key_name("interactuar"), InputDevice.key_name("mochila"), InputDevice.key_name("menu"),
 	]
+	_controls.text += " · %s: recuerdos" % ("Back" if InputDevice.gamepad else "R")
+	if OS.is_debug_build() and not InputDevice.gamepad:
+		_controls.text += " · F2: taller"

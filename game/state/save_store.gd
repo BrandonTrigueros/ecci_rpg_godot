@@ -31,7 +31,7 @@ func read(data: Dictionary) -> Error:
 		return ERR_FILE_CORRUPT
 	for field in cfg.get_section_keys(SECTION):
 		data[field] = cfg.get_value(SECTION, field)
-	if not _valid(data):
+	if data.get("facts", {}) is not Dictionary or not _valid(data):
 		return ERR_FILE_CORRUPT
 	if version == 0:
 		_migrate_v0(data)
