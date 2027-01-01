@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/gradas_model.gd" id="gradas_model"]
+[ext_resource type="Script" path="res://world/sign.gd" id="sign"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(14.2, 2, 3.5)
+
+[node name="generales_gradas" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 7.2
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("gradas_model")
+design = 0
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, -1.5)
+shape = SubResource("caja0")
+
+[node name="Rotulo" type="MeshInstance3D" parent="."]
+position = Vector3(-3.6, 2.1, 0.34)
+script = ExtResource("sign")
+text = "ESTUDIOS GENERALES"
+color = Color(0.498, 0.361, 0.345, 1)

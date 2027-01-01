@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="2"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="3"]
+
+[sub_resource type="BoxShape3D" id="caja"]
+size = Vector3(0.12, 1.1, 0.5)
+
+[node name="paper_boat" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.5
+prompt = "Mirar el barquito"
+dialogue = ExtResource("3")
+cue = "barquito"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+position = Vector3(0.13, 1.1, 0)
+rotation = Vector3(0, 0.45, 0)
+script = ExtResource("2")
+design = 8
+
+[node name="Caja" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, 0)
+shape = SubResource("caja")

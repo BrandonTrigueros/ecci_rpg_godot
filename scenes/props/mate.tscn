@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/aulas_model.gd" id="aulas_model"]
+[ext_resource type="Script" path="res://world/sign.gd" id="sign"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(9.8, 2, 3.5)
+
+[sub_resource type="BoxShape3D" id="caja1"]
+size = Vector3(5.1, 2, 4.7)
+
+[sub_resource type="BoxShape3D" id="caja2"]
+size = Vector3(2.9, 2, 0.4)
+
+[node name="mate" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 6.4
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("aulas_model")
+design = 1
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(-3.6, 1, -2)
+shape = SubResource("caja0")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(6.65, 1, -1.4)
+shape = SubResource("caja1")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+position = Vector3(2.7, 1, -3.2)
+shape = SubResource("caja2")
+
+[node name="Rotulo" type="MeshInstance3D" parent="."]
+position = Vector3(-5.6, 1.9, 0.14)
+script = ExtResource("sign")
+text = "FÍSICA MATEMÁTICA"
+color = Color(0.173, 0.361, 0.561, 1)

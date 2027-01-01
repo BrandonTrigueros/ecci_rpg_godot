@@ -4,11 +4,12 @@ extends Check
 const SCREENS := "res://scenes/screens"
 const DIALOGUES := "res://content/dialogue"
 const OPENS_SCREEN := r"Game\.open_screen\(\"(\w+)\"\)"
+const LEAVES_FACT := r"Progress\.fact\(\"(\w+)\"\)"
 const TRIED_ACTIONS: PackedStringArray = ["abajo", "continuar", "derecha", "continuar", "arriba"]
 
 
 func run() -> void:
-	for folder: String in [Item.FOLDER, Task.FOLDER, Game.PEOPLE_FOLDER]:
+	for folder: String in [Item.FOLDER, Task.FOLDER, Game.PEOPLE_FOLDER, Memory.FOLDER]:
 		var ids := {}
 		var paths := {}
 		for file in ResourceLoader.list_directory(folder):
@@ -21,8 +22,10 @@ func run() -> void:
 				_check_id(paths, resource.file, resource.resource_path)
 			if resource is Item:
 				expect(resource.price >= 0, "Precio negativo en %s" % file)
+	_check_exports()
 	_check_floors()
-	_check_memories()
+	_check_finishes()
+	_check_events()
 	_check_dialogues()
 	_check_pages()
 	await _check_screens()
@@ -37,18 +40,61 @@ func _check_id(seen: Dictionary, id: String, location: String) -> void:
 		seen[id] = location
 
 
-func _check_memories() -> void:
-	var events := {}
+## Con `PackedStringArray = []` el valor inicial es un Array común: el Inspector y la exportación
+## pierden en silencio lo que se guarde en esa variable.
+func _check_exports() -> void:
+	for item in ProjectSettings.get_global_class_list():
+		if item.path.begins_with("res://addons/"):
+			continue
+		var script: Script = load(item.path)
+		for property in script.get_script_property_list():
+			var initial: Variant = script.get_property_default_value(property.name)
+			if property.usage & PROPERTY_USAGE_EDITOR and initial != null:
+				expect(typeof(initial) == property.type, "%s: el valor inicial de %s no es del tipo declarado. Si es una lista, quitale `= []`" % [item.path, property.name])
+
+
+## Las maquetas usan los acabados por su posición y los modelos importados, por su nombre.
+func _check_finishes() -> void:
+	var table: FinishSet = load(FinishSet.PATH)
+	var names := table.finishes.map(func(finish: Finish) -> String: return finish.name)
+	expect(names.size() > Maquette.G.LOUVER, "Faltan acabados en %s" % FinishSet.PATH)
+	for model in table.models:
+		expect(table.models[model] in names, "El modelo %s usa el acabado «%s», que no existe" % [model, table.models[model]])
+
+
+func _check_events() -> void:
+	var seen := {}
 	for rule: Dictionary in CampusStory.EVENTS:
-		expect(not events.has(rule.id), "Evento duplicado " + rule.id)
-		events[rule.id] = rule.action
-		if rule.action == "memory":
-			expect(CampusStory.MEMORIES.has(rule.id), "Recuerdo sin voces " + rule.id)
-	for id: String in CampusStory.MEMORIES:
-		expect(events.get(id) == "memory", "Recuerdo sin evento " + id)
-		for field: String in ["title","place","together"] + Array(LastSheet.FRIENDS):
-			var value: Variant = CampusStory.MEMORIES[id].get(field)
-			expect(value is String and not value.strip_edges().is_empty(), "Falta %s en %s" % [field,id])
+		_check_id(seen, rule.id, "CampusStory.EVENTS")
+
+
+## Que el recuerdo se pueda despertar, terminar y guardar en el álbum.
+func _check_memories(floors: Dictionary[String, Floor]) -> void:
+	var left := {}
+	for file in ResourceLoader.list_directory(DIALOGUES):
+		for found in RegEx.create_from_string(LEAVES_FACT).search_all(FileAccess.get_file_as_string(DIALOGUES.path_join(file))):
+			left[found.get_string(1)] = file
+	for memory in Memory.all():
+		var id := memory.stable_id
+		for field: String in ["title", "place", "together"] + Array(LastSheet.FRIENDS):
+			expect(str(memory.get(field)).strip_edges() != "", "Al recuerdo %s le falta %s" % [id, field])
+		expect(memory.step in ["siempre"] + LastSheet.STEPS, "%s espera un hito que no existe" % id)
+		if not floors.has(memory.floor_id):
+			errors.append("%s ocurre en %s, que no existe o está en pausa" % [id, memory.floor_id])
+			continue
+		var here := floors[memory.floor_id].usable.filter(func(prop: Prop) -> bool: return memory.room in ["", String(prop.get_parent().name)])
+		for object: String in [memory.object] + ([memory.ending_object] if memory.ending_object else []):
+			expect(here.any(func(prop: Prop) -> bool: return prop.id() == object), "%s: no hay nada que abra «%s» en %s/%s" % [id, object, memory.floor_id, memory.room])
+		if memory.dialogue:
+			expect(_has_cue(memory.dialogue, memory.ending), "%s: falta la conversación %s del desenlace" % [id, memory.ending])
+			for fact: String in [memory.reward] + memory.captions.keys():
+				expect(left.has(fact), "%s: ningún diálogo deja el hecho «%s»" % [id, fact])
+		expect(memory.dialogue != null or memory.reward == "", "%s tiene recompensa, pero no desenlace" % id)
+		expect(memory.postcard == null or memory.reward != "", "%s tiene postal, pero ningún hecho que la abra" % id)
+	for id in floors:
+		for node in floors[id].find_children("*", "Node3D"):
+			if node is Keepsake:
+				expect(left.has(node.fact), "%s/%s espera el hecho «%s», que nadie deja" % [id, node.name, node.fact])
 
 
 func _check_floors() -> void:
@@ -59,6 +105,10 @@ func _check_floors() -> void:
 		item.process_mode = PROCESS_MODE_DISABLED
 		add_child(item)
 		floors[file.get_basename()] = item
+	_check_memories(floors)
+	# Los pisos en pausa no se juegan, pero tienen que seguir abriendo.
+	for id: String in CampusCatalog.PAUSED:
+		(load(CampusCatalog.DIR.path_join(id + ".tscn")) as PackedScene).instantiate().free()
 	for id in floors:
 		for prop in floors[id].props:
 			if prop is Whiteboard:

@@ -8,7 +8,7 @@ static func route(room: Room, npc: Npc, goal: Marker3D) -> PackedVector2Array:
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	grid.update()
 	var floor_node := room.get_parent() as Floor
-	var blocks := floor_node.outline.duplicate()
+	var blocks := floor_node.outline + floor_node.cuts
 	for prop in floor_node.props:
 		if prop.get_parent() == room:
 			blocks.append_array(prop.bounds())

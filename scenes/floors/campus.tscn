@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://b334tmrv8c51n"]
 
+[ext_resource type="Resource" path="res://content/looks/campus.tres" id="look"]
 [ext_resource type="Script" path="res://world/sign.gd" id="salida"]
-[ext_resource type="Script" path="res://render/plaza_model.gd" id="camino"]
 [ext_resource type="Script" path="res://world/floor.gd" id="1"]
 [ext_resource type="Script" path="res://world/room.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/props/ecci_facade.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/props/cactus_bed.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/props/banana.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/props/dining_table1.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/props/railing.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree.tscn" id="8"]
-[ext_resource type="PackedScene" path="res://scenes/props/hedge.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="10"]
 [ext_resource type="Resource" path="res://content/people/rebelde.tres" id="11"]
 [ext_resource type="Script" path="res://world/portal.gd" id="12"]
@@ -23,8 +19,24 @@
 [ext_resource type="Resource" path="res://content/people/ped5.tres" id="19"]
 [ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="20"]
 [ext_resource type="Script" path="res://world/traffic.gd" id="21"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/rumbo.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_higueron.tscn" id="tree_higueron"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_jacaranda.tscn" id="tree_jacaranda"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_roble.tscn" id="tree_roble"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_cortez.tscn" id="tree_cortez"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_pino.tscn" id="tree_pino"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_palma.tscn" id="tree_palma"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_rabo_de_mico.tscn" id="tree_rabo_de_mico"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_platano.tscn" id="tree_platano"]
+[ext_resource type="PackedScene" path="res://scenes/props/picnic_table.tscn" id="picnic_table"]
+[ext_resource type="Script" path="res://world/thicket.gd" id="thicket"]
+[ext_resource type="PackedScene" path="res://scenes/props/garden_lamp.tscn" id="garden_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/props/concrete_bench.tscn" id="concrete_bench"]
+[ext_resource type="Script" path="res://world/trail.gd" id="trail"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_verde.tscn" id="tree_verde"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_eucalipto.tscn" id="tree_eucalipto"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bambu.tscn" id="tree_bambu"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_guarumo.tscn" id="tree_guarumo"]
 
 [sub_resource type="BoxShape3D" id="walk"]
 size = Vector3(1.3, 1, 3.6)
@@ -54,12 +66,33 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Curve3D" id="curva_vereda"]
+_data = {
+"points": PackedVector3Array(-1.667, 0, 0.033, 1.667, 0, -0.033, -16, 0, 14.2, -2.75, 0, 0.033, 2.75, 0, -0.033, -6, 0, 14, -1.083, 0, 0, 1.083, 0, 0, 0.5, 0, 14),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curva_guia"]
+_data = {
+"points": PackedVector3Array(-1.667, 0, 0.017, 1.667, 0, -0.017, -16, 0, 15.05, -3.667, 0, 0.017, 3.667, 0, -0.017, -6, 0, 14.95, -6, 0, 0, 6, 0, 0, 6, 0, 14.95, -6.667, 0, 0, 6.667, 0, 0, 30, 0, 14.95, -5.333, 0, 0, 5.333, 0, 0, 46, 0, 14.95, -2.667, 0, 0, 2.667, 0, 0, 62, 0, 14.95),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="curva_vereda_este"]
+_data = {
+"points": PackedVector3Array(-1.417, 0, 0, 1.417, 0, 0, 45.5, 0, 14, -2.75, 0, 0, 2.75, 0, 0, 54, 0, 14, -1.333, 0, 0, 1.333, 0, 0, 62, 0, 14),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
 [node name="campus" type="Node3D"]
 script = ExtResource("1")
 title = "Campus"
 outdoor = "grass"
 indoor = false
-camera_lead = 1.6
+look = ExtResource("look")
 
 [node name="front" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -70,388 +103,52 @@ tile = "plaza"
 always_visible = true
 open_air = true
 wildflowers = true
-tile_overrides = Dictionary[Vector2i, String]({
-Vector2i(0, 0): "grass",
-Vector2i(0, 1): "grass",
-Vector2i(0, 2): "grass",
-Vector2i(0, 3): "grass",
-Vector2i(0, 4): "grass",
-Vector2i(0, 5): "grass",
-Vector2i(0, 6): "grass",
-Vector2i(0, 7): "grass",
-Vector2i(0, 8): "grass",
-Vector2i(0, 9): "grass",
-Vector2i(0, 10): "grass",
-Vector2i(0, 11): "grass",
-Vector2i(1, 0): "grass",
-Vector2i(1, 1): "grass",
-Vector2i(1, 2): "grass",
-Vector2i(1, 3): "grass",
-Vector2i(1, 4): "grass",
-Vector2i(1, 5): "grass",
-Vector2i(1, 6): "grass",
-Vector2i(1, 7): "grass",
-Vector2i(1, 8): "grass",
-Vector2i(1, 9): "grass",
-Vector2i(1, 10): "grass",
-Vector2i(1, 11): "grass",
-Vector2i(2, 0): "grass",
-Vector2i(2, 1): "grass",
-Vector2i(2, 2): "grass",
-Vector2i(2, 3): "grass",
-Vector2i(2, 4): "grass",
-Vector2i(2, 5): "grass",
-Vector2i(2, 6): "grass",
-Vector2i(2, 7): "grass",
-Vector2i(2, 8): "grass",
-Vector2i(2, 9): "grass",
-Vector2i(2, 10): "grass",
-Vector2i(2, 11): "grass",
-Vector2i(3, 0): "grass",
-Vector2i(3, 1): "grass",
-Vector2i(3, 2): "grass",
-Vector2i(3, 3): "grass",
-Vector2i(3, 4): "grass",
-Vector2i(3, 5): "grass",
-Vector2i(3, 6): "grass",
-Vector2i(3, 7): "grass",
-Vector2i(3, 8): "grass",
-Vector2i(3, 9): "grass",
-Vector2i(3, 10): "grass",
-Vector2i(3, 11): "grass",
-Vector2i(4, 0): "grass",
-Vector2i(4, 1): "grass",
-Vector2i(4, 2): "grass",
-Vector2i(4, 3): "grass",
-Vector2i(4, 4): "grass",
-Vector2i(4, 5): "grass",
-Vector2i(4, 6): "grass",
-Vector2i(4, 7): "grass",
-Vector2i(4, 8): "grass",
-Vector2i(4, 9): "grass",
-Vector2i(4, 10): "grass",
-Vector2i(4, 11): "grass",
-Vector2i(5, 0): "grass",
-Vector2i(5, 1): "grass",
-Vector2i(5, 2): "grass",
-Vector2i(5, 3): "grass",
-Vector2i(5, 4): "grass",
-Vector2i(5, 5): "grass",
-Vector2i(5, 6): "grass",
-Vector2i(5, 7): "grass",
-Vector2i(5, 8): "grass",
-Vector2i(5, 9): "grass",
-Vector2i(5, 10): "grass",
-Vector2i(5, 11): "grass",
-Vector2i(6, 0): "grass",
-Vector2i(6, 1): "grass",
-Vector2i(6, 2): "grass",
-Vector2i(6, 3): "grass",
-Vector2i(6, 4): "grass",
-Vector2i(6, 5): "grass",
-Vector2i(6, 6): "grass",
-Vector2i(6, 7): "grass",
-Vector2i(6, 8): "grass",
-Vector2i(6, 9): "grass",
-Vector2i(6, 10): "grass",
-Vector2i(6, 11): "grass",
-Vector2i(7, 0): "grass",
-Vector2i(7, 1): "grass",
-Vector2i(7, 2): "grass",
-Vector2i(7, 3): "grass",
-Vector2i(7, 4): "grass",
-Vector2i(7, 5): "grass",
-Vector2i(7, 6): "grass",
-Vector2i(7, 7): "grass",
-Vector2i(7, 8): "grass",
-Vector2i(7, 9): "grass",
-Vector2i(7, 10): "grass",
-Vector2i(7, 11): "grass",
-Vector2i(8, 0): "grass",
-Vector2i(8, 1): "grass",
-Vector2i(8, 2): "grass",
-Vector2i(8, 3): "grass",
-Vector2i(8, 4): "grass",
-Vector2i(8, 5): "grass",
-Vector2i(8, 6): "grass",
-Vector2i(8, 7): "grass",
-Vector2i(8, 8): "grass",
-Vector2i(8, 9): "grass",
-Vector2i(8, 10): "grass",
-Vector2i(8, 11): "grass",
-Vector2i(9, 0): "grass",
-Vector2i(9, 1): "grass",
-Vector2i(9, 2): "grass",
-Vector2i(9, 3): "grass",
-Vector2i(9, 4): "grass",
-Vector2i(9, 5): "grass",
-Vector2i(9, 6): "grass",
-Vector2i(9, 7): "grass",
-Vector2i(9, 8): "grass",
-Vector2i(9, 9): "grass",
-Vector2i(9, 10): "grass",
-Vector2i(9, 11): "grass",
-Vector2i(10, 0): "grass",
-Vector2i(10, 1): "grass",
-Vector2i(10, 2): "grass",
-Vector2i(10, 3): "grass",
-Vector2i(10, 4): "grass",
-Vector2i(10, 5): "grass",
-Vector2i(10, 6): "grass",
-Vector2i(10, 7): "grass",
-Vector2i(10, 8): "grass",
-Vector2i(10, 9): "grass",
-Vector2i(10, 10): "grass",
-Vector2i(10, 11): "grass",
-Vector2i(17, 6): "grass",
-Vector2i(17, 7): "grass",
-Vector2i(17, 8): "grass",
-Vector2i(17, 9): "grass",
-Vector2i(18, 6): "grass",
-Vector2i(18, 7): "grass",
-Vector2i(18, 8): "grass",
-Vector2i(18, 9): "grass",
-Vector2i(19, 6): "grass",
-Vector2i(19, 7): "grass",
-Vector2i(19, 8): "grass",
-Vector2i(19, 9): "grass",
-Vector2i(20, 6): "grass",
-Vector2i(20, 7): "grass",
-Vector2i(20, 8): "grass",
-Vector2i(20, 9): "grass",
-Vector2i(21, 6): "grass",
-Vector2i(21, 7): "grass",
-Vector2i(21, 8): "grass",
-Vector2i(21, 9): "grass",
-Vector2i(22, 6): "grass",
-Vector2i(22, 7): "grass",
-Vector2i(22, 8): "grass",
-Vector2i(22, 9): "grass",
-Vector2i(23, 6): "grass",
-Vector2i(23, 7): "grass",
-Vector2i(23, 8): "grass",
-Vector2i(23, 9): "grass",
-Vector2i(24, 6): "grass",
-Vector2i(24, 7): "grass",
-Vector2i(24, 8): "grass",
-Vector2i(24, 9): "grass",
-Vector2i(25, 6): "grass",
-Vector2i(25, 7): "grass",
-Vector2i(25, 8): "grass",
-Vector2i(25, 9): "grass",
-Vector2i(26, 6): "grass",
-Vector2i(26, 7): "grass",
-Vector2i(26, 8): "grass",
-Vector2i(26, 9): "grass",
-Vector2i(27, 6): "grass",
-Vector2i(27, 7): "grass",
-Vector2i(27, 8): "grass",
-Vector2i(27, 9): "grass",
-Vector2i(28, 6): "grass",
-Vector2i(28, 7): "grass",
-Vector2i(28, 8): "grass",
-Vector2i(28, 9): "grass",
-Vector2i(29, 6): "grass",
-Vector2i(29, 7): "grass",
-Vector2i(29, 8): "grass",
-Vector2i(29, 9): "grass",
-Vector2i(30, 6): "grass",
-Vector2i(30, 7): "grass",
-Vector2i(30, 8): "grass",
-Vector2i(30, 9): "grass",
-Vector2i(31, 6): "grass",
-Vector2i(31, 7): "grass",
-Vector2i(31, 8): "grass",
-Vector2i(31, 9): "grass",
-Vector2i(32, 6): "grass",
-Vector2i(32, 7): "grass",
-Vector2i(32, 8): "grass",
-Vector2i(32, 9): "grass",
-Vector2i(33, 6): "grass",
-Vector2i(33, 7): "grass",
-Vector2i(33, 8): "grass",
-Vector2i(33, 9): "grass",
-Vector2i(34, 0): "grass",
-Vector2i(34, 1): "grass",
-Vector2i(34, 2): "grass",
-Vector2i(34, 3): "grass",
-Vector2i(34, 4): "grass",
-Vector2i(34, 5): "grass",
-Vector2i(34, 6): "grass",
-Vector2i(34, 7): "grass",
-Vector2i(34, 8): "grass",
-Vector2i(34, 9): "grass",
-Vector2i(35, 0): "grass",
-Vector2i(35, 1): "grass",
-Vector2i(35, 2): "grass",
-Vector2i(35, 3): "grass",
-Vector2i(35, 4): "grass",
-Vector2i(35, 5): "grass",
-Vector2i(35, 6): "grass",
-Vector2i(35, 7): "grass",
-Vector2i(35, 8): "grass",
-Vector2i(35, 9): "grass",
-Vector2i(36, 0): "grass",
-Vector2i(36, 1): "grass",
-Vector2i(36, 2): "grass",
-Vector2i(36, 3): "grass",
-Vector2i(36, 4): "grass",
-Vector2i(36, 5): "grass",
-Vector2i(36, 6): "grass",
-Vector2i(36, 7): "grass",
-Vector2i(36, 8): "grass",
-Vector2i(36, 9): "grass",
-Vector2i(37, 0): "grass",
-Vector2i(37, 1): "grass",
-Vector2i(37, 2): "grass",
-Vector2i(37, 3): "grass",
-Vector2i(37, 4): "grass",
-Vector2i(37, 5): "grass",
-Vector2i(37, 6): "grass",
-Vector2i(37, 7): "grass",
-Vector2i(37, 8): "grass",
-Vector2i(37, 9): "grass",
-Vector2i(38, 0): "grass",
-Vector2i(38, 1): "grass",
-Vector2i(38, 2): "grass",
-Vector2i(38, 3): "grass",
-Vector2i(38, 4): "grass",
-Vector2i(38, 5): "grass",
-Vector2i(38, 6): "grass",
-Vector2i(38, 7): "grass",
-Vector2i(38, 8): "grass",
-Vector2i(38, 9): "grass",
-Vector2i(39, 0): "grass",
-Vector2i(39, 1): "grass",
-Vector2i(39, 2): "grass",
-Vector2i(39, 3): "grass",
-Vector2i(39, 4): "grass",
-Vector2i(39, 5): "grass",
-Vector2i(39, 6): "grass",
-Vector2i(39, 7): "grass",
-Vector2i(39, 8): "grass",
-Vector2i(39, 9): "grass",
-Vector2i(40, 0): "grass",
-Vector2i(40, 1): "grass",
-Vector2i(40, 2): "grass",
-Vector2i(40, 3): "grass",
-Vector2i(40, 4): "grass",
-Vector2i(40, 5): "grass",
-Vector2i(40, 6): "grass",
-Vector2i(40, 7): "grass",
-Vector2i(40, 8): "grass",
-Vector2i(40, 9): "grass",
-Vector2i(41, 0): "grass",
-Vector2i(41, 1): "grass",
-Vector2i(41, 2): "grass",
-Vector2i(41, 3): "grass",
-Vector2i(41, 4): "grass",
-Vector2i(41, 5): "grass",
-Vector2i(41, 6): "grass",
-Vector2i(41, 7): "grass",
-Vector2i(41, 8): "grass",
-Vector2i(41, 9): "grass",
-Vector2i(42, 0): "grass",
-Vector2i(42, 1): "grass",
-Vector2i(42, 2): "grass",
-Vector2i(42, 3): "grass",
-Vector2i(42, 4): "grass",
-Vector2i(42, 5): "grass",
-Vector2i(42, 6): "grass",
-Vector2i(42, 7): "grass",
-Vector2i(42, 8): "grass",
-Vector2i(42, 9): "grass",
-Vector2i(43, 0): "grass",
-Vector2i(43, 1): "grass",
-Vector2i(43, 2): "grass",
-Vector2i(43, 3): "grass",
-Vector2i(43, 4): "grass",
-Vector2i(43, 5): "grass",
-Vector2i(43, 6): "grass",
-Vector2i(43, 7): "grass",
-Vector2i(43, 8): "grass",
-Vector2i(43, 9): "grass",
-Vector2i(44, 0): "grass",
-Vector2i(44, 1): "grass",
-Vector2i(44, 2): "grass",
-Vector2i(44, 3): "grass",
-Vector2i(44, 4): "grass",
-Vector2i(44, 5): "grass",
-Vector2i(44, 6): "grass",
-Vector2i(44, 7): "grass",
-Vector2i(44, 8): "grass",
-Vector2i(44, 9): "grass",
-Vector2i(45, 0): "grass",
-Vector2i(45, 1): "grass",
-Vector2i(45, 2): "grass",
-Vector2i(45, 3): "grass",
-Vector2i(45, 4): "grass",
-Vector2i(45, 5): "grass",
-Vector2i(45, 6): "grass",
-Vector2i(45, 7): "grass",
-Vector2i(45, 8): "grass",
-Vector2i(45, 9): "grass"
-})
+lawns = Array[Rect2i]([Rect2i(0, 0, 11, 12), Rect2i(17, 6, 17, 4), Rect2i(34, 0, 12, 12), Rect2i(25, 10, 9, 2)])
 
 [node name="ecci-edificio" parent="front" instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 3.2)
 
 [node name="garden" parent="front" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 0, 6.9)
+position = Vector3(21.4, 0, 6.9)
 
-[node name="banana-1" parent="front" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 6.4)
+[node name="platano-1" parent="front" instance=ExtResource("tree_platano")]
+position = Vector3(6.6, 0, 6.3)
 
-[node name="banana-2" parent="front" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 7.4)
+[node name="platano-2" parent="front" instance=ExtResource("tree_platano")]
+position = Vector3(9.3, 0, 7.3)
 
-[node name="banana-3" parent="front" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 0, 7.6)
+[node name="picnic-1" parent="front" instance=ExtResource("picnic_table")]
+position = Vector3(2.9, 0, 5.4)
 
-[node name="picnic-1" parent="front" instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 4.8)
-
-[node name="picnic-2" parent="front" instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 9.2)
+[node name="picnic-2" parent="front" instance=ExtResource("picnic_table")]
+position = Vector3(3.3, 0, 9)
 
 [node name="rail-1" parent="front" instance=ExtResource("7")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0, 9.6)
 
-[node name="tree-1" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 1.8)
+[node name="higueron" parent="front" instance=ExtResource("tree_higueron")]
+position = Vector3(1.5, 0, 1.5)
 
-[node name="tree-2" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 1.6)
+[node name="jacaranda" parent="front" instance=ExtResource("tree_jacaranda")]
+position = Vector3(5.3, 0, 2.6)
 
-[node name="tree-3" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 0, 2.4)
+[node name="roble" parent="front" instance=ExtResource("tree_roble")]
+position = Vector3(36.4, 0, 2.6)
 
-[node name="tree-4" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.4, 0, 4.6)
+[node name="cortez" parent="front" instance=ExtResource("tree_cortez")]
+position = Vector3(40.6, 0, 4.2)
 
-[node name="tree-5" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.6, 0, 2.2)
+[node name="pino" parent="front" instance=ExtResource("tree_pino")]
+position = Vector3(44.2, 0, 1.7)
 
-[node name="tree-6" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.4, 0, 8.2)
+[node name="roble-frente" parent="front" instance=ExtResource("tree_roble")]
+position = Vector3(31.9, 0, 7.5)
 
-[node name="tree-east" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4, 0, 8.45)
+[node name="palma" parent="front" instance=ExtResource("tree_palma")]
+position = Vector3(26.9, 0, 8)
 
-[node name="tree-west" parent="front" instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, 10.5)
-
-[node name="hedge-1" parent="front" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 11.2)
-
-[node name="hedge-2" parent="front" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.4, 0, 11.2)
-
-[node name="hedge-3" parent="front" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, 0, 11.2)
-
-[node name="hedge-4" parent="front" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.2, 0, 11.2)
+[node name="rabo-de-mico" parent="front" instance=ExtResource("tree_rabo_de_mico")]
+position = Vector3(9.7, 0, 10.7)
 
 [node name="rebelde-campus" parent="front" instance=ExtResource("10")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 7)
@@ -474,12 +171,87 @@ shape = SubResource("s1")
 [node name="Llegada" type="Marker3D" parent="front/ecci"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 2.05)
 
+[node name="fondo" type="StaticBody3D" parent="front"]
+position = Vector3(0.1, 0, 0.1)
+script = ExtResource("thicket")
+size = Vector2(7, 1.2)
+species = Array[int]([12, 14, 13, 15])
+density = 2.2
+solid = true
+mix = 21
+
+[node name="platanar" type="StaticBody3D" parent="front"]
+position = Vector3(5.6, 0, 5.2)
+script = ExtResource("thicket")
+size = Vector2(5.2, 2.9)
+species = Array[int]([15, 14, 12, 13])
+density = 1.8
+solid = true
+mix = 22
+
+[node name="borde" type="StaticBody3D" parent="front"]
+position = Vector3(0.1, 0, 10.9)
+script = ExtResource("thicket")
+size = Vector2(8.6, 1)
+species = Array[int]([19, 20, 17, 23])
+density = 2.6
+solid = true
+mix = 23
+
+[node name="cantero" type="StaticBody3D" parent="front"]
+position = Vector3(18.2, 0, 8)
+script = ExtResource("thicket")
+size = Vector2(7.2, 1.6)
+species = Array[int]([17, 19, 20, 16])
+density = 2.6
+solid = true
+mix = 24
+
+[node name="seto" type="StaticBody3D" parent="front"]
+position = Vector3(25.4, 0, 10.9)
+script = ExtResource("thicket")
+size = Vector2(18.2, 1)
+species = Array[int]([18, 16, 18, 17])
+density = 2.8
+solid = true
+mix = 25
+
+[node name="este" type="StaticBody3D" parent="front"]
+position = Vector3(42.3, 0, 0.2)
+script = ExtResource("thicket")
+size = Vector2(3.6, 9.4)
+species = Array[int]([14, 12, 21, 15])
+density = 1.4
+solid = true
+mix = 26
+
+[node name="bajo-roble" type="StaticBody3D" parent="front"]
+position = Vector3(34.3, 0, 0.2)
+script = ExtResource("thicket")
+size = Vector2(4.4, 1.5)
+species = Array[int]([14, 13, 12])
+density = 2
+solid = true
+mix = 27
+
+[node name="luz-jardin" parent="front" instance=ExtResource("garden_lamp")]
+position = Vector3(11.9, 0, 8.6)
+
+[node name="luz-este" parent="front" instance=ExtResource("garden_lamp")]
+position = Vector3(35.2, 0, 8.4)
+
+[node name="banca-1" parent="front" instance=ExtResource("concrete_bench")]
+position = Vector3(37.6, 0, 7.2)
+
+[node name="banca-2" parent="front" instance=ExtResource("concrete_bench")]
+position = Vector3(28.9, 0, 9)
+
 [node name="campus-sidewalk" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 script = ExtResource("2")
 title = "Parada del bus interno"
 size = Vector2i(46, 4)
-tile = "sidewalk"
+tile = "concrete"
 always_visible = true
 open_air = true
 
@@ -523,21 +295,14 @@ shape = SubResource("s2")
 [node name="Llegada" type="Marker3D" parent="campus-sidewalk/bus"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
 
-
 [node name="sendero" type="Area3D" parent="campus-sidewalk"]
 position = Vector3(0.72, 0, 2)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("12")
-target_floor = "pretil"
-target_portal = "sendero"
+target_floor = "quebrada"
+target_portal = "ecci"
 arrive_facing = 2
-
-[node name="Continuacion" type="MeshInstance3D" parent="campus-sidewalk/sendero"]
-position = Vector3(-0.72, 0, 0)
-rotation = Vector3(0, 3.141593, 0)
-script = ExtResource("camino")
-design = 5
 
 [node name="Zona" type="CollisionShape3D" parent="campus-sidewalk/sendero"]
 position = Vector3(0, 0.5, 0)
@@ -659,45 +424,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23)
 script = ExtResource("2")
 title = "Acera sur"
 size = Vector2i(46, 3)
-tile = "sidewalk"
+tile = "concrete"
 always_visible = true
 open_air = true
-
-[node name="hedge-1" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 2.4)
-
-[node name="hedge-2" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 2.4)
-
-[node name="hedge-3" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, 2.4)
-
-[node name="hedge-4" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, 2.4)
-
-[node name="hedge-5" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4, 0, 2.4)
-
-[node name="hedge-6" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.9, 0, 2.4)
-
-[node name="hedge-7" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4, 0, 2.4)
-
-[node name="hedge-8" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.9, 0, 2.4)
-
-[node name="hedge-9" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 2.4)
-
-[node name="hedge-10" parent="campus-south" instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.9, 0, 2.4)
+lawns = Array[Rect2i]([Rect2i(0, 2, 46, 1)])
 
 [node name="student-2" parent="campus-south" instance=ExtResource("10")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0.8)
 person = ExtResource("19")
 facing = 1
 wander = Rect2(1, 0.5, 44, 1)
+
+[node name="seto" type="StaticBody3D" parent="campus-south"]
+position = Vector3(0.1, 0, 2.05)
+script = ExtResource("thicket")
+size = Vector2(45.8, 0.9)
+species = Array[int]([18, 16, 17, 21, 18])
+density = 2.6
+solid = true
+mix = 28
 
 [node name="Puertas" type="Node3D" parent="."]
 
@@ -733,3 +478,85 @@ curve = SubResource("s5")
 
 [node name="Carril2" type="Path3D" parent="Trafico"]
 curve = SubResource("s6")
+
+[node name="vereda" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_vereda")
+width = 4.4
+tile = "concrete"
+
+[node name="guia" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_guia")
+width = 0.36
+tile = "concrete"
+guide = true
+
+[node name="vereda-este" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_vereda_este")
+width = 4.4
+tile = "concrete"
+
+[node name="fuera-oeste" type="StaticBody3D" parent="."]
+position = Vector3(-12, 0, 1)
+script = ExtResource("thicket")
+size = Vector2(12, 10.6)
+species = Array[int]([15, 14, 21, 12])
+density = 0.55
+solid = false
+mix = 29
+
+[node name="fuera-este" type="StaticBody3D" parent="."]
+position = Vector3(46, 0, 1)
+script = ExtResource("thicket")
+size = Vector2(11, 10.6)
+species = Array[int]([15, 14, 21, 12])
+density = 0.55
+solid = false
+mix = 30
+
+[node name="fuera-sur" type="StaticBody3D" parent="."]
+position = Vector3(-8, 0, 26.2)
+script = ExtResource("thicket")
+size = Vector2(62, 5)
+species = Array[int]([14, 21, 15])
+density = 0.4
+solid = false
+mix = 31
+
+[node name="lejos-1" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(-3.4, 0, 3.6)
+
+[node name="lejos-2" parent="." instance=ExtResource("tree_eucalipto")]
+position = Vector3(-7.5, 0, 6.5)
+
+[node name="lejos-3" parent="." instance=ExtResource("tree_bambu")]
+position = Vector3(-5.6, 0, 10.4)
+
+[node name="lejos-4" parent="." instance=ExtResource("tree_guarumo")]
+position = Vector3(49.2, 0, 3.4)
+
+[node name="lejos-5" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(50.6, 0, 8.6)
+
+[node name="lejos-6" parent="." instance=ExtResource("tree_pino")]
+position = Vector3(53, 0, 5)
+
+[node name="lejos-7" parent="." instance=ExtResource("tree_jacaranda")]
+position = Vector3(4, 0, 33.4)
+
+[node name="lejos-8" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(12.5, 0, 34)
+
+[node name="lejos-9" parent="." instance=ExtResource("tree_roble")]
+position = Vector3(22.5, 0, 33.6)
+
+[node name="lejos-10" parent="." instance=ExtResource("tree_pino")]
+position = Vector3(31, 0, 35.5)
+
+[node name="lejos-11" parent="." instance=ExtResource("tree_cortez")]
+position = Vector3(39.5, 0, 33.4)
+
+[node name="lejos-12" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(48, 0, 33.8)

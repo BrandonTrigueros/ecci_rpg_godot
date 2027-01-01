@@ -546,7 +546,7 @@ volver={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://content/dialogue/chou.dialogue", "res://content/dialogue/guarda.dialogue", "res://content/dialogue/lucy.dialogue", "res://content/dialogue/marquito.dialogue", "res://content/dialogue/objetos.dialogue", "res://content/dialogue/ped1.dialogue", "res://content/dialogue/ped2.dialogue", "res://content/dialogue/ped3.dialogue", "res://content/dialogue/ped4.dialogue", "res://content/dialogue/ped5.dialogue", "res://content/dialogue/piedrero.dialogue", "res://content/dialogue/player.dialogue", "res://content/dialogue/profesora.dialogue", "res://content/dialogue/purple.dialogue", "res://content/dialogue/rebelde.dialogue", "res://content/dialogue/red.dialogue", "res://content/dialogue/soporte.dialogue", "res://content/dialogue/subway.dialogue", "res://content/dialogue/vendedora.dialogue", "res://content/dialogue/ultima_hoja.dialogue")
+locale/translations_pot_files=PackedStringArray("res://content/dialogue/chou.dialogue", "res://content/dialogue/guarda.dialogue", "res://content/dialogue/lucy.dialogue", "res://content/dialogue/marquito.dialogue", "res://content/dialogue/objetos.dialogue", "res://content/dialogue/ped1.dialogue", "res://content/dialogue/ped2.dialogue", "res://content/dialogue/ped3.dialogue", "res://content/dialogue/ped4.dialogue", "res://content/dialogue/ped5.dialogue", "res://content/dialogue/piedrero.dialogue", "res://content/dialogue/player.dialogue", "res://content/dialogue/profesora.dialogue", "res://content/dialogue/purple.dialogue", "res://content/dialogue/rebelde.dialogue", "res://content/dialogue/red.dialogue", "res://content/dialogue/soporte.dialogue", "res://content/dialogue/subway.dialogue", "res://content/dialogue/vendedora.dialogue", "res://content/dialogue/ultima_hoja.dialogue", "res://content/dialogue/aves.dialogue", "res://content/dialogue/economia.dialogue", "res://content/dialogue/jardinero.dialogue", "res://content/dialogue/mate.dialogue", "res://content/dialogue/recuerdos.dialogue")
 
 [layer_names]
 
@@ -601,4 +601,20 @@ sky_light={
 ground_light={
 "type": "vec3",
 "value": Vector3(0.19, 0.17, 0.18)
+}
+finish_map={
+"type": "sampler2D",
+"value": ""
+}
+weathering={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+rainfall={
+"type": "float",
+"value": 0.0
+}
+sun_glow={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
 }

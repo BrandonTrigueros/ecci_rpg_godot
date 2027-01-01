@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="objetos"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="quebrada_model"]
+[ext_resource type="Script" path="res://world/sign.gd" id="sign"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(18.2, 2, 4.2)
+
+[sub_resource type="BoxShape3D" id="puerta"]
+size = Vector3(1.6, 2, 0.1)
+
+[node name="anexo" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 7.9
+prompt = "Tocar la puerta del Anexo"
+dialogue = ExtResource("objetos")
+cue = "anexo"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("quebrada_model")
+design = 1
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, -2)
+shape = SubResource("caja0")
+
+[node name="Puerta" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0.15)
+shape = SubResource("puerta")
+
+[node name="Rotulo" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.56, 0.9)
+script = ExtResource("sign")
+text = "ANEXO ECCI"

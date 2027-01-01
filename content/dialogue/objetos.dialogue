@@ -174,6 +174,92 @@ Yo: Se oye un taladro, pero nunca he visto a nadie trabajando.
 Yo: Hay un cuaderno abierto en la banca.
 => END
 
-~ cisne
+~ cisne_1
 Yo: Desde aquí la fuente refleja la plaza entera.
+=> END
+
+~ cisne_2
+Yo: Cupido y el cisne. La trajeron en 1868 y fue la primera fuente de San José.
+Yo: Más de siglo y medio aquí. Yo ya siento que voy atrasado con la carrera.
+=> END
+
+~ bronce_1
+Yo: Los niños de bronce llevan años jugando. Nadie los ha visto entrar a clases.
+=> END
+
+~ bronce_2
+Yo: Tiene los brazos abiertos. O va a volar, o está pidiendo campo en la fila.
+=> END
+
+~ bulto_bronce
+Yo: Un bulto de bronce. Pesa igual que el mío en semana de finales.
+=> END
+
+~ juan_y_maria
+Yo: Juan y María. Llevan desde 1992 dándose la mano.
+Yo: Treinta y pico de años sin soltar el trabajo en grupo.
+=> END
+
+~ emergencia
+Yo: El poste azul de emergencia. Con saber dónde está me alcanza.
+=> END
+
+~ busto
+Yo: La placa está gastada. Se lee "educación" y el resto lo borró la lluvia.
+=> END
+
+~ banca_concreto_1
+Yo: Está mojada. Ya es tarde para arrepentirse.
+=> END
+
+~ banca_concreto_2
+Yo: Cinco minutos de sombra valen más que una hora de práctica. Creo.
+=> END
+
+~ mesa_concreto_1
+Yo: Alguien talló "aquí pasé Mate I". La fecha es de otro siglo.
+=> END
+
+~ mesa_concreto_2
+Yo: Hay un tablero de ajedrez dibujado. Las piezas son tapas de refresco.
+=> END
+
+~ aulas_1
+Yo: Aulas. Aquí da clases todo el mundo menos nosotros.
+=> END
+
+~ aulas_2
+Yo: Un cartel: "Cambio de aula". La flecha apunta a otro cartel.
+=> END
+
+~ economicas
+Yo: Ciencias Económicas. La puerta está abierta, pero hoy no llevo Macro.
+=> END
+
+~ anexo_1
+Yo: El Anexo de la ECCI. Mi tarjeta no abre esta puerta. Tampoco la otra.
+=> END
+
+~ anexo_2
+Yo: Por la ventana se ven puras pantallas encendidas. Alguien tiene un servidor de Minecraft ahí.
+=> END
+
+~ medidor
+Yo: Una regla para medir cuánto sube la quebrada. Las marcas rojas quedan más arriba que yo.
+=> END
+
+~ quebrada_1
+Yo: El agua baja con hojas de bambú. Si te quedás quieto, se oyen ranas.
+=> END
+
+~ quebrada_2
+Yo: Huele a tierra mojada. En un minuto vuelvo a ser persona.
+=> END
+
+~ rotulo_puente
+Yo: "No cruzar con lluvia fuerte". Abajo alguien agregó: "ni con quiz".
+=> END
+
+~ barquito
+Yo: Un barquito de papel, atorado en la baranda. Adentro todavía se lee "printf".
 => END

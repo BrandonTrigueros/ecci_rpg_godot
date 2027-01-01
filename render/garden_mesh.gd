@@ -1,14 +1,18 @@
 @tool
 extends RefCounted
-## Una superficie por maqueta. UV2.x identifica el acabado del shader.
-enum { PLAIN, STONE, BRICK, TIMBER, GLASS, LEAF, BRASS, CLOTH, STEEL, WATER }
+## Una superficie por maqueta. UV2.x identifica el acabado: su posición en content/finishes.tres.
+enum { PLAIN, STONE, BRICK, TIMBER, GLASS, LEAF, BRASS, CLOTH, STEEL, WATER, CONCRETE, PAINT, BARK, EARTH, BRONZE, ZINC, LATTICE, LOUVER }
+## Esquina blanca del atlas: lo que no es hoja usa solo su color.
+const BLANK := Vector2(0.003, 0.004)
+## Las hojas de pie se estiran lo que la cámara inclinada las encoge.
+const STRETCH := 1.2
 const GREEN = ["244b34","376139","689043","94ad42","b9d36c"]
 const PINK = ["902e54","c94774","f6698e","ffbd9a"]
 const GOLD = ["bf5123","eb8128","ffbf34","fff091"]
-const VIOLET = ["59377b","78559e","ae74c7","efbef6"]
 const SIDES = [Vector3.RIGHT,Vector3.UP,Vector3.BACK]
 var rng := RandomNumberGenerator.new()
 var st := SurfaceTool.new()
+static var _material: ShaderMaterial
 
 
 func _init(seed_value: int) -> void:
@@ -17,16 +21,19 @@ func _init(seed_value: int) -> void:
 
 
 func finish() -> ArrayMesh:
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://render/world.gdshader")
-	mat.set_shader_parameter("crafted", true)
-	st.set_material(mat)
+	if not _material:
+		_material = ShaderMaterial.new()
+		_material.shader = preload("res://render/world.gdshader")
+		_material.set_shader_parameter("crafted", true)
+		_material.set_shader_parameter("albedo_map", load(FoliageAtlas.PICTURE))
+	st.set_material(_material)
 	return st.commit()
 
 
 func paint(tint: String, material: int) -> void:
 	st.set_color(Color(tint))
 	st.set_uv2(Vector2(material, 0))
+	st.set_uv(BLANK)
 
 
 func quad(a: Vector3,b: Vector3,c: Vector3,d: Vector3,normal: Vector3) -> void:
@@ -48,6 +55,76 @@ func box(x: float,y: float,z: float,w: float,h: float,d: float,tint: String,kind
 			var p := center + n * half
 			quad(p-u-v,p+u-v,p+u+v,p-u+v,n)
 			u = -u
+
+
+## Tronco, rama, tubo o brazo: un prisma que se afina de `a` a `b`.
+func limb(a: Vector3, b: Vector3, from: float, to: float, tint: String, kind := PLAIN, sides := 5) -> void:
+	paint(tint, kind)
+	var axis := (b - a).normalized()
+	var u := axis.cross(Vector3.BACK if absf(axis.z) < 0.9 else Vector3.RIGHT).normalized()
+	var v := axis.cross(u)
+	for i in sides:
+		var p := u * cos(TAU * i / sides) + v * sin(TAU * i / sides)
+		var q := u * cos(TAU * (i + 1) / sides) + v * sin(TAU * (i + 1) / sides)
+		quad(a + p * from, a + q * from, b + q * to, b + p * to, (p + q).normalized())
+		quad(b, b + p * to, b + q * to, b, axis)
+
+
+## Varios tramos seguidos: troncos torcidos, raíces y cañas.
+func stem(points: Array, from: float, to: float, tint: String, kind := PLAIN, sides := 5) -> void:
+	for i in points.size() - 1:
+		var n := float(points.size() - 1)
+		limb(points[i], points[i + 1], lerpf(from, to, i / n), lerpf(from, to, (i + 1) / n), tint, kind, sides)
+
+
+## Hoja del atlas. `anchor` es qué altura del dibujo queda en `at` (0 abajo, 1 arriba). `turn` la gira
+## sobre la vertical, `lean` la recuesta hacia atrás y `roll` la inclina hacia un lado.
+func card(id: String, at: Vector3, anchor := 0.0, scale := 1.0, turn := 0.0, lean := 0.0, roll := 0.0, shade := 1.0, normal := Vector3(0, 0.8, 0.6)) -> void:
+	var area: Rect2 = FoliageAtlas.SPRITES[id]
+	var size := area.size / 32.0 * scale
+	var right := Vector3.RIGHT.rotated(Vector3.UP, turn)
+	var up := Vector3.UP.rotated(right, -lean)
+	var front := right.cross(up)
+	right = right.rotated(front, roll)
+	up = up.rotated(front, roll) * lerpf(STRETCH, 1.0, clampf(lean / 0.62, 0, 1))
+	var half := right * size.x / 2
+	var low := at - up * size.y * anchor
+	var high := low + up * size.y
+	st.set_color(Color(shade, shade, lerpf(1.0, shade, 0.7)))
+	st.set_uv2(Vector2(LEAF, 0))
+	st.set_normal(normal.normalized())
+	var a := area.position / FoliageAtlas.SIZE
+	var b := area.end / FoliageAtlas.SIZE
+	if rng.randf() < 0.5:
+		var swap := a.x
+		a.x = b.x
+		b.x = swap
+	var corners := [[low - half, Vector2(a.x, b.y)], [high - half, a], [high + half, Vector2(b.x, a.y)],
+			[low - half, Vector2(a.x, b.y)], [high + half, Vector2(b.x, a.y)], [low + half, b]]
+	for corner: Array in corners:
+		st.set_uv(corner[1])
+		st.add_vertex(corner[0])
+	st.set_uv(BLANK)
+
+
+## Piedra redondeada a golpes, medio enterrada.
+func boulder(at: Vector3, size: Vector3, tint: String, kind := STONE) -> void:
+	var rings := []
+	for profile: Vector2 in [Vector2(1.0, -0.2), Vector2(0.96, 0.3), Vector2(0.74, 0.72), Vector2(0.36, 0.96), Vector2(0.0, 1.02)]:
+		var ring := []
+		for i in 7:
+			var a := TAU * i / 7 + rings.size() * 0.35
+			var out := profile.x * rand(0.88, 1.08)
+			ring.append(at + Vector3(cos(a) * out * size.x, profile.y * size.y, sin(a) * out * size.z))
+		rings.append(ring)
+	paint(tint, kind)
+	for j in 4:
+		for i in 7:
+			var a: Vector3 = rings[j][i]
+			var b: Vector3 = rings[j][(i + 1) % 7]
+			var c: Vector3 = rings[j + 1][(i + 1) % 7]
+			var d: Vector3 = rings[j + 1][i]
+			quad(b, a, d, c, (d - b).cross(c - a).normalized())
 
 
 func rand(a: float,b: float) -> float:
@@ -122,62 +199,3 @@ func planter() -> void:
 			box(a,0.4+h*0.5,0,0.03,h,0.03,"447037")
 			for k in 4:
 				leaf(Vector3(a,h+0.28+k*0.08,0),j+PI*k,0.16,0.09,0.06,GOLD[k])
-
-
-func tree(blossom: bool) -> void:
-	box(0,1.08,0,0.36,2.16,0.36,"694932",TIMBER)
-	for i in 8:
-		var a := i*2.4
-		var x := cos(a)*0.54
-		var z := sin(a)*0.45
-		box(x*0.5,1.28+i*0.08,z*0.5,absf(x)+0.13,0.2,absf(z)+0.13,"67402c",TIMBER)
-		box(x,1.68+i*0.08,z,0.14,0.8,0.14,"67402c",TIMBER)
-		rosette(Vector3(x,0.02,z),0.44,rand(0.32,0.72))
-	for i in 30:
-		var t := i/30.0
-		var p := Vector3(cos(i*2.4)*(1.0-t)*1.24,1.58+t*1.16,sin(i*2.4)*(1.0-t))
-		_crown(p,rand(0.49,0.76), VIOLET if blossom and i%5!=0 else GREEN)
-
-
-# Volúmenes escalonados con grupos de hojas, luz arriba y penumbra bajo las ramas.
-func _crown(p: Vector3,r: float,palette: Array) -> void:
-	for i in 5:
-		var h := (i-2)*0.22
-		var w := r*(0.91-absf(h)*0.94)
-		box(p.x,p.y+h*r,p.z,w*1.86,r*0.23,w*1.48,palette[mini(3,i)],LEAF)
-		box(p.x,p.y+(h+0.02)*r,p.z,w*1.48,r*0.23,w*1.86,palette[mini(3,i)],LEAF)
-	for j in 95:
-		var a := rand(0,TAU)
-		var t := rand(-0.62,0.94)
-		var w := r*sqrt(1-t*t)
-		var center := p + Vector3(cos(a)*w,r*t*0.68,sin(a)*w)
-		var scale := r*rand(0.07,0.20)
-		var value := clampi(int(t*2.4)+rng.randi_range(0,2),0,palette.size()-1)
-		paint(palette[value],LEAF)
-		var u := Vector3(scale,0,0)
-		var v := Vector3(0,scale*0.64,-scale*0.72)
-		quad(center-u-v,center+u-v,center+u+v,center-u+v,(center-p+Vector3.UP*r*0.76).normalized())
-
-
-func meadow(cells: Array[Vector2i]) -> void:
-	var mask := {}
-	for cell in cells:
-		mask[cell] = true
-	var clusters := FastNoiseLite.new()
-	clusters.seed = rng.seed
-	clusters.frequency = 0.17
-	for cell in cells:
-		var density := 6 if clusters.get_noise_2dv(cell) > 0.1 else 2
-		# Bordes orgánicos con pequeños grupos de flores en vez de llenar el camino.
-		for direction: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT]:
-			if not mask.has(cell+direction) and rng.randf() < 0.53:
-				var edge := Vector2(cell) + Vector2(0.5,0.5) + Vector2(direction)*0.39
-				shrub(Vector3(edge.x,0.01,edge.y),rand(0.17,0.38),PINK if rng.randf()<0.38 else [])
-		for i in density:
-			var p := Vector3(cell.x+rand(0,1),0.01,cell.y+rand(0,1))
-			var h := rand(0.04,0.16)
-			for j in 6:
-				leaf(p,j+rand(-0.2,0.2),h,h*rand(0.55,1.48),h*0.32,pick(GREEN))
-			if rng.randf()<0.17:
-				for j in 5:
-					leaf(p+Vector3.UP*h,j*1.25,0.08,0.025,0.05,pick(GOLD if i%2 else PINK))

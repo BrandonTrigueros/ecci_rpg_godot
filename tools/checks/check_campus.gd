@@ -1,7 +1,12 @@
 extends "res://tools/checks/check_play.gd"
+## El campus entero: cámara, taller, recuerdos y la ruta a pie de la ECCI al Pretil.
+
+## De una punta a la otra, en orden.
+const ROUTE: Array[String] = ["campus", "quebrada", "aulas", "gradas", "pretil"]
 
 
 func run() -> void:
+	Engine.time_scale = SPEED_UP
 	Progress.reset()
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	add_child(_main)
@@ -15,17 +20,13 @@ func run() -> void:
 	_main._fit_window()
 	var studio := _main.studio
 	expect(_main.weather.hour == 0, "Debe iniciar de mañana")
-	for actor: String in LastSheet.FRIENDS:
-		_main.change_friend(actor)
-		var sofa := Game.floor_node.get_node("hall/sofa") as Prop
-		_main._put_player(sofa.get_node("Approach").global_position, Facing.UP)
-		expect(Interaction.nearest(Game.floor_node, Game.player) == sofa, "No se alcanza el sillón")
-		_main.interact(sofa)
-		expect(Game.player._posed, "No se ocupa el asiento")
-		await _press_until_free("No se cerró el recuerdo")
-		expect(Progress.facts.has("campo/" + actor), "Falta la perspectiva de " + actor)
-	expect(Progress.facts.has("campo"), "No se juntaron las cuatro versiones")
+	await _try_route()
+	for memory in Memory.all():
+		await _try_memory(memory)
+	expect(Progress.episode.step == "invitation", "Un recuerdo avanzó el episodio obligatorio")
 	_try_saving()
+	_main.load_floor("first")
+	_main._put_player(Game.floor_node.get_node("%Inicio").global_position, Facing.UP)
 	Game.open_screen("album")
 	await _frames(40)
 	await _press_until_free("No se cerró el álbum")
@@ -55,6 +56,7 @@ func run() -> void:
 	studio._toggle_lines()
 	await _frames(2)
 	studio._toggle_lines()
+	_try_looks(studio._look)
 	studio._travel()
 	await _frames(2)
 	for i in LastSheet.STEPS.size():
@@ -73,40 +75,102 @@ func run() -> void:
 	studio.restore()
 	expect(not Game.is_busy() and not studio.visible, "Bloqueo al salir")
 	expect(Progress.character == original and at.is_equal_approx(Game.player.global_position), "Posición perdida")
-	expect(Progress.facts.has("campo") and CampusStory.count("campo") == 4, "Se perdió el recuerdo")
-	Progress.reset()
-	await _plaza()
+	expect(Memory.all().all(func(memory: Memory) -> bool: return memory.is_complete() and memory.count() == 4), "El taller perdió los recuerdos")
 	Progress.reset()
 
 
-func _plaza() -> void:
-	_main.start_game()
+## Cada grupo del perfil muestra sus controles, y deshacer devuelve el archivo a como estaba.
+func _try_looks(panel: LookPanel) -> void:
+	panel._process(0)
+	expect(panel._sections.size() > 6, "Faltan grupos en el perfil de arte")
+	for i in panel._sections.size():
+		panel._picker.select(i)
+		panel._fill()
+		var section := panel._sections[i]
+		var before := _values(section.source)
+		var touched := 0
+		for control in panel._rows.get_children():
+			if control is HSlider:
+				control.value = control.min_value if control.value > control.min_value else control.max_value
+				touched += 1
+		expect(touched > 0 and _values(section.source) != before, "No se puede retocar " + section.label)
+		panel.undo()
+		expect(_values(section.source) == before, "Deshacer no restaura " + section.label)
+
+
+func _values(source: Resource) -> String:
+	var result := ""
+	for property in source.get_property_list():
+		if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			result += "%s=%s\n" % [property.name, var_to_str(source.get(property.name))]
+	return result
+
+
+## Camina por los portales hasta El Pretil y de vuelta. Caminar no regala recuerdos.
+func _try_route() -> void:
 	expect(not CampusCatalog.available("food"), "Se reactivó el barrio en pausa")
-	await _main.travel("campus", "ecci")
-	var portal := Game.floor_node.find_portal("sendero")
-	expect(portal.target_floor == "pretil", "El sendero no lleva al Pretil")
-	_main._put_player(portal.global_position, Facing.LEFT)
-	await _until(func() -> bool: return Game.floor_id() == "pretil" and not Game.is_busy())
-	portal = Game.floor_node.find_portal("sendero")
-	expect(portal.target_floor == "campus" and not Game.is_busy(), "El sendero no regresa")
-	_main._put_player(portal.global_position, Facing.RIGHT)
-	await _until(func() -> bool: return Game.floor_id() == "campus" and not Game.is_busy())
-	expect(Game.floor_id() == "campus" and not Progress.facts.has("foto"), "Caminar otorgó el recuerdo")
-	for actor: String in LastSheet.FRIENDS:
-		_main.change_friend(actor)
-		await _main.travel("pretil", "sendero")
-		var bench := Game.floor_node.get_node("plaza/banca") as Prop
-		_main._put_player(bench.global_position + Vector3(0,0,0.93), Facing.UP)
-		expect(Interaction.nearest(Game.floor_node, Game.player) == bench, "Banca fuera de alcance")
-		_main.interact(bench)
-		await _press_until_free("No se cerró el recuerdo de la banca")
-		expect(Progress.facts.has("foto/" + actor), "Se perdió la perspectiva de " + actor)
-		expect(Progress.facts.has("foto") == (CampusStory.count("foto") == 4), "Revelado antes de tiempo")
-	var fountain := Game.floor_node.get_node("plaza/fuente") as Prop
-	_main._put_player(fountain.global_position + Vector3(0,0,2.55), Facing.UP)
-	expect(Interaction.nearest(Game.floor_node, Game.player) == fountain, "Fuente fuera de alcance")
-	_main.interact(fountain)
-	await _until(func() -> bool: return not Game.is_busy(), true)
-	expect(Progress.facts.has("reflejo") and not Game.is_busy(), "La foto no llegó al álbum")
-	expect(Progress.episode.step == "invitation", "La foto avanzó el episodio obligatorio")
-	_try_saving()
+	_main.load_floor(ROUTE[0])
+	var back := ROUTE.duplicate()
+	back.reverse()
+	for goal: String in ROUTE.slice(1) + back.slice(1):
+		var here := Game.floor_id()
+		var exits := Game.floor_node.portals.filter(func(portal: Portal) -> bool: return portal.target_floor == goal and not portal.only_by_code)
+		if exits.is_empty():
+			errors.append("No hay salida a pie de %s hacia %s" % [here, goal])
+			return
+		var center: Vector2 = exits[0].zone().get_center()
+		_main._put_player(Vector3(center.x, 0, center.y), Facing.UP)
+		await _until(func() -> bool: return Game.floor_id() == goal and not Game.is_busy())
+		expect(Game.floor_id() == goal, "No se puede caminar de %s a %s" % [here, goal])
+		expect(Game.floor_node.portal_at(Game.player.place()) == null, "Al llegar a %s se vuelve a salir" % goal)
+	expect(Progress.facts.is_empty(), "Caminar otorgó un recuerdo")
+
+
+## Junta las cuatro voces y llega a la recompensa, como lo haría una persona.
+func _try_memory(memory: Memory) -> void:
+	for friend: String in LastSheet.FRIENDS:
+		expect(not memory.is_complete(), "%s terminó antes de tiempo" % memory.title)
+		if friend != Progress.character:
+			_main.change_friend(friend)
+		if not await _use(memory, memory.object):
+			return
+		expect(memory.knows(friend), "%s perdió la voz de %s" % [memory.title, friend])
+	expect(memory.is_complete(), "%s no junta las cuatro voces" % memory.title)
+	if memory.ending_object:
+		expect(not memory.is_rewarded(), "%s se resolvió sin ir a %s" % [memory.title, memory.ending_object])
+		await _use(memory, memory.ending_object)
+	if memory.reward:
+		expect(memory.is_rewarded() and memory.caption() != "", "%s no llega a su recompensa" % memory.title)
+		await _frames(2)
+		for node in Game.floor_node.find_children("*", "Node3D"):
+			expect(not node is Keepsake or node.visible == Progress.facts.has(node.fact), "%s no aparece en el mundo" % node.name)
+
+
+## Se acerca a un objeto del recuerdo, lo usa y avanza la conversación hasta el final.
+func _use(memory: Memory, object: String) -> bool:
+	_main.load_floor(memory.floor_id)
+	for prop in Game.floor_node.usable:
+		if prop.id() != object or memory.room not in ["", String(prop.get_parent().name)] or not _stand_by(prop):
+			continue
+		var seat := prop.seat_for(Game.player.global_position, Game.floor_node.npcs)
+		_main.interact(prop)
+		expect(Game.player._posed == (seat != null), "No se ocupa el asiento de %s" % prop.name)
+		await _until(func() -> bool: return not Game.is_busy(), true)
+		expect(not Game.is_busy(), "No termina la conversación de %s" % prop.name)
+		return not Game.is_busy()
+	errors.append("%s: no se alcanza %s en %s" % [memory.title, object, memory.floor_id])
+	return false
+
+
+## Para al jugador en un espacio libre desde donde el juego ofrece ese objeto.
+func _stand_by(prop: Prop) -> bool:
+	var solid := Obstacles.of(Game.floor_node)
+	for box in prop.bounds():
+		for side in Facing.VECTORS.size():
+			var at := box.get_center() - Facing.VECTORS[side] * (box.size / 2 + Vector2.ONE * 0.5)
+			if not solid.touching(Rect2(at - Player.FEET, Player.FEET * 2)).is_empty():
+				continue
+			_main._put_player(Vector3(at.x, 0, at.y), side)
+			if Interaction.nearest(Game.floor_node, Game.player) == prop:
+				return true
+	return false

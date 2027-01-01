@@ -38,13 +38,14 @@ func feet() -> Rect2:
 	return Rect2(place() - FEET, FEET * 2)
 
 
-## Altura de los pies: positiva al subir una escalera y negativa al bajarla.
+## Altura del suelo bajo los pies: terreno, escalera o puente.
 func height() -> float:
 	return floor_node.height_at(place()) if floor_node else 0.0
 
 
 func put(at: Vector3, new_facing: int) -> void:
 	global_position = Vector3(at.x, 0, at.z)
+	global_position.y = height()
 	facing = new_facing
 	_walk_time = 0.0
 	_tumble = 0.0
@@ -89,7 +90,8 @@ func _walk(input: Vector2, delta: float) -> void:
 func _slide(speed: Vector2) -> void:
 	velocity = Vector3(speed.x, 0, speed.y)
 	move_and_slide()
-	global_position.y = 0
+	# La física es plana: el cuerpo es una columna y el terreno solo cambia su altura.
+	global_position.y = height()
 
 
 ## En diagonal conserva la dirección actual si sigue pulsada, para que el dibujo no parpadee.
@@ -107,8 +109,8 @@ func face(point: Vector3) -> void:
 func pose_at(marker: Marker3D, prop: Prop) -> void:
 	_posed = true
 	sprite.global_position = marker.global_position
-	var front := prop.global_basis.z
-	facing = Facing.towards(Vector2(front.x, front.z)) if prop.cue == "sofa" else Facing.towards(Vector2(-front.x, -front.z))
+	var front := prop.global_basis.z * (1 if prop.sit_forward else -1)
+	facing = Facing.towards(Vector2(front.x, front.z))
 	_show(person.idle)
 
 
@@ -123,7 +125,7 @@ func end_pose(previous: int) -> void:
 func _place_sprite() -> void:
 	if _posed:
 		return
-	sprite.position.y = height() + sin(_tumble * PI) * 1.4 + _tumble * 0.3
+	sprite.position.y = sin(_tumble * PI) * 1.4 + _tumble * 0.3
 	sprite.rotation.z = -_tumble * PI * 1.5
 
 

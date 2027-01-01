@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="objetos"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="quebrada_model"]
+[ext_resource type="Script" path="res://world/sign.gd" id="sign"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(11.8, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="caja1"]
+size = Vector3(4.6, 2, 5.3)
+
+[sub_resource type="BoxShape3D" id="puerta"]
+size = Vector3(2.3, 2, 0.1)
+
+[node name="economicas" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 6.5
+prompt = "Mirar hacia adentro"
+dialogue = ExtResource("objetos")
+cue = "economicas"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("quebrada_model")
+design = 0
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(2.2, 1, -1.9)
+shape = SubResource("caja0")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(-5.9, 1, -1.2)
+shape = SubResource("caja1")
+
+[node name="Puerta" type="CollisionShape3D" parent="."]
+position = Vector3(0.6, 1, 0.05)
+shape = SubResource("puerta")
+
+[node name="Rotulo" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 2.2, 0.62)
+script = ExtResource("sign")
+text = "CIENCIAS ECONÓMICAS"
+color = Color(0.141, 0.247, 0.525, 1)

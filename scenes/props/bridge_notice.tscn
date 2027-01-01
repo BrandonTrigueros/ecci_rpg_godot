@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="2"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="3"]
+
+[sub_resource type="BoxShape3D" id="caja"]
+size = Vector3(0.8, 1.4, 0.12)
+
+[node name="bridge_notice" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.45
+prompt = "Leer el aviso"
+dialogue = ExtResource("3")
+cue = "rotulo_puente"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("2")
+design = 9
+
+[node name="Caja" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.7, 0)
+shape = SubResource("caja")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/gradas_model.gd" id="gradas_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.4, 0.6, 0.3)
+
+[node name="bronze_wall" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 0.9
+grounded = false
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("gradas_model")
+design = 3
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("caja0")

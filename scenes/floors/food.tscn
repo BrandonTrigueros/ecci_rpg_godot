@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://world/floor.gd" id="1"]
 [ext_resource type="Script" path="res://world/room.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/props/lucy_front.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/props/streetlight.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="6"]
 [ext_resource type="Resource" path="res://content/people/ped5.tres" id="7"]
@@ -22,11 +21,15 @@
 [ext_resource type="PackedScene" path="res://scenes/props/crosswalk.tscn" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/props/dining_table2.tscn" id="21"]
 [ext_resource type="PackedScene" path="res://scenes/props/dining_table1.tscn" id="22"]
-[ext_resource type="PackedScene" path="res://scenes/props/hedge.tscn" id="23"]
 [ext_resource type="Resource" path="res://content/people/ped3.tres" id="24"]
 [ext_resource type="Resource" path="res://content/people/ped4.tres" id="25"]
 [ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="26"]
 [ext_resource type="Script" path="res://world/traffic.gd" id="27"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_verde.tscn" id="tree_verde"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_roble.tscn" id="tree_roble"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_cortez.tscn" id="tree_cortez"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_jacaranda.tscn" id="tree_jacaranda"]
+[ext_resource type="Script" path="res://world/thicket.gd" id="thicket"]
 
 [sub_resource type="BoxShape3D" id="s1"]
 size = Vector3(2, 1, 0.5)
@@ -77,10 +80,10 @@ open_air = true
 [node name="lucy-edificio" parent="lucy-front" instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 3)
 
-[node name="tree-1" parent="lucy-front" instance=ExtResource("4")]
+[node name="tree-1" parent="lucy-front" instance=ExtResource("tree_verde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, 2)
 
-[node name="tree-2" parent="lucy-front" instance=ExtResource("4")]
+[node name="tree-2" parent="lucy-front" instance=ExtResource("tree_roble")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 0, 2.4)
 
 [node name="light" parent="lucy-front" instance=ExtResource("5")]
@@ -135,10 +138,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 3)
 [node name="chou-edificio" parent="calle-57" instance=ExtResource("13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 3.6)
 
-[node name="tree-1" parent="calle-57" instance=ExtResource("4")]
+[node name="tree-1" parent="calle-57" instance=ExtResource("tree_verde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6, 0, 3)
 
-[node name="tree-2" parent="calle-57" instance=ExtResource("4")]
+[node name="tree-2" parent="calle-57" instance=ExtResource("tree_cortez")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.4, 0, 2.2)
 
 [node name="stop" parent="calle-57" instance=ExtResource("14")]
@@ -352,19 +355,19 @@ tile = "grass"
 always_visible = true
 open_air = true
 
-[node name="tree-1" parent="park" instance=ExtResource("4")]
+[node name="tree-1" parent="park" instance=ExtResource("tree_verde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
 
-[node name="tree-2" parent="park" instance=ExtResource("4")]
+[node name="tree-2" parent="park" instance=ExtResource("tree_jacaranda")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.4)
 
-[node name="tree-3" parent="park" instance=ExtResource("4")]
+[node name="tree-3" parent="park" instance=ExtResource("tree_verde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 2.8)
 
-[node name="tree-4" parent="park" instance=ExtResource("4")]
+[node name="tree-4" parent="park" instance=ExtResource("tree_roble")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 6.8)
 
-[node name="tree-5" parent="park" instance=ExtResource("4")]
+[node name="tree-5" parent="park" instance=ExtResource("tree_verde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0, 3.4)
 
 [node name="table-1" parent="park" instance=ExtResource("21")]
@@ -373,20 +376,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 3)
 [node name="table-2" parent="park" instance=ExtResource("22")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 4.4)
 
-[node name="hedge-1" parent="park" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 10.2)
+[node name="seto-1" type="StaticBody3D" parent="park"]
+position = Vector3(0.6, 0, 9.75)
+script = ExtResource("thicket")
+size = Vector2(4, 0.9)
+species = Array[int]([18, 16, 21])
+density = 2.6
+solid = true
+mix = 61
 
-[node name="hedge-2" parent="park" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, 10.2)
+[node name="seto-2" type="StaticBody3D" parent="park"]
+position = Vector3(5.4, 0, 9.75)
+script = ExtResource("thicket")
+size = Vector2(4, 0.9)
+species = Array[int]([18, 16, 21])
+density = 2.6
+solid = true
+mix = 62
 
-[node name="hedge-3" parent="park" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 10.2)
+[node name="seto-3" type="StaticBody3D" parent="park"]
+position = Vector3(10.2, 0, 9.75)
+script = ExtResource("thicket")
+size = Vector2(4, 0.9)
+species = Array[int]([18, 16, 21])
+density = 2.6
+solid = true
+mix = 63
 
-[node name="hedge-4" parent="park" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 10.2)
+[node name="seto-4" type="StaticBody3D" parent="park"]
+position = Vector3(15, 0, 9.75)
+script = ExtResource("thicket")
+size = Vector2(4, 0.9)
+species = Array[int]([18, 16, 21])
+density = 2.6
+solid = true
+mix = 64
 
-[node name="hedge-5" parent="park" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 0, 10.2)
+[node name="seto-5" type="StaticBody3D" parent="park"]
+position = Vector3(19.8, 0, 9.75)
+script = ExtResource("thicket")
+size = Vector2(4, 0.9)
+species = Array[int]([18, 16, 21])
+density = 2.6
+solid = true
+mix = 65
 
 [node name="road-south" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 17)
@@ -429,45 +462,7 @@ size = Vector2i(63, 5)
 tile = "sidewalk"
 always_visible = true
 open_air = true
-
-[node name="hedge-1" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 4.3)
-
-[node name="hedge-2" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 4.3)
-
-[node name="hedge-3" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, 4.3)
-
-[node name="hedge-4" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 4.3)
-
-[node name="hedge-5" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 4.3)
-
-[node name="hedge-6" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 0, 4.3)
-
-[node name="hedge-7" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.2, 0, 4.3)
-
-[node name="hedge-8" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.8, 0, 4.3)
-
-[node name="hedge-9" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.4, 0, 4.3)
-
-[node name="hedge-10" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 4.3)
-
-[node name="hedge-11" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.6, 0, 4.3)
-
-[node name="hedge-12" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.2, 0, 4.3)
-
-[node name="hedge-13" parent="sidewalk-south" instance=ExtResource("23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.8, 0, 4.3)
+lawns = Array[Rect2i]([Rect2i(0, 4, 60, 1)])
 
 [node name="light-1" parent="sidewalk-south" instance=ExtResource("5")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10, 0, 0.5)
@@ -489,6 +484,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 2.6)
 person = ExtResource("25")
 facing = 1
 wander = Rect2(2, 1.2, 58, 2)
+
+[node name="seto" type="StaticBody3D" parent="sidewalk-south"]
+position = Vector3(0.6, 0, 4.05)
+script = ExtResource("thicket")
+size = Vector2(59.2, 0.9)
+species = Array[int]([18, 16, 21])
+density = 2.6
+solid = true
+mix = 71
 
 [node name="Puertas" type="Node3D" parent="."]
 

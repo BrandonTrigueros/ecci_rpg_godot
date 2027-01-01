@@ -1,0 +1,256 @@
+[gd_resource type="Resource" script_class="FinishSet" format=3]
+
+[ext_resource type="Script" path="res://render/finish_set.gd" id="1"]
+[ext_resource type="Script" path="res://render/finish.gd" id="2"]
+
+[sub_resource type="Resource" id="liso"]
+resource_name = "liso"
+script = ExtResource("2")
+name = "liso"
+pattern = 0
+strength = 1
+streaks = 0
+moss = 0
+wet = 0.3
+
+[sub_resource type="Resource" id="piedra"]
+resource_name = "piedra"
+script = ExtResource("2")
+name = "piedra"
+pattern = 1
+strength = 1
+streaks = 0.3
+moss = 0.5
+wet = 0.5
+
+[sub_resource type="Resource" id="ladrillo"]
+resource_name = "ladrillo"
+script = ExtResource("2")
+name = "ladrillo"
+pattern = 2
+strength = 1
+streaks = 0.35
+moss = 0.45
+wet = 0.5
+
+[sub_resource type="Resource" id="madera"]
+resource_name = "madera"
+script = ExtResource("2")
+name = "madera"
+pattern = 3
+strength = 1
+streaks = 0.2
+moss = 0.25
+wet = 0.5
+
+[sub_resource type="Resource" id="vidrio"]
+resource_name = "vidrio"
+script = ExtResource("2")
+name = "vidrio"
+pattern = 4
+strength = 1
+streaks = 0
+moss = 0
+wet = 0
+
+[sub_resource type="Resource" id="hoja"]
+resource_name = "hoja"
+script = ExtResource("2")
+name = "hoja"
+pattern = 5
+strength = 1
+streaks = 0
+moss = 0
+wet = 0.1
+
+[sub_resource type="Resource" id="luz"]
+resource_name = "luz"
+script = ExtResource("2")
+name = "luz"
+pattern = 6
+strength = 1
+streaks = 0
+moss = 0
+wet = 0
+
+[sub_resource type="Resource" id="tela"]
+resource_name = "tela"
+script = ExtResource("2")
+name = "tela"
+pattern = 7
+strength = 1
+streaks = 0
+moss = 0
+wet = 0.3
+
+[sub_resource type="Resource" id="metal"]
+resource_name = "metal"
+script = ExtResource("2")
+name = "metal"
+pattern = 8
+strength = 1
+streaks = 0.3
+moss = 0.1
+wet = 0.2
+
+[sub_resource type="Resource" id="agua"]
+resource_name = "agua"
+script = ExtResource("2")
+name = "agua"
+pattern = 9
+strength = 1
+streaks = 0
+moss = 0
+wet = 0
+
+[sub_resource type="Resource" id="concreto"]
+resource_name = "concreto"
+script = ExtResource("2")
+name = "concreto"
+pattern = 10
+strength = 1
+streaks = 0.7
+moss = 0.75
+wet = 0.65
+
+[sub_resource type="Resource" id="pintura"]
+resource_name = "pintura"
+script = ExtResource("2")
+name = "pintura"
+pattern = 1
+strength = 0.45
+streaks = 0.6
+moss = 0.25
+wet = 0.35
+
+[sub_resource type="Resource" id="corteza"]
+resource_name = "corteza"
+script = ExtResource("2")
+name = "corteza"
+pattern = 11
+strength = 1
+streaks = 0
+moss = 0.6
+wet = 0.4
+
+[sub_resource type="Resource" id="tierra"]
+resource_name = "tierra"
+script = ExtResource("2")
+name = "tierra"
+pattern = 12
+strength = 1
+streaks = 0
+moss = 0.5
+wet = 0.5
+
+[sub_resource type="Resource" id="bronce"]
+resource_name = "bronce"
+script = ExtResource("2")
+name = "bronce"
+pattern = 8
+strength = 1
+streaks = 0.35
+moss = 0.15
+wet = 0.25
+
+[sub_resource type="Resource" id="lamina"]
+resource_name = "lámina"
+script = ExtResource("2")
+name = "lámina"
+pattern = 13
+strength = 1
+streaks = 0.55
+moss = 0.15
+wet = 0.3
+
+[sub_resource type="Resource" id="calado"]
+resource_name = "calado"
+script = ExtResource("2")
+name = "calado"
+pattern = 14
+strength = 1
+streaks = 0.3
+moss = 0.1
+wet = 0.3
+
+[sub_resource type="Resource" id="lamas"]
+resource_name = "lamas"
+script = ExtResource("2")
+name = "lamas"
+pattern = 15
+strength = 1
+streaks = 0.2
+moss = 0
+wet = 0.1
+
+[resource]
+script = ExtResource("1")
+finishes = Array[ExtResource("2")]([SubResource("liso"), SubResource("piedra"), SubResource("ladrillo"), SubResource("madera"), SubResource("vidrio"), SubResource("hoja"), SubResource("luz"), SubResource("tela"), SubResource("metal"), SubResource("agua"), SubResource("concreto"), SubResource("pintura"), SubResource("corteza"), SubResource("tierra"), SubResource("bronce"), SubResource("lamina"), SubResource("calado"), SubResource("lamas")])
+models = Dictionary[String, String]({
+"bag": "tela",
+"banana": "hoja",
+"bench": "madera",
+"bin": "metal",
+"bookcase": "madera",
+"bricks": "ladrillo",
+"bus": "metal",
+"busStop": "metal",
+"cactusBed": "hoja",
+"car1": "metal",
+"car2": "metal",
+"car3": "metal",
+"carpet": "tela",
+"chair": "tela",
+"coffeemaker": "metal",
+"cooler": "metal",
+"counter": "madera",
+"desk": "madera",
+"diningTable1": "madera",
+"diningTable2": "madera",
+"door": "madera",
+"foosball": "madera",
+"glassWall": "vidrio",
+"hedge": "hoja",
+"kitchenSink": "piedra",
+"landing": "piedra",
+"lift": "metal",
+"lockers": "metal",
+"lostShelf": "madera",
+"lowWall": "piedra",
+"mat": "tela",
+"microwave": "metal",
+"partition": "piedra",
+"pc": "metal",
+"pingpong": "tela",
+"plant1": "hoja",
+"plant2": "hoja",
+"plant3": "hoja",
+"plant4": "hoja",
+"plant5": "hoja",
+"printer": "metal",
+"puff1": "tela",
+"puff2": "tela",
+"puff3": "tela",
+"rack": "metal",
+"railing": "metal",
+"retroTv": "metal",
+"robot": "metal",
+"server": "metal",
+"shop": "madera",
+"sideWall": "piedra",
+"sink": "piedra",
+"soda": "metal",
+"sofa": "tela",
+"stairs": "piedra",
+"stairsDown": "piedra",
+"stone": "piedra",
+"streetlight": "metal",
+"studyTable": "madera",
+"taxi": "metal",
+"teacher": "madera",
+"track": "metal",
+"tree": "hoja",
+"wall": "piedra",
+"wc": "piedra",
+"workstation": "madera"
+})

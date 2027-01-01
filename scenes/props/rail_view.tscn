@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="3"]
+
+[sub_resource type="BoxShape3D" id="caja"]
+size = Vector3(0.12, 1.1, 0.9)
+
+[node name="rail_view" type="StaticBody3D"]
+script = ExtResource("1")
+height = 1.1
+prompt = "Mirar el agua"
+dialogue = ExtResource("3")
+cue = "quebrada"
+
+[node name="Caja" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, 0)
+shape = SubResource("caja")

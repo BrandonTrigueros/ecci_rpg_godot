@@ -5,6 +5,8 @@ const STEP := 0.1
 const FREE := 0
 const BLOCKED := 1
 const VISITED := 2
+## Dueño de los bordes, los cortes, el agua y los macizos de plantas.
+const TERRAIN := "el terreno"
 
 
 class Box:
@@ -29,13 +31,15 @@ static func of(floor_node: Floor) -> Obstacles:
 	var result := Obstacles.new()
 	for rect in floor_node.outline:
 		result._add("", Transform2D(0, rect.get_center()), rect.size / 2)
+	for rect in floor_node.cuts:
+		result._add(TERRAIN, Transform2D(0, rect.get_center()), rect.size / 2)
 	for prop in floor_node.props:
 		for child in prop.get_children():
 			var shape := child as CollisionShape3D
 			if shape:
 				var place := prop.global_transform * shape.transform
 				var size := (shape.shape as BoxShape3D).size
-				result._add(prop.name, Transform2D(-place.basis.get_euler().y, Vector2(place.origin.x, place.origin.z)), Vector2(size.x, size.z) / 2)
+				result._add(TERRAIN if prop is Thicket else String(prop.name), Transform2D(-place.basis.get_euler().y, Vector2(place.origin.x, place.origin.z)), Vector2(size.x, size.z) / 2)
 	return result
 
 

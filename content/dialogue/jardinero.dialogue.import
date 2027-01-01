@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bdl7d8c5xugxh"
+path="res://.godot/imported/jardinero.dialogue-ef84ffc0d53949a6b388acb13b1fa7ed.tres"
+
+[deps]
+
+source_file="res://content/dialogue/jardinero.dialogue"
+dest_files=["res://.godot/imported/jardinero.dialogue-ef84ffc0d53949a6b388acb13b1fa7ed.tres"]
+
+[params]
+
+defaults=true

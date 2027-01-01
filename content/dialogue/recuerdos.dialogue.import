@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://by2pbftosynqu"
+path="res://.godot/imported/recuerdos.dialogue-e2bcea64b92919b17002c363e231b438.tres"
+
+[deps]
+
+source_file="res://content/dialogue/recuerdos.dialogue"
+dest_files=["res://.godot/imported/recuerdos.dialogue-e2bcea64b92919b17002c363e231b438.tres"]
+
+[params]
+
+defaults=true

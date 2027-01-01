@@ -1,105 +1,121 @@
 @tool
-extends MeshInstance3D
-## Hitos de la plaza. Una malla y un material compartido por diseño.
-const G := preload("res://render/garden_mesh.gd")
-const JADE := "205654"
+class_name PlazaModel extends Maquette
+## Maquetas del Pretil: la torre del Girasol, la fuente del cisne, la banca y el poste de los rumbos.
+
+enum Design { GIRASOL, FUENTE, BANCA, POSTE, MURAL, FOTO }
+
 const INK := "1a313c"
-const LIMESTONE := "e5d4af"
-const BRONZE := "39625a"
-enum Design { GENERALES, MONGE, FUENTE, BANCA, POSTE, SENDERO }
-@export var design := Design.GENERALES:
+const SLAB := "a39c8c"
+const MAUVE := "93706b"
+const MARQUEE := "3f7a35"
+const DARK_BRONZE := "27312f"
+const PATINA := "4f6c61"
+
+@export var design := Design.GIRASOL:
 	set(value):
 		design = value
 		if is_node_ready():
-			_ready()
-static var cache := {}
+			show_design()
 
 
-func _ready() -> void:
-	if not cache.has(design):
-		var g := G.new(1957)
-		match design:
-			Design.GENERALES:
-				_facade(g, true)
-				_flower(g)
-			Design.MONGE:
-				_facade(g, false)
-			Design.FUENTE: _fountain(g)
-			Design.BANCA: _bench(g)
-			Design.SENDERO: _path(g)
-			Design.POSTE:
-				g.box(0,0.85,0,0.12,1.7,0.12,INK,G.STEEL)
-				g.box(0,0.14,0,0.30,0.28,0.30,"958469",G.STONE)
-				g.box(0,1.92,0,2.56,0.96,0.15,INK,G.TIMBER)
-				g.box(0,2.43,0,2.66,0.07,0.27,"edaa45",G.BRASS)
-		cache[design] = g.finish()
-	mesh = cache[design]
+func _draw_design(g: G) -> void:
+	match design:
+		Design.GIRASOL:
+			_building(g)
+			_sunflower(g, Vector3(-3.4, 3.3, 0.34))
+		Design.FUENTE: _fountain(g)
+		Design.BANCA: _bench(g)
+		Design.POSTE:
+			g.box(0, 0.85, 0, 0.12, 1.7, 0.12, INK, G.STEEL)
+			g.box(0, 0.14, 0, 0.30, 0.28, 0.30, "958469", G.STONE)
+			g.box(0, 1.92, 0, 2.56, 0.96, 0.15, INK, G.TIMBER)
+			g.box(0, 2.43, 0, 2.66, 0.07, 0.27, "edaa45", G.BRASS)
+		Design.FOTO:
+			# Revelada al instante: el agua, la orilla y cuatro cabezas.
+			g.box(0, 0.19, 0, 0.36, 0.38, 0.02, "fff1d8", G.PAINT)
+			g.box(0, 0.22, 0.012, 0.3, 0.27, 0.01, "397983", G.PAINT)
+			g.box(0, 0.31, 0.02, 0.3, 0.08, 0.01, "f1b96c", G.PAINT)
+			for i in 4:
+				g.box(-0.1 + i * 0.067, 0.2, 0.025, 0.045, 0.07, 0.01, ["79e4bf", "ff957d", "c7adff", "ffd381"][i], G.PAINT)
+		Design.MURAL:
+			for x: float in [-1.25, 1.25]:
+				g.box(x, 0.85, -0.05, 0.08, 1.7, 0.08, "3a3f42", G.STEEL)
+			for i in 9:
+				for j in 11:
+					g.box(-1.12 + i * 0.28, 0.42 + j * 0.12, 0, 0.3, 0.13, g.rand(0.03, 0.08),
+							g.pick(["c8401f", "e0702a", "d9952f", "a82c1c", "7d3a1c"] if absi(j - 5) < 4 else ["3c2a1c", "8a5a22", "b87a2a"]), G.GLASS)
 
 
-func _facade(g: G, arts: bool) -> void:
-	var height := 7.1 if arts else 5.95
-	g.box(0,height*0.5,-0.24,12,height,3.52,"9f5336" if arts else "9b9e90",G.BRICK if arts else G.STONE)
-	for i in 12:
-		var x := -5.5+i
-		g.box(x,1.16,1.58,0.99,2.24,0.12,INK,G.STEEL)
-		g.box(x,1.34,1.66,0.91,1.64,0.04,g.pick(["286c71","426761","335261","6e664b"]),G.GLASS)
-		g.box(x,1.92,1.71,1,0.056,0.05,LIMESTONE,G.STEEL)
-		g.box(x,0.88,1.71,1,0.048,0.05,"dbad68",G.STEEL)
-		if i%3 == 0:
-			g.box(x-0.4,1.23,1.92,0.26,2.46,0.32,LIMESTONE,G.STONE)
-	for row in 2:
-		var y := 3.32+row*(2.16 if arts else 1.65)
-		g.box(0,y,1.56,11.9,1.27,0.08,INK,G.STEEL)
+## Estudios Generales visto desde el Pretil: torre verde, bloque calado, columnas rojas y marquesina.
+func _building(g: G) -> void:
+	g.box(3.2, 3.5, -1.9, 7.2, 7.0, 3.0, "54454d", G.CONCRETE)
+	for level in 2:
+		var y := 2.95 + level * 2.1
+		g.box(3.2, y + 0.95, -0.42, 7.2, 1.7, 0.1, "a79bab", G.CONCRETE)
+		windows(g, -0.2, 6.7, y + 1.15, 0.7, -0.33, 10, "3b3f48", ["2c3b46", "35505a", "24313c"])
+		g.box(3.2, y - 0.08, -0.05, 7.4, 0.42, 1.0, MAUVE, G.CONCRETE)
+		rail(g, Vector3(-0.2, y + 0.12, 0.38), Vector3(6.8, y + 0.12, 0.38), "4b4650", 0.7, 4, 0.8)
+		for x: float in [1.1, 5.0]:
+			g.box(x, y + 1.0, 0.32, 1.8, 1.75, 0.16, "d94a28", G.LATTICE)
+	g.box(3.2, 7.15, -0.7, 7.8, 0.75, 3.4, "7f5c58", G.CONCRETE)
+	# Vestíbulo de vidrio bajo la marquesina.
+	windows(g, -0.3, 6.7, 1.1, 2.2, -0.3, 9, "d9d4c6", ["22302f", "2c4240", "1c2628", "3a5550"])
+	g.box(3.2, 0.07, 0.35, 7.2, 0.14, 1.5, SLAB, G.CONCRETE)
+	for x: float in [0.75, 3.2, 5.65]:
+		g.limb(Vector3(x, 0, 0.5), Vector3(x, 2.5, 0.5), 0.2, 0.2, "6b2f23", G.PAINT, 9)
+	g.box(3.35, 2.62, 0.7, 7.3, 0.66, 1.7, MARQUEE, G.PAINT)
+	g.box(3.35, 2.98, 0.7, 7.4, 0.07, 1.8, "28532a", G.STEEL)
+	# Torre donde va el relieve.
+	g.box(-3.4, 3.15, -1.15, 6.2, 6.3, 2.9, "33503f", G.STONE)
+	g.box(-3.4, 0.12, 0.05, 6.4, 0.24, 0.7, "28402f", G.STONE)
+
+
+## El Girasol: pétalos que giran hacia un lado, vitral en el centro y una reja que lo abraza.
+func _sunflower(g: G, center: Vector3) -> void:
+	for i in 22:
+		var a := TAU * i / 22 + 0.1
+		# Los pétalos llegan más lejos en las esquinas: el relieve llena toda la torre.
+		_petal(g, center, a, 1.5, 2.35 / pow(maxf(absf(cos(a)), absf(sin(a))), 0.8) + g.rand(-0.1, 0.22), g.rand(0.42, 0.52))
+	for ring in 6:
 		for i in 20:
-			var x := i*0.59-5.6
-			g.box(x,y,1.64,0.55,1.08,0.08,g.pick(["31595e","255057","325560","544835"]),G.GLASS)
-			if arts:
-				g.box(x-0.26,y,1.78,0.08,1.38,0.34,"f1d2a2",G.STONE)
-			else:
-				for j in 4:
-					g.box(x,y-0.48+j*0.31,1.76,0.60,0.064,0.22,"92a099",G.STEEL)
-		g.box(0,y-0.68,1.77,12.1,0.12,0.55,LIMESTONE,G.STONE)
-	g.box(0,height,0,12.3,0.2,4.12,LIMESTONE,G.STONE)
-	g.box(0,height+0.15,0,11.94,0.12,3.8,"516057",G.STEEL)
-	g.box(0,2.36,2.03,12.46,0.28,1.16,JADE if arts else INK,G.STEEL)
-	g.box(0,2.54,2.05,12.56,0.09,1.25,LIMESTONE,G.STONE)
-	for x in [-4.6,-1.6,1.4,4.4]:
-		g.box(x,2.19,2.29,1.14,0.08,0.23,"ffd16b",G.BRASS)
-	g.vines(4.48,2.63,2.67,1.9,G.PINK if arts else G.VIOLET)
-	if arts:
-		g.box(-2.12,4.59,1.99,5.85,5.1,0.4,"254941",G.STONE)
-	else:
-		# Celosía de la biblioteca y paño de cerámica sobre la entrada.
-		for i in 22:
-			for j in 5:
-				g.box(-2.1+i*0.2,3.25+j*0.2,1.97,0.193,0.192,0.11,
-					["b95334","eb9c45","f6db87","3c7969","255359"][(j+roundi(2*sin(i*0.44))+5)%5],G.STONE)
+			var a := TAU * i / 20
+			var b := TAU * (i + 1) / 20
+			var near := ring * 0.27
+			g.paint(g.pick(["4a6076", "6b4f6a", "8a4438", "3f6e62", "8f97a8", "b0603a", "35506a"]), G.GLASS)
+			g.quad(center + _spoke(a) * near, center + _spoke(a) * (near + 0.27), center + _spoke(b) * (near + 0.27), center + _spoke(b) * near, Vector3.BACK)
+	for i in 14:
+		var bars := []
+		for j in 5:
+			var t := j / 4.0
+			bars.append(center + _spoke(TAU * i / 14 + t * 0.8) * (0.08 + t * 1.56) + Vector3.BACK * (0.34 - 0.26 * t * t))
+		g.stem(bars, 0.03, 0.05, "a9b88f", G.PAINT, 4)
+	for radius: float in [0.5, 0.95, 1.62]:
+		var hoop := []
+		for i in 21:
+			hoop.append(center + _spoke(TAU * i / 20) * radius + Vector3.BACK * (0.34 - 0.1 * radius * radius))
+		g.stem(hoop, 0.03 if radius < 1.6 else 0.08, 0.03 if radius < 1.6 else 0.08, "9aa08f" if radius < 1.6 else "5f7a58", G.PAINT, 4)
 
 
-## Relieve original en teselas. Cada pétalo tiene un borde en sombra y dos caras.
-func _flower(g: G) -> void:
-	var center := Vector3(-2.12,3.89,2.74)
-	for i in 21:
-		var a := TAU*i/21
-		var r := Vector3(cos(a),sin(a),0) * 0.87
-		var t := Vector3(-r.y,r.x,0)
-		var p := center+r*1.21
-		var tip := center+r*g.rand(2.39,2.72)+t*0.32
-		var left := center+r*1.96+t*0.31
-		var right := center+r*1.94-t*0.28
-		var ridge := center+r*1.92+Vector3.BACK*0.18
-		g.paint(g.pick(["ef8c35","de6525","bc522a"]),G.STONE)
-		g.quad(p,right,tip,ridge,Vector3.BACK)
-		g.paint(g.pick(["f1ac36","ffce5d","ffb241"]),G.STONE)
-		g.quad(p,ridge,tip,left,Vector3.BACK)
-	for i in 240:
-		var a := i*2.4
-		var r := sqrt(float(i))*0.080
-		var p := center+Vector3(cos(a)*r,sin(a)*r,0)
-		var hue := g.pick(["33454a","587974","202f39","824535","a15d33"])
-		if i%13 == 0 or i > 217:
-			hue = g.pick(["ffc555","dc8935"])
-		g.box(p.x,p.y,2.82+0.16*(1.52-r),0.167,0.173,0.15,hue,G.STONE)
+## Pétalo de mosaico: una quilla al centro y dos caras, del rojo de la base al dorado de la punta.
+func _petal(g: G, center: Vector3, angle: float, from: float, to: float, wide: float) -> void:
+	var out := _spoke(angle)
+	var side := Vector3(-out.y, out.x, 0)
+	var spine: Array[Vector3] = []
+	var half: Array[Vector3] = []
+	for i in 7:
+		var t := i / 6.0
+		spine.append(center + out * lerpf(from, to, t) + side * t * t * 0.3 + Vector3.BACK * (0.1 + 0.2 * sin(PI * t)))
+		half.append(side * wide * sin(PI * pow(0.12 + 0.88 * t, 0.7)))
+	for i in 6:
+		var tint := Color("8f3820").lerp(Color("eba63a"), i / 5.0)
+		g.paint(tint.to_html(false), G.STONE)
+		g.quad(spine[i], spine[i + 1], spine[i + 1] + half[i + 1] + Vector3.FORWARD * 0.14, spine[i] + half[i] + Vector3.FORWARD * 0.14, (Vector3.BACK + side * 0.5).normalized())
+		g.paint(tint.darkened(0.25).to_html(false), G.STONE)
+		g.quad(spine[i] - half[i] + Vector3.FORWARD * 0.14, spine[i + 1] - half[i + 1] + Vector3.FORWARD * 0.14, spine[i + 1], spine[i], (Vector3.BACK - side * 0.5).normalized())
+
+
+static func _spoke(angle: float) -> Vector3:
+	return Vector3(cos(angle), sin(angle), 0)
 
 
 ## Franja de revolución, de abajo hacia arriba. Sirve también para la lámina de agua.
@@ -108,66 +124,57 @@ func _ring(g: G, y: float, a: float, top: float, b: float, hue: String, kind: in
 	for i in 24:
 		var start := TAU*i/24
 		var end := TAU*(i+1)/24
-		var p := Vector3(cos(start),0,sin(start))
-		var q := Vector3(cos(end),0,sin(end))
+		var p := Vector3(cos(start), 0, sin(start))
+		var q := Vector3(cos(end), 0, sin(end))
 		var normal := ((p+q).normalized()*(top-y)+Vector3.UP*(a-b)).normalized()
-		g.quad(p*a+Vector3.UP*y,p*b+Vector3.UP*top,q*b+Vector3.UP*top,q*a+Vector3.UP*y,normal)
+		g.quad(p*a+Vector3.UP*y, p*b+Vector3.UP*top, q*b+Vector3.UP*top, q*a+Vector3.UP*y, normal)
 
 
+## Gradas de concreto, taza de bronce oscuro y el cisne arriba.
 func _fountain(g: G) -> void:
-	_ring(g,0,2.06,0.15,2.04,"716451",G.STONE)
-	_ring(g,0.15,2.04,0.49,1.88,"b39874",G.STONE)
-	_ring(g,0.49,1.88,0.55,1.98,"88684b",G.STONE)
-	_ring(g,0.55,1.98,0.62,1.98,LIMESTONE,G.STONE)
-	_ring(g,0.62,1.98,0.62,1.72,LIMESTONE,G.STONE)
-	_ring(g,0.62,1.72,0.40,1.72,"517565",G.STONE)
-	_ring(g,0.47,1.72,0.47,0.01,"39a5a0",G.WATER)
-	_ring(g,0.43,0.63,0.67,0.41,INK,G.STEEL)
-	_ring(g,0.67,0.41,1.55,0.25,BRONZE,G.STEEL)
-	_ring(g,1.48,0.27,1.78,1.02,INK,G.STEEL)
-	_ring(g,1.78,1.02,1.91,1.04,"619486",G.STEEL)
-	_ring(g,1.91,1.04,1.91,0.02,"6cc4b6",G.WATER)
+	_ring(g, 0, 2.08, 0.13, 2.06, SLAB, G.CONCRETE)
+	_ring(g, 0.13, 2.06, 0.13, 1.94, "b9b2a2", G.CONCRETE)
+	_ring(g, 0.13, 1.94, 0.26, 1.92, SLAB, G.CONCRETE)
+	_ring(g, 0.26, 1.92, 0.26, 1.7, "b9b2a2", G.CONCRETE)
+	_ring(g, 0.26, 1.76, 0.50, 1.64, DARK_BRONZE, G.STEEL)
+	_ring(g, 0.50, 1.64, 0.62, 1.8, PATINA, G.STEEL)
+	_ring(g, 0.62, 1.8, 0.62, 1.62, "3a4a45", G.STEEL)
+	_ring(g, 0.62, 1.62, 0.44, 1.62, "24433f", G.STEEL)
+	_ring(g, 0.50, 1.62, 0.50, 0.01, "2f8f86", G.WATER)
+	_ring(g, 0.48, 0.63, 0.70, 0.41, DARK_BRONZE, G.STEEL)
+	_ring(g, 0.70, 0.41, 1.55, 0.25, PATINA, G.STEEL)
+	_ring(g, 1.48, 0.27, 1.78, 1.02, DARK_BRONZE, G.STEEL)
+	_ring(g, 1.78, 1.02, 1.91, 1.04, PATINA, G.STEEL)
+	_ring(g, 1.91, 1.04, 1.91, 0.02, "4fa79b", G.WATER)
 	for i in 12:
-		var a := TAU*i/12
-		g.box(cos(a)*1.02,1.19,sin(a)*1.02,0.035,1.46,0.035,"8fd9cc",G.WATER)
-		g.box(cos(a)*1.02,0.50,sin(a)*1.02,0.18,0.047,0.14,"e4f8ca",G.WATER)
-		g.box(cos(a)*1.91,0.32,sin(a)*1.91,0.19,0.48,0.20,"91815e",G.STONE)
-	# Silueta del cisne, en bronce con pátina verdosa.
-	_ring(g,1.9,0.45,2.14,0.32,INK,G.STEEL)
-	g.box(0,2.2,0,0.63,0.36,0.46,BRONZE,G.STEEL)
-	for side in [-1,1]:
-		for i in 5:
-			var t := float(i)/5
-			g.box(0.02+t*0.77,2.34+t*0.23,side*(0.21+t*0.38),0.18,0.37+t*0.27,0.16,"50756a",G.STEEL)
-	for i in 11:
-		var x := -0.43+sin(float(i)*0.47)*0.20
-		g.box(x,2.25+i*0.098,0.11,0.15,0.16,0.16,"649181",G.STEEL)
-	g.box(-0.68,3.25,0.11,0.31,0.22,0.30,BRONZE,G.STEEL)
-	g.box(-0.93,3.18,0.11,0.26,0.11,0.18,"d49c48",G.STEEL)
-	g.box(-0.74,3.29,0.27,0.068,0.068,0.02,INK)
+		var a := TAU * i / 12
+		g.box(cos(a) * 1.02, 1.2, sin(a) * 1.02, 0.035, 1.44, 0.035, "8fd9cc", G.WATER)
+		g.box(cos(a) * 1.02, 0.53, sin(a) * 1.02, 0.18, 0.047, 0.14, "cfe8d6", G.WATER)
+		g.boulder(Vector3(cos(a) * 1.76, 0.34, sin(a) * 1.76), Vector3(0.1, 0.16, 0.1), PATINA, G.STEEL)
+	_swan(g)
 
 
+## Cuerpo, alas abiertas y el cuello en curva.
+func _swan(g: G) -> void:
+	_ring(g, 1.9, 0.45, 2.14, 0.32, DARK_BRONZE, G.STEEL)
+	g.boulder(Vector3(0, 2.2, 0), Vector3(0.42, 0.34, 0.28), PATINA, G.STEEL)
+	for side: int in [-1, 1]:
+		for i in 6:
+			var t := i / 5.0
+			g.limb(Vector3(0.1 - t * 0.1, 2.36, side * 0.2), Vector3(0.25 + t * 0.55, 2.95 - t * 0.32, side * (0.62 + t * 0.2)), 0.11, 0.04, PATINA if i % 2 else "42594f", G.STEEL, 4)
+	g.stem([Vector3(-0.3, 2.3, 0), Vector3(-0.62, 2.55, 0.04), Vector3(-0.52, 2.95, 0.08), Vector3(-0.34, 3.2, 0.1), Vector3(-0.46, 3.38, 0.1), Vector3(-0.66, 3.34, 0.1)], 0.13, 0.07, "5d7d70", G.STEEL, 6)
+	g.limb(Vector3(-0.66, 3.34, 0.1), Vector3(-0.9, 3.22, 0.1), 0.05, 0.02, "c08f45", G.STEEL, 4)
+
+
+## El pretil curvo donde quedaron el cuaderno y el lapicero.
 func _bench(g: G) -> void:
 	for i in 17:
 		var x := (i-8)*0.28
 		var z := -0.073*x*x
-		g.box(x,0.27,z,0.285,0.52,0.46,"ad9274",G.STONE)
-		g.box(x,0.56,z,0.285,0.10,0.61,LIMESTONE,G.STONE)
-		g.box(x,0.27,z+0.24,0.053,0.056,0.025,"463f37",G.STEEL)
+		g.box(x, 0.27, z, 0.285, 0.52, 0.46, "8f8674", G.CONCRETE)
+		g.box(x, 0.56, z, 0.285, 0.10, 0.61, "bdb39c", G.CONCRETE)
+		g.box(x, 0.27, z+0.24, 0.053, 0.056, 0.025, "463f37", G.STEEL)
 	# Cuaderno olvidado y lapicero.
-	g.box(0.32,0.63,0,0.51,0.035,0.34,"b85136",G.CLOTH)
-	g.box(0.32,0.66,0,0.46,0.025,0.30,"fff3c3",G.PLAIN)
-	g.box(0.55,0.69,0.04,0.04,0.029,0.34,JADE)
-
-
-## Continuación escénica fuera del mapa. La transición ocurre antes de estas losas.
-func _path(g: G) -> void:
-	for i in 20:
-		for j in 7:
-			var tint := g.pick(["a79478","a4957d","918975","ab9e83"])
-			g.box(i*0.6+0.3,-0.036,(j-3)*0.54,0.585,0.08,0.527,tint,G.STONE)
-		for side in [-1,1]:
-			g.box(i*0.6+0.3,0.06,side*1.96,0.59,0.14,0.18,"887563",G.STONE)
-			g.shrub(Vector3(i*0.6,0,side*2.46),g.rand(0.46,0.75),G.GOLD if i%3 else G.PINK)
-			if i%4 == 1:
-				g.rosette(Vector3(i*0.6,0,side*2.87),0.65,g.rand(0.8,1.42))
+	g.box(0.32, 0.63, 0, 0.51, 0.035, 0.34, "b85136", G.CLOTH)
+	g.box(0.32, 0.66, 0, 0.46, 0.025, 0.30, "fff3c3", G.PLAIN)
+	g.box(0.55, 0.69, 0.04, 0.04, 0.029, 0.34, "205654")

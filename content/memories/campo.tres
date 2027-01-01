@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Memory" format=3]
+
+[ext_resource type="Script" path="res://game/memory.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stable_id = "campo"
+title = "El campo del medio"
+order = 2
+floor_id = "first"
+room = "hall"
+object = "sofa"
+place = "Los sillones del pasillo principal"
+player = "Dejé el bulto en medio para guardar campo. Cuando volví del baño estaban los tres de pie."
+red = "Había un bulto solo. Me quedé cuidándolo. Ni sabía de quién era."
+purple = "Le dije a Dav que ya podía irse. Se quedó igual. Ahí fue cuando empezamos a hablar."
+marquito = "Me senté en el piso y saqué unas galletas. Jose volvió con cuatro cafés. Nunca preguntó los nombres."
+together = "Ese fue el primer campo que nos guardamos. Después de eso, si uno llegaba temprano, esperaba a los demás."

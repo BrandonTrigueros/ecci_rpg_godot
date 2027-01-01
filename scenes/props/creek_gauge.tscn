@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="objetos"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="quebrada_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.3, 2, 0.3)
+
+[node name="creek_gauge" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 2.4
+prompt = "Ver el medidor"
+dialogue = ExtResource("objetos")
+cue = "medidor"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("quebrada_model")
+design = 7
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("caja0")

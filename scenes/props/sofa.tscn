@@ -13,6 +13,7 @@ height = 0.94
 prompt = "Descansar"
 dialogue = ExtResource("2")
 cue = "sofa"
+sit_forward = true
 
 [node name="Modelo" parent="." instance=ExtResource("3")]
 

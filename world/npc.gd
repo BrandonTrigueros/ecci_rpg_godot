@@ -18,7 +18,7 @@ const MAX_REST := 3.0
 		facing = value
 		_show(person.idle if person else 0)
 ## Puntos por los que camina sin parar, en celdas desde la esquina de su sala; siempre vuelve al inicio. Tramos rectos.
-@export var route: PackedVector2Array = []
+@export var route: PackedVector2Array
 ## Zona de la sala por la que pasea al azar, en celdas desde su esquina. Sin tamaño: no pasea.
 @export var wander := Rect2()
 
@@ -26,6 +26,7 @@ var home: Marker3D
 var steps := PackedVector2Array()
 var talking := false
 
+var _floor: Floor
 var _sprite: CharacterSprite
 var _points: PackedVector2Array = []
 var _target := 1
@@ -37,11 +38,14 @@ var _rest := randf() * MAX_REST
 
 
 func _ready() -> void:
+	_floor = Floor.of(self)
 	_sprite = CharacterSprite.new()
 	add_child(_sprite, false, INTERNAL_MODE_BACK)
 	_show(person.idle if person else 0)
 	_points = track_points()
 	_goal = place()
+	if _floor and _floor.relief:
+		global_position.y = _floor.height_at(_goal)
 
 
 func place() -> Vector2:
@@ -141,7 +145,7 @@ func _walk(offset: Vector2, delta: float) -> bool:
 		_show(person.idle)
 		return false
 	_travelled += step.length()
-	global_position += Vector3(step.x, 0, step.y)
+	global_position = Vector3(here.x + step.x, _floor.height_at(here + step) if _floor else 0.0, here.y + step.y)
 	# Un ciclo completo son dos pasos: unas dos celdas.
 	var cycle := person.walk
 	_show(cycle[floori(_travelled * cycle.size() / 2.0) % cycle.size()])

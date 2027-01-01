@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d3bijb0iaq6jn"
+path="res://.godot/imported/economia.dialogue-3fa21d5f2dd6b01d167a45739a4ace0f.tres"
+
+[deps]
+
+source_file="res://content/dialogue/economia.dialogue"
+dest_files=["res://.godot/imported/economia.dialogue-3fa21d5f2dd6b01d167a45739a4ace0f.tres"]
+
+[params]
+
+defaults=true

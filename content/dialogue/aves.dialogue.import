@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ct10ppew1nrvd"
+path="res://.godot/imported/aves.dialogue-7aa36e6adef5ea3889dce9ba0e671788.tres"
+
+[deps]
+
+source_file="res://content/dialogue/aves.dialogue"
+dest_files=["res://.godot/imported/aves.dialogue-7aa36e6adef5ea3889dce9ba0e671788.tres"]
+
+[params]
+
+defaults=true

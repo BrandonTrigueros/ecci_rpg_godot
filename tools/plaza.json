@@ -3,6 +3,15 @@
   {"name":"UCR-Fuente","floor":"pretil","x":13.09,"z":9.86,"hour":2,"wait":0.6},
   {"name":"UCR-SinSol","floor":"pretil","x":13.09,"z":9.86,"hour":2,"sun":false,"wait":0.4},
   {"name":"UCR-Sendero","floor":"pretil","x":31.3,"z":10.3,"hour":0,"wait":0.55},
+  {"name":"UCR-Gradas","floor":"gradas","x":19.6,"z":11.4,"facing":3,"hour":1,"rain":0,"wait":0.8},
+  {"name":"UCR-Plaza","floor":"gradas","x":18,"z":22.6,"hour":2,"rain":0,"wait":0.8},
+  {"name":"UCR-Aulas","floor":"aulas","x":13,"z":9.6,"hour":1,"rain":0,"wait":0.8},
+  {"name":"UCR-Mate","floor":"aulas","x":37.6,"z":8.4,"facing":3,"hour":1,"rain":0,"wait":0.8},
+  {"name":"UCR-Economicas","floor":"quebrada","x":34.5,"z":45.2,"hour":2,"rain":0,"wait":0.8},
+  {"name":"UCR-Puente","floor":"quebrada","x":19,"z":18.4,"facing":3,"hour":2,"rain":0,"wait":0.8},
+  {"name":"UCR-Lluvia","floor":"quebrada","x":19,"z":18.4,"facing":3,"hour":1,"rain":1,"wait":1.2},
+  {"name":"UCR-Anexo","floor":"quebrada","x":11,"z":5.3,"hour":0,"rain":0,"wait":0.8},
+  {"name":"UCR-ECCI","floor":"campus","x":14.6,"z":9.4,"facing":3,"hour":2,"rain":0,"wait":0.8},
   {"name":"UCR-Parada","floor":"campus","x":26,"z":15,"hour":3,"wait":0.5},
   {"name":"UCR-Album","screen":"album","progress":{"facts":{"foto":true,"foto/player":true,"foto/red":true,"foto/purple":true,"foto/marquito":true,"reflejo":true}},"wait":1.25}
 ]

@@ -1,3 +1,4 @@
+@tool
 class_name Person extends Resource
 ## Alguien que puede aparecer en el mapa y hablar. Se guarda en content/people.
 
@@ -14,12 +15,12 @@ class_name Person extends Resource
 ## Lado de cada fotograma, en píxeles.
 @export var frame := 32
 @export var idle := 1
-@export var walk: PackedInt32Array = [0, 1, 2, 1]
+@export var walk := PackedInt32Array([0, 1, 2, 1])
 @export_group("Retrato")
 ## Boca en el fotograma de frente: x, y, ancho.
 @export var mouth := Vector3i(15, 13, 2)
 ## Si está, el retrato usa `walk` al hablar: píxeles que baja la cabeza en cada columna, en ciclo.
-@export var head_drop: PackedInt32Array = []
+@export var head_drop: PackedInt32Array
 
 
 func columns() -> int:

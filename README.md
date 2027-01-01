@@ -4,18 +4,27 @@ Juego de rol ambientado en la Escuela de Ciencias de la Computación e Informát
 
 ## Qué se puede hacer
 
-- Recorrer los dos pisos de la ECCI, el campus y El Pretil. Podés ir en bus o caminar por la acera hacia el oeste.
+- Recorrer los dos pisos de la ECCI y caminar por el campus hasta El Pretil: el Anexo, la quebrada y su puente amarillo, Económicas, Mate, Aulas y las gradas. También podés ir en bus.
+- Juntar recuerdos entre los cuatro amigos y guardarlos en el álbum.
 - Resolver tareas de C en las computadoras, escribiendo o armándolas con bloques, imprimirlas y entregárselas a la profesora.
 - Armar circuitos, dibujar en las pizarras y jugar ping pong, futbolín o la consola retro.
 - Viajar en el bus interno y cruzar la calle con cuidado: los carros atropellan.
 
-## El Pretil
+## De la ECCI a El Pretil
 
-Al salir de la ECCI, bajá a la acera y seguí hacia la izquierda. También podés esperar el bus. En El Pretil, la salida a pie está a la derecha del girasol. Ambos recorridos son una adaptación del campus. La calle de comidas queda en pausa.
+Al salir de la ECCI, bajá a la acera y seguí hacia la izquierda. Pasás por el Anexo, cruzás el puente amarillo, subís por la zona verde de Económicas, atravesás el pasadizo de Mate y llegás por las gradas. También podés esperar el bus. La calle de comidas queda en pausa.
 
-Probá la banca curva con cada amigo. Después de reunir sus cuatro versiones, mirá el agua junto a la Carlos Monge. La elección cambia la postal que queda en **R**. Es un ejemplo ficticio y opcional. Podés llegar con el grupo después del episodio, o llevar a cada quien por su cuenta.
+[![Mapa de la ruta a pie](docs/mapa/mapa.png)](MAPA.md)
 
-- [Dirección de arte, fuentes, rutas, pruebas y costos de cambio](PLAZA.md)
+Hay dos recuerdos en el camino. Ambos son ejemplos ficticios y opcionales, para sustituir por anécdotas del grupo. Podés llegar con todos después del episodio, o llevar a cada quien por su cuenta.
+
+- **Una foto de los cuatro.** En El Pretil, usá la banca curva con cada amigo. Con las cuatro versiones, mirá el agua junto a la Carlos Monge.
+- **La carrera de barquitos.** En el puente amarillo, usá el barquito de papel con cada amigo. Con las cuatro versiones, asomate al otro lado.
+
+Lo que elijas al final cambia la postal que queda en **R**.
+
+- [Mapa, relieve, colores y fotos de cada parada](MAPA.md)
+- [Dirección de arte, fuentes, pruebas y costos de cambio](PLAZA.md)
 - [Cruzar documentos y conversaciones en local](RECUERDOS.md#cruzar-notas-con-los-grupos)
 
 ## El campus en La última hoja
@@ -28,17 +37,18 @@ El episodio avanza de mañana a noche por hitos. Cuando se atasca la impresora l
 
 - Elegí un piso y una sala o ensayá un hito de la ruta de soporte. Los hitos reinician la simulación.
 - Alterná la hora, lluvia, textura y audio. En exteriores podés aislar el sol y la profundidad. Mové el encuadre con WASD, ajustá el ángulo de visión con Q/E y guardá una captura en la carpeta de datos del usuario.
-- Abrí F2 junto a un objeto interactivo para ver las condiciones de sus eventos. «Colisiones» dibuja límites, marcadores y rutas en el momento de activarlo.
+- El panel de la derecha retoca la luz, la lluvia, el aire, el suelo, la cámara y los materiales del lugar donde estás. El cambio se ve al instante. **Guardar archivo** lo escribe en `content/`; lo que no guardés se descarta al restaurar.
+- Abrí F2 junto a un objeto interactivo para ver las condiciones de sus eventos y recuerdos. «Colisiones» dibuja límites, marcadores y rutas en el momento de activarlo.
 
-**Para editar contenido** abrí `content/campus_story.gd`. En EVENTS gana la primera regla que cumpla todas sus condiciones. Usá un ID estable, asociá la acción memory con una entrada de MEMORIES y escribí las cuatro voces y el cierre. Los recuerdos y eventos únicos se guardan en facts. SKY elige luz y lluvia según el hito. SHIFTS indica los cuatro destinos diarios del guarda y el estudiante. Cada recorrido queda dentro de una sala. Para volver al origen se usa la ruta del propio NPC.
+**Para editar contenido.** Cada recuerdo es un archivo de `content/memories/` y se llena [en el Inspector](#un-recuerdo-nuevo). Lo demás está en `content/campus_story.gd`. En EVENTS gana la primera regla que cumpla todas sus condiciones; usá un ID estable. SKY elige luz y lluvia según el hito. SHIFTS indica los cuatro destinos diarios del guarda y el estudiante. Cada recorrido queda dentro de una sala. Para volver al origen se usa la ruta del propio NPC.
 
 En Godot, mové los Marker3D locales de los muebles. Approach indica una posición de acercamiento, Look orienta al jugador y Seat, Left y Right permiten situar el sprite sin mover su cuerpo físico. No hay animación nueva de sentado. Para comprobar el recuerdo, el guardado, las rutas y el taller ejecutá `godot --headless res://tools/validate.tscn -- campus`.
 
 ## Cómo abrirlo
 
-1. Descarga [Godot 4.8](https://godotengine.org/download) (la edición normal, sin .NET).
-2. En el administrador de proyectos elige **Importar** y selecciona `project.godot`.
-3. Pulsa `F5` para jugar.
+1. Descargá [Godot 4.8](https://godotengine.org/download) (la edición normal, sin .NET).
+2. En el administrador de proyectos elegí **Importar** y seleccioná `project.godot`.
+3. Pulsá `F5` para jugar.
 
 ## Controles
 
@@ -70,11 +80,15 @@ En una partida nueva Jose tiene ₡3 000 y los demás empiezan sin saldo. Hay un
 
 | Quiero... | Dónde |
 | --- | --- |
-| Mover muebles, puertas o personas | Abre un piso de `scenes/floors/` y mueve sus nodos |
-| Agregar una sala | Agrega un nodo `Room` al piso y dale tamaño y baldosa: los muros salen solos |
-| Unir dos salas | Pon `scenes/world/doorway.tscn` o `door.tscn` sobre la línea que las separa |
-| Agregar un mueble | Arrastra una escena de `scenes/props/` dentro de la sala |
-| Hacer que un objeto haga algo | En el Inspector, llena `prompt` y un `dialogue` con su `cue`, o un `screen` |
+| Saber cómo es una zona de verdad | [MAPA.md](MAPA.md): plano, alturas, colores, plantas y fotos |
+| Mover muebles, puertas o personas | Abrí un piso de `scenes/floors/` y mové sus nodos |
+| Agregar una sala | Agregá un nodo `Room` al piso y dale tamaño y baldosa: los muros salen solos |
+| Unir dos salas | Poné `scenes/world/doorway.tscn` o `door.tscn` sobre la línea que las separa |
+| Agregar un mueble o un árbol | Arrastrá una escena de `scenes/props/` dentro de la sala |
+| Hacer una loma, unas gradas, un sendero, una quebrada o un jardín | [Terreno al aire libre](#terreno-al-aire-libre) |
+| Cambiar la luz, la lluvia, la cámara o los materiales | [Luz, color y materiales](#luz-color-y-materiales), desde el Inspector o en vivo con F2 |
+| Hacer que un objeto haga algo | En el Inspector, llená `prompt` y un `dialogue` con su `cue`, o un `screen` |
+| Crear o cambiar un recuerdo | Duplicá un archivo de `content/memories/` y [llenalo en el Inspector](#un-recuerdo-nuevo) |
 | Ajustar el episodio | [Mensajes del grupo](content/last_sheet_text.gd), [diálogos](content/dialogue/ultima_hoja.dialogue), [transiciones](game/state/last_sheet.gd) y [perfiles](game/state/party.gd) |
 | Cambiar un diálogo | `content/dialogue/` (pestaña **Dialogue** de Godot) |
 | Agregar una persona, un objeto o una tarea | Duplicá un recurso en `content/people/`, `items/` o `tasks/` y seguí la guía de identidad y guardado |
@@ -115,14 +129,51 @@ godot --headless --path . res://tools/validate.tscn -- contenido mapa recorrido
 
 Para pedir el cambio a un agente, indicá piso, ruta del nodo, desplazamiento y límites. Por ejemplo, «En `first.tscn` mové `lab101/printer` 0,5 m al oeste. Conservá su giro, su interacción y el resto del piso. Revisá el diff y validá contenido, mapa y recorrido».
 
+### Terreno al aire libre
+
+Un piso exterior se arma con nodos hijos del `Floor`. Las pendientes, los cortes y las colisiones salen solos. [quebrada.tscn](scenes/floors/quebrada.tscn) usa casi todos.
+
+![La quebrada en el editor de Godot, con la curva del sendero seleccionada y un recuerdo en el Inspector](docs/capturas/editor.jpg)
+
+| Nodo | Qué hace |
+| --- | --- |
+| `Room` | Su Y es la altura del suelo. Con `sloped`, el suelo se inclina solo entre las salas y terrazas vecinas. Con `open_air` no lleva muros |
+| `Terrace` | Un plano horizontal: un descanso, una cima o el arranque de un puente |
+| `Steps` | Gradas, rampa, abanico o puente. Se coloca sobre el desnivel, de −Z a +Z, y toma la altura de sus dos extremos |
+| `Creek` | Quebrada. Excava el terreno a lo largo de su curva. La altura de cada punto es la del agua |
+| `Trail` | Sendero pintado a lo largo de su curva. Con `guide` lleva la franja podotáctil |
+| `Thicket` | Macizo de plantas. Elegí las especies y la densidad. Deja libres los senderos, el agua y las gradas. Con `solid` apagado se puede cruzar |
+
+Las curvas se arrastran en el editor como cualquier `Path3D`. Una pendiente fuerte no se puede subir caminando: necesita gradas, una rampa o un trecho más largo.
+
+### Luz, color y materiales
+
+![El puente amarillo de mañana, con lluvia, al atardecer y de noche](docs/capturas/horas.jpg)
+
+- **El perfil de un lugar** está en `content/looks/` y cada piso lo elige en su propiedad `look`. Guarda la luz de mañana, tarde, atardecer y noche, la lluvia, la bruma, las hojas en el aire, el musgo, los charcos, el color y la cámara. Varios pisos pueden compartirlo: `gradas` lo usan la plaza y Aulas.
+- **Los materiales de las maquetas** están en `content/finishes.tres` y son de todo el juego: dibujo, fuerza, chorretes, musgo y humedad. Cada maqueta los pide por su posición. Para agregar uno, ponelo al final de la lista y en el mismo lugar del `enum` de [garden_mesh.gd](render/garden_mesh.gd).
+- **El acabado de un modelo GLB** se elige en `models`, en ese mismo archivo. Después hay que reimportar el modelo.
+
+### Un recuerdo nuevo
+
+![Una voz en el puente y el recuerdo completo en el álbum](docs/capturas/recuerdos.jpg)
+
+1. Duplicá un archivo de `content/memories/` y dale otro `stable_id`.
+2. En **Dónde y cuándo**, indicá el piso, la sala y el objeto que lo despierta: su `cue`, o su `screen` si abre una pantalla. El objeto necesita un `prompt`.
+3. En **Cuatro voces**, escribí qué recuerda cada quien y qué se entiende al juntarlas. Con esto ya funciona.
+4. En **Recompensa** va el desenlace, si lo querés: un diálogo y su `ending`. Ese diálogo deja un hecho con `do Progress.fact("...")`; escribí el mismo texto en `reward`.
+5. Ese hecho abre la postal de `scenes/postcards/` y hace aparecer en el mapa los nodos `Keepsake` que lo tengan en `fact`. `captions` cambia el pie de la postal según la decisión.
+
+El validador avisa si falta algo y juega cada recuerdo completo. [RECUERDOS.md](RECUERDOS.md) explica cómo escoger la anécdota.
+
 ### Referencia visual del campus
 
 Usá la sala `front` de [campus.tscn](scenes/floors/campus.tscn) como punto de comparación. Desde F2 viajá al frente de la ECCI y compará mañana, atardecer y lluvia desde el sendero a la parada. Probá también el paso entre el jardín y la puerta con la cámara en movimiento.
 
 - **Silueta y capas.** Separá los volúmenes de concreto, ladrillo y vidrio. En la entrada, los listones de madera proyectan sombra sobre el acceso y las letras iluminadas identifican el edificio. Reservá el mayor contraste para la puerta, la señalización y los personajes.
-- **Maquetas.** En [campus_model.gd](render/campus_model.gd) cada elemento combina piezas de [garden_mesh.gd](render/garden_mesh.gd) en una superficie reutilizable. El nodo Modelo vive dentro de la escena del objeto. Para moverlo, mové el padre junto con sus cajas de colisión. Al añadir materiales mantené sincronizados el enum de acabados y [world_surface.gdshaderinc](render/world_surface.gdshaderinc).
-- **Materiales.** El suelo usa muestras de 32 píxeles por celda con semilla fija. `wildflowers` añade hierbas transitables sobre el césped. Los árboles y las jardineras tienen colisión y sombra. Para cambiar el acabado de los modelos GLB consultá [import_model.gd](tools/import_model.gd). Si conservás una caché de importación anterior, reimportá los GLB afectados desde Godot.
-- **Encuadre.** Los pasillos principales miden cinco celdas y los tramos norte y sur del primer piso, seis. Dejá libres los giros y los puntos de interacción. `camera_lead` en cada piso desplaza el centro de la vista hacia la fachada. La referencia del campus es una celda.
+- **Maquetas.** Los archivos `*_model.gd` de `render/` heredan de [Maquette](render/maquette.gd) y combinan piezas de [garden_mesh.gd](render/garden_mesh.gd) en una superficie reutilizable. El nodo Modelo vive dentro de la escena del objeto. Para moverlo, mové el padre junto con sus cajas de colisión.
+- **Suelo y plantas.** El suelo usa muestras de 32 píxeles por celda con semilla fija. `wildflowers` añade hierbas transitables sobre el césped. Los árboles y las jardineras tienen colisión y sombra; la copa se desvanece cuando tapa al personaje.
+- **Encuadre.** Los pasillos principales miden cinco celdas y los tramos norte y sur del primer piso, seis. Dejá libres los giros y los puntos de interacción. `lead`, en el perfil del lugar, adelanta la vista hacia la fachada. La referencia del campus es una celda y media.
 - **Interfaz.** [campus_style.gd](ui/campus_style.gd) reúne colores y marcos. En el grupo la voz activa se alinea a la derecha. Para incluir un retrato en CHATS usá el nombre del personaje seguido de tres espacios y el mensaje. Una línea sin autor conocido se muestra como texto.
 
 ### Identidad y guardado
@@ -151,18 +202,21 @@ godot --headless --path . --export-release Windows "build/windows/ECCI RPG.exe"
 godot --headless --path . --export-release Linux build/linux/ecci-rpg.x86_64
 ```
 
+Godot guarda una copia convertida de cada recurso y solo la rehace si cambia el archivo del recurso. Si cambiaste el tipo o el valor inicial de una variable `@export`, borrá la carpeta `.godot/exported` antes de exportar.
+
 ## Estructura
 
 ```text
 assets/     Modelos, sprites, suelos, letreros, iconos y fuentes
-content/    Personas, objetos, tareas, diálogos y páginas: datos, sin código
-scenes/     Pisos, muebles y pantallas
-world/      Piso, salas, muros, puertas, personas, jugador y tráfico
+content/    Personas, objetos, tareas, diálogos, recuerdos, perfiles de luz y materiales: datos, sin código
+scenes/     Pisos, muebles, postales y pantallas
+world/      Piso, salas, terreno, senderos, muros, puertas, personas, jugador y tráfico
 game/       Reglas: partida, viajes, interacción y calificación
-render/     Shaders, luces, cámara y revelado de salas
+render/     Shaders, luces, cámara, maquetas, plantas y revelado de salas
 ui/         Diálogos, avisos, menú y tema
 screens/    Tienda, computadora, impresora, circuitos y minijuegos
 c/          Compilador de C que usa la computadora del juego
 tools/      Validador y capturas; no se incluye al exportar
+docs/       Imágenes de la documentación; Godot no las importa
 addons/     Dialogue Manager 4.3 (licencia MIT)
 ```

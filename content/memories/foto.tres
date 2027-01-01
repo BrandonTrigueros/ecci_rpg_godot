@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Memory" format=3]
+
+[ext_resource type="Script" path="res://game/memory.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/recuerdos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/postcards/foto.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+stable_id = "foto"
+title = "Una foto de los cuatro"
+order = 1
+floor_id = "pretil"
+room = "plaza"
+object = "banca"
+place = "La banca curva del Pretil"
+player = "Apoyé el cel en el cuaderno. Diez segundos para salir todos con el girasol."
+red = "Vi a Jose corriendo y salí detrás. Pensé que se nos iba el bus."
+purple = "Yo corrí porque Dav gritó «¡Jale!». Ni el bulto me llevé."
+marquito = "Me devolví por el bulto. Cuando sonó el cel, la banca ya estaba vacía."
+together = "La foto de la banca salió vacía. Pero en el agua de la fuente se veía algo. ¿Vamos?"
+dialogue = ExtResource("2")
+ending = "foto"
+ending_object = "cisne"
+reward = "reflejo"
+postcard = ExtResource("3")
+captions = Dictionary[String, String]({
+"invertida": "El bus por el cielo",
+"reflejo": "Cuatro reflejos y un cisne"
+})

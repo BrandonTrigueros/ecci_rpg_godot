@@ -1,18 +1,20 @@
 @tool
 class_name Room extends Node3D
-## Sala rectangular. Su posición es la esquina noroeste; muebles, letreros y personas son hijos suyos.
+## Sala rectangular. Su posición es la esquina noroeste y su Y, la altura del suelo; muebles, letreros y personas son hijos suyos.
 
 @export var title := ""
 ## Ancho (este) y fondo (sur), en celdas.
 @export var size := Vector2i(6, 6)
-## Baldosa: el nombre de los archivos de assets/floors sin el número.
-@export_enum("asphalt", "ballast", "bathroom", "classroom", "grass", "hall", "lab", "plaza", "sidewalk", "study", "wood") var tile := "hall"
+## Baldosa: un archivo de assets/floors sin el número, o una de las que dibuja CampusTiles.
+@export_enum("asphalt", "ballast", "bathroom", "brick", "classroom", "concrete", "deck", "forest", "grass", "hall", "lab", "plaza", "sidewalk", "study", "wood") var tile := "hall"
 ## Se ve siempre. Las demás quedan a oscuras hasta acercarse a su puerta.
 @export var always_visible := false
 ## Está a la vista, pero no se puede entrar (el validador no la exige alcanzable).
 @export var closed := false
 ## Al aire libre: sin muros en su contorno.
 @export var open_air := false
+## El suelo no es plano: se acomoda entre las salas y terrazas vecinas.
+@export var sloped := false
 ## Hierba baja sin colisión, generada solo en las celdas de césped.
 @export var wildflowers := false
 ## Manchas de jardín en celdas locales. Una baldosa individual tiene prioridad.

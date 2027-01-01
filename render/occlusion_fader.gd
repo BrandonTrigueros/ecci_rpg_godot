@@ -10,7 +10,9 @@ const SAMPLE_HEIGHTS: Array[float] = [0.35, 0.8, 1.25]
 
 class Occluder:
 	var boxes: Array[Rect2] = []
-	var height := 0.0
+	## Alturas entre las que tapa: la copa de un árbol alto no llega al suelo.
+	var base := 0.0
+	var top := 0.0
 	var opacity := 1.0
 	var meshes: Array[MeshInstance3D] = []
 
@@ -18,34 +20,46 @@ class Occluder:
 ## Copia transparente de cada material, compartida entre objetos.
 static var _faded: Dictionary[Material, ShaderMaterial] = {}
 
-var _items: Array[Occluder] = []
-
-
 var slope := 1.0
+var _items: Array[Occluder] = []
 
 
 func setup(floor_node: Floor, offset: Vector3 = FollowCamera.OFFSET) -> void:
 	slope = offset.z / offset.y
 	_items.clear()
 	for i in floor_node.walls.size():
-		_add([floor_node.walls[i].rect], WallBuilder.HEIGHTS[floor_node.walls[i].kind], [floor_node.wall_meshes[i]])
+		_add([floor_node.walls[i].rect], 0, WallBuilder.HEIGHTS[floor_node.walls[i].kind], [floor_node.wall_meshes[i]])
 	for label in floor_node.signs:
-		_add([label.bounds()], label.top(), [label])
+		_add([label.bounds()], label.bottom(), label.top(), [label])
 	for prop in floor_node.props:
 		# Las escaleras no se atenúan: el personaje camina por encima.
 		if prop is Stairs:
 			continue
-		var meshes := prop.find_children("*", "MeshInstance3D", true, false)
+		if prop is Thicket:
+			for patch: Thicket.Patch in prop.patches:
+				if patch.top - patch.base > Thicket.LOW:
+					_add([patch.area], patch.base, patch.top, [patch.mesh])
+			continue
+		var meshes := prop.find_children("*", "MeshInstance3D", true, false).filter(
+				func(mesh: Node) -> bool: return not mesh.is_in_group("sin_atenuar") and mesh is not Sign)
 		var bounds := prop.bounds()
-		for i in bounds.size():
-			bounds[i] = bounds[i].grow(prop.overhang)
-		_add(bounds, prop.height, meshes.filter(func(mesh: Node) -> bool: return not mesh.is_in_group("sin_atenuar") and mesh is not Sign))
+		var wide: Array[Rect2] = []
+		for box in bounds:
+			wide.append(box.grow(prop.overhang))
+		var base := prop.global_position.y
+		if prop.canopy > 0:
+			var crown := meshes.filter(func(mesh: Node) -> bool: return mesh.name == "Copa")
+			_add(wide, base + prop.canopy, base + prop.height, crown)
+			_add(bounds, base, base + prop.canopy, meshes.filter(func(mesh: Node) -> bool: return mesh not in crown))
+		else:
+			_add(wide, base, base + prop.height, meshes)
 
 
-func update(place: Vector2, height: float, delta: float) -> void:
+## `feet` es la altura absoluta del suelo que pisa el personaje.
+func update(place: Vector2, feet: float, delta: float) -> void:
 	var blend := 1 - exp(-FADE_RATE * delta)
 	for item in _items:
-		var goal := FADED_OPACITY if _obstructs(item, place, height) else 1.0
+		var goal := FADED_OPACITY if _obstructs(item, place, feet) else 1.0
 		if item.opacity == goal:
 			continue
 		var was_solid := item.opacity == 1.0
@@ -58,12 +72,22 @@ func update(place: Vector2, height: float, delta: float) -> void:
 			mesh.set_instance_shader_parameter("opacity", item.opacity)
 
 
-func _add(boxes: Array[Rect2], height: float, meshes: Array) -> void:
-	if boxes.is_empty():
+## Objetos altos que tapan la cara de quien está en ese punto. Lo usa el validador de mapas.
+func covering(place: Vector2, feet: float) -> Array[Node]:
+	var result: Array[Node] = []
+	for item in _items:
+		if item.top - feet > SAMPLE_HEIGHTS[-1] + 0.4 and _obstructs(item, place, feet):
+			result.append(item.meshes[0])
+	return result
+
+
+func _add(boxes: Array[Rect2], base: float, top: float, meshes: Array) -> void:
+	if boxes.is_empty() or meshes.is_empty():
 		return
 	var item := Occluder.new()
 	item.boxes = boxes
-	item.height = height
+	item.base = base
+	item.top = top
 	item.meshes.assign(meshes)
 	_items.append(item)
 
@@ -74,8 +98,8 @@ func _obstructs(item: Occluder, place: Vector2, feet: float) -> bool:
 		if box.end.y <= place.y or box.position.x >= place.x + HALF_WIDTH or box.end.x <= place.x - HALF_WIDTH:
 			continue
 		for sample in SAMPLE_HEIGHTS:
-			var near := maxf(0, box.position.y - place.y)
-			var far := minf(box.end.y - place.y, (item.height - feet - sample) * slope)
+			var near := maxf(maxf(0, box.position.y - place.y), (item.base - feet - sample) * slope)
+			var far := minf(box.end.y - place.y, (item.top - feet - sample) * slope)
 			if near < far:
 				return true
 	return false

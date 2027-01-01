@@ -1,25 +1,26 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://world/prop.gd" id="1"]
-[ext_resource type="Script" path="res://render/plaza_model.gd" id="2"]
-[ext_resource type="Script" path="res://world/sign.gd" id="S"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/gradas_model.gd" id="gradas_model"]
+[ext_resource type="Script" path="res://world/sign.gd" id="sign"]
 
-[sub_resource type="BoxShape3D" id="0"]
-size = Vector3(12, 5.95, 4)
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(13.2, 2, 3.5)
 
 [node name="carlos_monge" type="StaticBody3D"]
-script = ExtResource("1")
-height = 5.95
+script = ExtResource("prop")
+height = 6.7
 
 [node name="Modelo" type="MeshInstance3D" parent="."]
-script = ExtResource("2")
+script = ExtResource("gradas_model")
 design = 1
 
-[node name="Caja0" type="CollisionShape3D" parent="."]
-position = Vector3(0, 2.975, 0)
-shape = SubResource("0")
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, -1.25)
+shape = SubResource("caja0")
 
 [node name="Rotulo" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.61, 2.77)
-script = ExtResource("S")
-text = "CARLOS MONGE"
+position = Vector3(0, 2.46, 0.36)
+script = ExtResource("sign")
+text = "BIBLIOTECA CARLOS MONGE"
+color = Color(0.373, 0.471, 0.525, 1)

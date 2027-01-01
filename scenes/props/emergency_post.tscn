@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="objetos"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/gradas_model.gd" id="gradas_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.5, 2, 0.5)
+
+[node name="emergency_post" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 2.6
+prompt = "Ver el poste azul"
+dialogue = ExtResource("objetos")
+cue = "emergencia"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("gradas_model")
+design = 7
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("caja0")
+
+[node name="Luz" type="OmniLight3D" parent="." groups=["faroles"]]
+position = Vector3(0, 2.4, 0.3)
+light_color = Color(0.45, 0.75, 1, 1)
+light_energy = 1.6
+omni_range = 3.2
+shadow_enabled = false
