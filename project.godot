@@ -570,6 +570,10 @@ shaft_power={
 "type": "float",
 "value": 1.0
 }
+air_depth={
+"type": "float",
+"value": 0.0
+}
 grain_power={
 "type": "float",
 "value": 1.0

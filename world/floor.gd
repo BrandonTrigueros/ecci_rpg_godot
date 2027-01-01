@@ -173,7 +173,12 @@ func _build_ground() -> void:
 			holes.append(item.hole_rect())
 	for room in rooms:
 		var own := holes.filter(func(hole: Rect2) -> bool: return Rect2(room.rect()).intersects(hole))
-		_generated.add_child(GroundPainter.create(room.rect(), room.tile_at, own))
+		var bases: Array[Rect2] = []
+		if not indoor:
+			for prop in props:
+				if prop.get_parent() == room and prop.height > 0.22:
+					bases.append_array(prop.bounds())
+		_generated.add_child(GroundPainter.create(room.rect(), room.tile_at, own, GroundPainter.TILE_PIXELS, bases))
 		if room.wildflowers:
 			_grow_grass(room)
 	if outdoor != "none":
@@ -207,12 +212,12 @@ func _rebuild_if_changed() -> void:
 
 ## Resumen de todo lo que afecta a muros y suelos.
 func _signature() -> int:
-	var parts: Array = [outdoor]
+	var parts: Array = [outdoor,indoor]
 	for room in rooms:
-		parts.append([room.rect(), room.tile, room.open_air, room.wildflowers, room.tile_overrides.hash()])
+		parts.append([room.rect(), room.tile, room.open_air, room.wildflowers, room.lawns.hash(), room.tile_overrides.hash()])
 	for doorway in doorways:
 		parts.append(doorway.line())
 	for prop in props:
-		if prop.wall_width > 0 or prop is Stairs:
+		if not indoor or prop.wall_width > 0 or prop is Stairs:
 			parts.append(prop.global_position)
 	return hash(parts)

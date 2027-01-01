@@ -63,6 +63,10 @@ void vertex() {
 	object_normal = NORMAL;
 	local_point = VERTEX;
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+	if (crafted && round(UV2.x) == 5.0) {
+		float gust = sin(dot(place, vec2(0.86, 0.51)) + TIME * 1.75);
+		VERTEX.x += gust * (0.027 + 0.012*sin(TIME*3.0)) * smoothstep(0.012,0.23,VERTEX.y);
+	}
 }
 
 void fragment() {
@@ -85,7 +89,14 @@ void fragment() {
 	vec3 world_normal = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	ALBEDO = unlit ? vec3(0.0) : color * lit;
 	EMISSION = color * lit * (unlit ? vec3(1.0) : hemisphere(world_normal)) + (SHADE_COLOR + BEAM_COLOR * shade.y) * (1.0 - shade.x);
-if (crafted && round(UV2.x) == 6.0) EMISSION += color * 0.67 * lit;
+	if (crafted && round(UV2.x) == 6.0) EMISSION += color * 0.67 * lit;
+	if (crafted && round(UV2.x) == 9.0) {
+		vec3 p = floor(local_point*28.0)/28.0;
+		float waves = sin(length(p.xz)*24.0-TIME*3.4) + sin(p.z*31.0+p.x*6.0+TIME*2.7);
+		float glint = step(1.42, waves + (fleck(p*28.0)-0.5)*0.7);
+		ALBEDO *= 0.48 + floor((waves+2.0)*1.5)*0.09;
+		EMISSION += glint * vec3(0.28, 0.49, 0.4) + vec3(0.0, 0.037, 0.05);
+	}
 #ifdef FADED
 	ALPHA = IN_SHADOW_PASS ? 1.0 : opacity;
 #endif

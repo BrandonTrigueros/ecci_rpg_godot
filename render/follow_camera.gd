@@ -9,6 +9,16 @@ const FOLLOW_RATE := 8.0
 const TARGET_PIXELS_HIGH := 720.0
 
 var _target := Vector3.ZERO
+var offset := OFFSET
+var _outside := false
+
+
+## Mantenemos la distancia de enfoque. La misma pendiente alimenta cámara, óptica y oclusión.
+func compose(outside: bool) -> void:
+	_outside = outside
+	offset = Vector3(0, 0.585, 0.811).normalized() * OFFSET.length() if outside else OFFSET
+	look_at_from_position(_target + offset, _target)
+
 
 
 func _ready() -> void:
@@ -23,6 +33,8 @@ func fit(window: Vector2i) -> Vector2i:
 	# al pasar de 8.44 celdas visibles a la nueva referencia de diez.
 	var step := maxi(1, roundi(pixels_high / (11.0 * 32))) * 32
 	var cells := minf(TARGET_CELLS_HIGH, pixels_high / (step * ZOOM))
+	if _outside:
+		cells *= 1.09
 	fov = rad_to_deg(2 * atan(half_view(cells)))
 	return Vector2i(ceili(float(window.x) / factor), pixels_high)
 
@@ -34,9 +46,9 @@ static func half_view(cells_high: float) -> float:
 
 func jump_to(point: Vector3) -> void:
 	_target = Vector3(point.x, 0, point.z)
-	position = _target + OFFSET
+	position = _target + offset
 
 
 func follow(point: Vector3, delta: float) -> void:
 	_target = _target.lerp(Vector3(point.x, 0, point.z), 1 - exp(-FOLLOW_RATE * delta))
-	position = _target + OFFSET
+	position = _target + offset

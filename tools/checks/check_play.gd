@@ -74,7 +74,7 @@ func _try_travel() -> void:
 		await _main.travel(trip[0], trip[1])
 		expect(Game.floor_id() == trip[0] and not Game.is_busy(), "No se puede viajar a %s" % trip[0])
 		await _main.travel("first", trip[2])
-	for id: String in ["campus", "food"]:
+	for id: String in ["campus", "pretil"]:
 		_main.load_floor(id)
 		var stop := _main._bus_portal()
 		var goal := stop.target_floor

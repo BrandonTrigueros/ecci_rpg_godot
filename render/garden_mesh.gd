@@ -1,7 +1,7 @@
 @tool
 extends RefCounted
 ## Una superficie por maqueta. UV2.x identifica el acabado del shader.
-enum { PLAIN, STONE, BRICK, TIMBER, GLASS, LEAF, BRASS, CLOTH, STEEL }
+enum { PLAIN, STONE, BRICK, TIMBER, GLASS, LEAF, BRASS, CLOTH, STEEL, WATER }
 const GREEN = ["244b34","376139","689043","94ad42","b9d36c"]
 const PINK = ["902e54","c94774","f6698e","ffbd9a"]
 const GOLD = ["bf5123","eb8128","ffbf34","fff091"]
@@ -42,7 +42,8 @@ func box(x: float,y: float,z: float,w: float,h: float,d: float,tint: String,kind
 	for i in 3:
 		var u: Vector3 = SIDES[(i+1)%3] * half
 		var v: Vector3 = SIDES[(i+2)%3] * half
-		for side in [-1,1]:
+		# u × v apunta a +n. Invertimos u solo al pasar a la cara opuesta.
+		for side in [1,-1]:
 			var n: Vector3 = SIDES[i] * side
 			var p := center + n * half
 			quad(p-u-v,p+u-v,p+u+v,p-u+v,n)
@@ -135,7 +136,7 @@ func tree(blossom: bool) -> void:
 	for i in 30:
 		var t := i/30.0
 		var p := Vector3(cos(i*2.4)*(1.0-t)*1.24,1.58+t*1.16,sin(i*2.4)*(1.0-t))
-		_crown(p,rand(0.5,0.8), VIOLET if blossom and i%5!=0 else GREEN)
+		_crown(p,rand(0.49,0.76), VIOLET if blossom and i%5!=0 else GREEN)
 
 
 # Volúmenes escalonados con grupos de hojas, luz arriba y penumbra bajo las ramas.
@@ -155,12 +156,23 @@ func _crown(p: Vector3,r: float,palette: Array) -> void:
 		paint(palette[value],LEAF)
 		var u := Vector3(scale,0,0)
 		var v := Vector3(0,scale*0.64,-scale*0.72)
-		quad(center-u-v,center+u-v,center+u+v,center-u+v,Vector3(0,1,0.45).normalized())
+		quad(center-u-v,center+u-v,center+u+v,center-u+v,(center-p+Vector3.UP*r*0.76).normalized())
 
 
 func meadow(cells: Array[Vector2i]) -> void:
+	var mask := {}
 	for cell in cells:
-		var density := 6 if cell.y==9 or cell.x==17 or cell.x==10 else 2
+		mask[cell] = true
+	var clusters := FastNoiseLite.new()
+	clusters.seed = rng.seed
+	clusters.frequency = 0.17
+	for cell in cells:
+		var density := 6 if clusters.get_noise_2dv(cell) > 0.1 else 2
+		# Bordes orgánicos con pequeños grupos de flores en vez de llenar el camino.
+		for direction: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT]:
+			if not mask.has(cell+direction) and rng.randf() < 0.53:
+				var edge := Vector2(cell) + Vector2(0.5,0.5) + Vector2(direction)*0.39
+				shrub(Vector3(edge.x,0.01,edge.y),rand(0.17,0.38),PINK if rng.randf()<0.38 else [])
 		for i in density:
 			var p := Vector3(cell.x+rand(0,1),0.01,cell.y+rand(0,1))
 			var h := rand(0.04,0.16)

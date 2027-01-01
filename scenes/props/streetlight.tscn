@@ -10,6 +10,13 @@ size = Vector3(0.28, 3.6, 0.99)
 script = ExtResource("1")
 height = 3.6
 
+[node name="Farol" type="OmniLight3D" parent="." groups=["faroles"]]
+position = Vector3(0, 2.92, 0.65)
+light_color = Color(1, 0.59, 0.23, 1)
+light_energy = 3.4
+omni_range = 5.2
+shadow_enabled = false
+
 [node name="Modelo" parent="." instance=ExtResource("2")]
 
 [node name="Caja1" type="CollisionShape3D" parent="."]

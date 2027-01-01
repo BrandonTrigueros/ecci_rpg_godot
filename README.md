@@ -4,10 +4,19 @@ Juego de rol ambientado en la Escuela de Ciencias de la Computación e Informát
 
 ## Qué se puede hacer
 
-- Recorrer los dos pisos de la ECCI, el campus y la calle de comidas, con sus locales.
+- Recorrer los dos pisos de la ECCI, el campus y El Pretil. Podés ir en bus o caminar por la acera hacia el oeste.
 - Resolver tareas de C en las computadoras, escribiendo o armándolas con bloques, imprimirlas y entregárselas a la profesora.
 - Armar circuitos, dibujar en las pizarras y jugar ping pong, futbolín o la consola retro.
 - Viajar en el bus interno y cruzar la calle con cuidado: los carros atropellan.
+
+## El Pretil
+
+Al salir de la ECCI, bajá a la acera y seguí hacia la izquierda. También podés esperar el bus. En El Pretil, la salida a pie está a la derecha del girasol. Ambos recorridos son una adaptación del campus. La calle de comidas queda en pausa.
+
+Probá la banca curva con cada amigo. Después de reunir sus cuatro versiones, mirá el agua junto a la Carlos Monge. La elección cambia la postal que queda en **R**. Es un ejemplo ficticio y opcional. Podés llegar con el grupo después del episodio, o llevar a cada quien por su cuenta.
+
+- [Dirección de arte, fuentes, rutas, pruebas y costos de cambio](PLAZA.md)
+- [Cruzar documentos y conversaciones en local](RECUERDOS.md#cruzar-notas-con-los-grupos)
 
 ## El campus en La última hoja
 
@@ -18,7 +27,7 @@ El episodio avanza de mañana a noche por hitos. Cuando se atasca la impresora l
 **Taller en depuración.** Abrí **F2** mientras explorás. F2 de nuevo permite jugar la prueba con el guardado suspendido. El aviso «PRUEBA F2» permanece en el HUD. Para recuperar el progreso inicial, usá **Restaurar partida y salir** dentro del taller. Las marcas son temporales.
 
 - Elegí un piso y una sala o ensayá un hito de la ruta de soporte. Los hitos reinician la simulación.
-- Alterná la hora, lluvia, textura y audio. Mové el encuadre con WASD, ajustá el ángulo de visión con Q/E y guardá una captura en la carpeta de datos del usuario.
+- Alterná la hora, lluvia, textura y audio. En exteriores podés aislar el sol y la profundidad. Mové el encuadre con WASD, ajustá el ángulo de visión con Q/E y guardá una captura en la carpeta de datos del usuario.
 - Abrí F2 junto a un objeto interactivo para ver las condiciones de sus eventos. «Colisiones» dibuja límites, marcadores y rutas en el momento de activarlo.
 
 **Para editar contenido** abrí `content/campus_story.gd`. En EVENTS gana la primera regla que cumpla todas sus condiciones. Usá un ID estable, asociá la acción memory con una entrada de MEMORIES y escribí las cuatro voces y el cierre. Los recuerdos y eventos únicos se guardan en facts. SKY elige luz y lluvia según el hito. SHIFTS indica los cuatro destinos diarios del guarda y el estudiante. Cada recorrido queda dentro de una sala. Para volver al origen se usa la ruta del propio NPC.
@@ -121,7 +130,7 @@ Usá la sala `front` de [campus.tscn](scenes/floors/campus.tscn) como punto de c
 - En `content/people/`, `content/items/` y `content/tasks/`, `stable_id` es la identidad de cada recurso. Para crear uno por duplicación, cambiá esa clave. Para renombrar un archivo, mantenela. Usá letras, números y guiones bajos. Mantené las referencias de Godot al mover recursos. Cada instancia de pizarra necesita un `board_id` único y permanente.
 - La ruta `file` de una tarea identifica el archivo que ve el estudiante. Mantenela estable para recuperar el código del estudiante. Cada tarea necesita también `tools/solutions/<stable_id>.tres`. Duplicá [este ejemplo](tools/solutions/hola.tres), ajustá el texto exacto `placeholder`, los bloques ordenados `lines` y las pruebas opcionales `variants`. Las soluciones quedan fuera de la exportación. Las habilidades de calificación nuevas sí requieren programar su regla.
 - `Progress` coordina las acciones. [Wallet](game/state/wallet.gd), [Inventory](game/state/inventory.gd) y [AcademicProgress](game/state/academic_progress.gd) contienen las reglas. Usá las acciones de `Progress` para modificar la partida desde pantallas o diálogos. Así una compra se guarda entera.
-- [SaveStore](game/state/save_store.gd) lee `user://partida.cfg`. Al guardar por primera vez una partida antigua, conserva el original con el sufijo `.v0.bak`, `.v1.bak` o `.v2.bak` y escribe la versión 3. Al migrar desde la versión 2 se ajustan las posiciones de los cuatro personajes al nuevo ancho de los pasillos y a los árboles del campus. Las versiones anteriores conservan el inventario y el saldo del protagonista inicial. Las claves históricas siguen vigentes. Un archivo incompatible o de versión posterior queda protegido contra sobrescritura. Si ocurre, conservá una copia y abrilo con una versión compatible antes de seguir jugando.
+- [SaveStore](game/state/save_store.gd) lee `user://partida.cfg`. Al guardar por primera vez una partida antigua, conserva el original con el sufijo `.v0.bak`, `.v1.bak`, `.v2.bak` o `.v3.bak` y escribe la versión 4. Quienes estaban en un local retirado o en la calle de comidas reaparecen en la acera de la ECCI. Al migrar desde la versión 2 se ajustan las posiciones de los cuatro personajes al nuevo ancho de los pasillos y a los árboles del campus. Las versiones anteriores conservan el inventario y el saldo del protagonista inicial. Las claves históricas siguen vigentes. Un archivo incompatible o de versión posterior queda protegido contra sobrescritura. Si ocurre, conservá una copia y abrilo con una versión compatible antes de seguir jugando.
 
 La [propuesta de campaña](PROPUESTA_RPG.md) distingue el episodio disponible de los sistemas futuros. La [guía de recuerdos](RECUERDOS.md) incluye la herramienta opcional para buscar fechas en archivos privados fuera de Git.
 

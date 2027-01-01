@@ -8,7 +8,8 @@ size = Vector3(1.92, 3, 1.5)
 
 [node name="Tree" type="StaticBody3D"]
 script = ExtResource("1")
-height = 3
+height = 3.3
+overhang = 0.85
 
 [node name="Modelo" type="MeshInstance3D" parent="."]
 script = ExtResource("2")

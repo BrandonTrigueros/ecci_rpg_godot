@@ -6,11 +6,13 @@ uniform float strength : hint_range(0.0, 1.0) = 1.0;
 // Tangente de medio ángulo de visión; la fija la cámara.
 uniform float half_view = 0.28;
 
+uniform float slope = 0.88193;
+global uniform float air_depth;
 const float FOCUS = 20.0;
 
-// Distancia al suelo según la altura en pantalla: la cámara siempre tiene la misma inclinación.
+// Distancia al suelo según la altura en pantalla: la cámara comunica la pendiente del plano actual.
 float ground_distance(float v) {
-	return 15.0 / (0.75 - 0.66145 * (1.0 - 2.0 * v) * half_view);
+	return FOCUS / (1.0 - slope * (1.0 - 2.0 * v) * half_view);
 }
 
 vec3 to_srgb(vec3 c) {
@@ -22,7 +24,10 @@ void fragment() {
 	vec2 size = vec2(textureSize(TEXTURE, 0));
 	vec2 pixel = floor(UV * size);
 	vec2 uv = (pixel + 0.5) / size;
-	float blur = smoothstep(3.0, 7.5, abs(ground_distance(uv.y) - FOCUS)) * strength;
+	float z = ground_distance(uv.y) - FOCUS;
+	float depth = min(1.0, air_depth);
+	// La banda nítida incluye cabeza y pies, también al caminar hacia el fondo.
+	float blur = mix(smoothstep(3.0, 7.5, abs(z)), smoothstep(3.6, 7.7, abs(z)), depth) * strength;
 
 	vec3 sharp = texture(TEXTURE, uv).rgb;
 	vec3 soft = vec3(0.0);
@@ -33,8 +38,13 @@ void fragment() {
 		soft += texture(TEXTURE, uv + offset * 1.7 * blur).rgb;
 		bloom += max(texture(TEXTURE, uv + offset * 2.6).rgb - 0.7, 0.0);
 	}
-	vec3 color = mix(sharp, soft / 12.0, blur * 0.75) + bloom * 0.05;
+	vec3 color = mix(sharp, soft / 12.0, blur * (0.75 + depth * 0.22)) + bloom * 0.05;
 
+	// Se enfría el fondo con el color del cielo. No se borra el contraste junto al jugador.
+	float veil = smoothstep(2.3, 9.3, z) * 0.30 * air_depth;
+	float lightness = dot(color, vec3(0.21, 0.72, 0.07));
+	color = mix(color, vec3(0.076,0.126,0.16) + lightness*0.64, veil);
+	color *= 1.0 - smoothstep(3.2, 6.1, -z) * depth * 0.28;
 	vec2 center = uv - 0.5;
 	color *= 1.0 - 1.05 * dot(center, center) * strength;
 

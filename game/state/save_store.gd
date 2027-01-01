@@ -1,6 +1,6 @@
 class_name SaveStore extends RefCounted
 ## Formato en disco. Una lectura fallida bloquea la escritura sobre ese archivo.
-const VERSION := 3
+const VERSION := 4
 const SECTION := "partida"
 
 var path: String
@@ -39,12 +39,14 @@ func read(data: Dictionary) -> Error:
 		data.party = Party.new().snapshot()
 		data.episode = LastSheet.new().snapshot()
 		_legacy = version
+	if version in [2, 3] and data.get("party") is Dictionary and data.party.get("positions") is Dictionary:
+		_legacy = version
+		_relocate(data.party.positions)
 	if data.get("party") is not Dictionary or not Party.valid(data.party, data.character):
 		return ERR_FILE_CORRUPT
 	if data.get("episode") is not Dictionary or not LastSheet.valid(data.episode):
 		return ERR_FILE_CORRUPT
 	if version == 2:
-		_legacy = version
 		for spot: Dictionary in data.party.positions.values():
 			spot.at = _compact_position(spot.floor, spot.at)
 	var submissions := 0
@@ -59,6 +61,17 @@ func read(data: Dictionary) -> Error:
 		return ERR_FILE_CORRUPT
 	_writable = true
 	return OK
+
+
+## El destino histórico de la v4 es fijo incluso si los locales vuelven al juego.
+static func _relocate(positions: Dictionary) -> void:
+	for id: String in LastSheet.FRIENDS:
+		var spot: Variant = positions.get(id)
+		if spot is Dictionary and spot.get("floor") in ["food", "chou", "lucy", "subway"] \
+				and spot.get("at") is Vector3 and spot.at.is_finite() and spot.get("room") is String:
+			spot.floor = "campus"
+			spot.at = Vector3(24.5 + LastSheet.FRIENDS.find(id), 0, 15)
+			spot.room = "Parada del bus interno"
 
 
 ## El mobiliario se desplaza con su pared. Solo se comprime el centro libre.

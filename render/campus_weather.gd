@@ -5,6 +5,8 @@ var wet := false
 var override_time := -1
 var override_rain := -1
 var texture_detail := true
+var depth_enabled := true
+var sun_enabled := true
 var _floor: Floor
 var _rain := CPUParticles3D.new()
 var _lamps: Array[OmniLight3D] = []
@@ -55,9 +57,12 @@ func refresh(light: Sunlight, audio: CampusAudio, force := false) -> void:
 	audio.wet = wet
 	light.set_indoor(_floor.indoor)
 	var sun := light._sun
+	sun.visible = sun_enabled
+	var depth := 0.0 if _floor.indoor or not depth_enabled else (1.35 if wet else 1.0)
+	RenderingServer.global_shader_parameter_set("air_depth", depth)
 	sun.light_color = sun.light_color.lerp([Color("ffe7ba"),Color("ffefcf"),Color("ff985e"),Color("829dda")][hour], 0.43 if _floor.indoor else 0.86)
 	if not _floor.indoor:
-		var directions := [Vector3(-13,14,-2.4), Vector3(-8,17,4), Vector3(14,9,3), Vector3(7,13,-5)]
+		var directions := [Vector3(-14,12,4), Vector3(-8,17,4), Vector3(14,9,3), Vector3(7,13,-5)]
 		sun.look_at_from_position(directions[hour], Vector3.ZERO)
 		sun.shadow_opacity = 0.54 if wet else 0.89
 	if wet:
@@ -68,6 +73,11 @@ func refresh(light: Sunlight, audio: CampusAudio, force := false) -> void:
 		light._bounce.light_energy *= 0.55
 	elif wet:
 		light._set_sky(Color("acbedc"), Color("838699"), 1.2)
+	elif not _floor.indoor:
+		light._set_sky(Color("b0d5ed"), Color("967e68"), 0.92)
+	for lamp: Node in _floor.get_tree().get_nodes_in_group("faroles"):
+		if _floor.is_ancestor_of(lamp):
+			lamp.visible = hour >= 2 or wet
 	_rain.visible = wet and not _floor.indoor
 	_rain.emitting = _rain.visible
 	RenderingServer.global_shader_parameter_set("shaft_power", [0.85,1.0,1.35,0.0][hour] * (0.15 if wet else 1.0))

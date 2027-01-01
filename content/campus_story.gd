@@ -12,6 +12,8 @@ const SHIFTS := {
 	}
 }
 const EVENTS := [
+	{"id":"foto","on":"banca","floor":"pretil","action":"memory"},
+	{"id":"revelado","on":"cisne","floor":"pretil","requires":"foto","action":"revelado"},
 	{"id":"campo","on":"sofa","floor":"first","room":"hall","action":"memory"},
 	{"id":"margen","on":"whiteboard","board":LastSheet.BOARD,"step":"end","action":"recado"},
 	{"id":"decimales","on":"computer","step":"debug","action":"promedio"},
@@ -20,6 +22,15 @@ const EVENTS := [
 		"text":"Un papelito en el rodillo dice «Si vuelve a pasar, pregunten en TI»."}
 ]
 const MEMORIES := {
+	"foto": {
+		"title":"Una foto de los cuatro",
+		"place":"La banca curva del Pretil",
+		"player":"Apoyé el cel en el cuaderno. Diez segundos para salir todos con el girasol.",
+		"red":"Vi a Jose corriendo y salí detrás. Pensé que se nos iba el bus.",
+		"purple":"Yo corrí porque Dav gritó «¡Jale!». Ni el bulto me llevé.",
+		"marquito":"Me devolví por el bulto. Cuando sonó el cel, la banca ya estaba vacía.",
+		"together":"La foto de la banca salió vacía. Pero en el agua de la fuente se veía algo. ¿Vamos?"
+	},
 	"campo": {
 		"title":"El campo del medio",
 		"place":"Los sillones del pasillo principal",
@@ -50,11 +61,22 @@ static func facts(prop: Prop, time: int) -> Dictionary:
 			"route":Progress.episode.route, "promise":Progress.episode.promise}
 
 
-static func handle(prop: Prop, time: int) -> bool:
+static func current_event(prop: Prop, time: int) -> Dictionary:
 	var context := facts(prop, time)
 	for rule: Dictionary in EVENTS:
-		if reason(rule, context, Progress.facts):
-			continue
+		if reason(rule, context, Progress.facts) == "":
+			return rule
+	return {}
+
+
+static func memory_id(prop: Prop, time: int) -> String:
+	var rule := current_event(prop, time)
+	return rule.id if rule.get("action") == "memory" else ""
+
+
+static func handle(prop: Prop, time: int) -> bool:
+	var rule := current_event(prop, time)
+	if rule:
 		match rule.action:
 			"memory":
 				var story: Dictionary = MEMORIES[rule.id]

@@ -21,7 +21,11 @@ static var _faded: Dictionary[Material, ShaderMaterial] = {}
 var _items: Array[Occluder] = []
 
 
-func setup(floor_node: Floor) -> void:
+var slope := 1.0
+
+
+func setup(floor_node: Floor, offset: Vector3 = FollowCamera.OFFSET) -> void:
+	slope = offset.z / offset.y
 	_items.clear()
 	for i in floor_node.walls.size():
 		_add([floor_node.walls[i].rect], WallBuilder.HEIGHTS[floor_node.walls[i].kind], [floor_node.wall_meshes[i]])
@@ -32,7 +36,10 @@ func setup(floor_node: Floor) -> void:
 		if prop is Stairs:
 			continue
 		var meshes := prop.find_children("*", "MeshInstance3D", true, false)
-		_add(prop.bounds(), prop.height, meshes.filter(func(mesh: Node) -> bool: return not mesh.is_in_group("sin_atenuar")))
+		var bounds := prop.bounds()
+		for i in bounds.size():
+			bounds[i] = bounds[i].grow(prop.overhang)
+		_add(bounds, prop.height, meshes.filter(func(mesh: Node) -> bool: return not mesh.is_in_group("sin_atenuar") and mesh is not Sign))
 
 
 func update(place: Vector2, height: float, delta: float) -> void:
@@ -62,11 +69,10 @@ func _add(boxes: Array[Rect2], height: float, meshes: Array) -> void:
 
 
 ## ¿Alguna caja corta la línea entre el personaje y la cámara?
-static func _obstructs(item: Occluder, place: Vector2, feet: float) -> bool:
+func _obstructs(item: Occluder, place: Vector2, feet: float) -> bool:
 	for box in item.boxes:
 		if box.end.y <= place.y or box.position.x >= place.x + HALF_WIDTH or box.end.x <= place.x - HALF_WIDTH:
 			continue
-		var slope := FollowCamera.OFFSET.z / FollowCamera.OFFSET.y
 		for sample in SAMPLE_HEIGHTS:
 			var near := maxf(0, box.position.y - place.y)
 			var far := minf(box.end.y - place.y, (item.height - feet - sample) * slope)

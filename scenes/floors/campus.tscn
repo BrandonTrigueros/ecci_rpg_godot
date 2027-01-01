@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b334tmrv8c51n"]
 
+[ext_resource type="Script" path="res://world/sign.gd" id="salida"]
+[ext_resource type="Script" path="res://render/plaza_model.gd" id="camino"]
 [ext_resource type="Script" path="res://world/floor.gd" id="1"]
 [ext_resource type="Script" path="res://world/room.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/props/ecci_facade.tscn" id="3"]
@@ -21,6 +23,11 @@
 [ext_resource type="Resource" path="res://content/people/ped5.tres" id="19"]
 [ext_resource type="PackedScene" path="res://scenes/world/doorway.tscn" id="20"]
 [ext_resource type="Script" path="res://world/traffic.gd" id="21"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/rumbo.tscn" id="22"]
+
+[sub_resource type="BoxShape3D" id="walk"]
+size = Vector3(1.3, 1, 3.6)
 
 [sub_resource type="BoxShape3D" id="s1"]
 size = Vector3(1.9, 1, 0.5)
@@ -52,7 +59,7 @@ script = ExtResource("1")
 title = "Campus"
 outdoor = "grass"
 indoor = false
-camera_lead = 1.0
+camera_lead = 1.6
 
 [node name="front" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -479,6 +486,11 @@ open_air = true
 [node name="stop" parent="campus-sidewalk" instance=ExtResource("13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 1.4)
 
+[node name="SalidaOeste" type="MeshInstance3D" parent="campus-sidewalk/stop"]
+position = Vector3(-1.75, 1.42, 0.94)
+script = ExtResource("salida")
+text = "← PRETIL A PIE"
+
 [node name="light-1" parent="campus-sidewalk" instance=ExtResource("14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 3.5)
 
@@ -495,11 +507,11 @@ facing = 2
 wander = Rect2(1, 2.3, 22, 0.6)
 
 [node name="bus" type="Area3D" parent="campus-sidewalk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.5, 0, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 1.4)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("12")
-target_floor = "food"
+target_floor = "pretil"
 target_portal = "bus"
 arrive_facing = 0
 only_by_code = true
@@ -509,7 +521,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("s2")
 
 [node name="Llegada" type="Marker3D" parent="campus-sidewalk/bus"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.5, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
+
+
+[node name="sendero" type="Area3D" parent="campus-sidewalk"]
+position = Vector3(0.72, 0, 2)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("12")
+target_floor = "pretil"
+target_portal = "sendero"
+arrive_facing = 2
+
+[node name="Continuacion" type="MeshInstance3D" parent="campus-sidewalk/sendero"]
+position = Vector3(-0.72, 0, 0)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("camino")
+design = 5
+
+[node name="Zona" type="CollisionShape3D" parent="campus-sidewalk/sendero"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("walk")
+
+[node name="Llegada" type="Marker3D" parent="campus-sidewalk/sendero"]
+position = Vector3(2.2, 0, 0)
+
+[node name="direccion" parent="campus-sidewalk" instance=ExtResource("22")]
+position = Vector3(2, 0, 0.44)
 
 [node name="campus-road" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 16)

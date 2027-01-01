@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Script" path="res://render/plaza_model.gd" id="2"]
+[ext_resource type="Script" path="res://world/sign.gd" id="S"]
+
+[sub_resource type="BoxShape3D" id="0"]
+size = Vector3(12, 7.1, 4)
+
+[node name="generales" type="StaticBody3D"]
+script = ExtResource("1")
+height = 7.1
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("2")
+design = 0
+
+[node name="Caja0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 3.55, 0)
+shape = SubResource("0")
+
+[node name="Rotulo" type="MeshInstance3D" parent="."]
+position = Vector3(3, 2.61, 2.78)
+script = ExtResource("S")
+text = "GENERALES"

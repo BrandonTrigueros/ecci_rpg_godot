@@ -63,3 +63,17 @@ else
 		do Game.open_screen("whiteboard")
 	- Volver
 => END
+
+~ revelado
+Yo: ¡Ahí estamos! Cuatro cabezas al revés, en el reflejo. Hasta salió el bus.
+if not Progress.facts.has("reflejo")
+	- Dejar la foto así
+		do Progress.fact("reflejo")
+	- Darle la vuelta
+		do Progress.fact("invertida")
+		do Progress.fact("reflejo")
+if Progress.facts.has("invertida")
+	Yo: Ahora salimos de pie. El bus va por el cielo.
+else
+	Yo: La primera foto de los cuatro. Y el cisne, que sí posó.
+=> END
