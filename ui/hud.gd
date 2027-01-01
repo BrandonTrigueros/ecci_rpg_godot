@@ -12,7 +12,20 @@ const FADE_SECONDS := 0.3
 @onready var _fade: ColorRect = %Fade
 
 
+const Art := preload("res://ui/campus_style.gd")
+
+
 func _ready() -> void:
+	for panel: PanelContainer in [$PlacePanel,$StatusPanel,$MissionPanel,$ControlsPanel]:
+		var box := Art.frame(Color("0c1e2df2"),Color("365258"),14,7)
+		box.border_width_left = 5
+		box.border_color = Art.MINT if panel == $MissionPanel else Art.GOLD
+		box.border_width_bottom = 1
+		box.border_width_right = 0
+		box.border_width_top = 0
+		box.shadow_color = Color("040b1977")
+		box.shadow_size = 3
+		panel.add_theme_stylebox_override("panel",box)
 	InputDevice.changed.connect(_show_controls)
 	_show_controls()
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1l4srgkj38py"]
 
 [ext_resource type="Script" path="res://world/prop.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/models/cactusBed_6x2.glb" id="2"]
+[ext_resource type="Script" path="res://render/campus_model.gd" id="2"]
 
 [sub_resource type="BoxShape3D" id="s1"]
 size = Vector3(5.85, 3.1, 1.7)
@@ -10,7 +10,9 @@ size = Vector3(5.85, 3.1, 1.7)
 script = ExtResource("1")
 height = 3.1
 
-[node name="Modelo" parent="." instance=ExtResource("2")]
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("2")
+model = 1
 
 [node name="Caja1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.55, 0.05)
