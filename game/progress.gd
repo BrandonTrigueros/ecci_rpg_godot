@@ -2,6 +2,7 @@ extends Node
 ## Fachada de la partida. Cada acción confirma juntos los cambios de varios componentes.
 const PASSING_GRADE := AcademicProgress.PASSING_GRADE
 
+var facts := {}
 var party := Party.new()
 var episode := LastSheet.new()
 var character := "player"
@@ -25,7 +26,7 @@ func _ready() -> void:
 
 func snapshot() -> Dictionary:
 	return {
-		"party": party.snapshot(), "episode": episode.snapshot(),
+		"facts": facts, "party": party.snapshot(), "episode": episode.snapshot(),
 		"character": character, "money": money, "sheets": inventory.sheets,
 		"items": inventory.items, "files": academics.files, "tasks": academics.tasks,
 		"grades": academics.grades, "circuits": academics.circuits,
@@ -38,6 +39,17 @@ func load_game() -> Error:
 	var error := store.read(data)
 	if error != OK:
 		return error
+	restore(data)
+	return OK
+
+
+func fact(id: String) -> void:
+	facts[id] = true
+	save()
+
+
+func restore(data: Dictionary) -> void:
+	facts = data.get("facts", {})
 	character = data.character
 	party = Party.new()
 	party.positions = data.party.positions
@@ -54,7 +66,6 @@ func load_game() -> Error:
 	academics.prints.assign(data.prints)
 	boards.assign(data.boards)
 	records.assign(data.records)
-	return OK
 
 
 func save() -> void:
@@ -84,6 +95,7 @@ func switch_to(id: String) -> bool:
 
 
 func reset() -> void:
+	facts = {}
 	character = "player"
 	party = Party.new()
 	episode = LastSheet.new()

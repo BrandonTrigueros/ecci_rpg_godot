@@ -17,3 +17,9 @@ screen = "printer"
 [node name="Caja1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.03)
 shape = SubResource("s1")
+
+[node name="Approach" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.1)
+
+[node name="Look" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screens/album.gd" id="1"]
+
+[node name="Album" type="Control"]
+script = ExtResource("1")
+title = "Recuerdos compartidos"

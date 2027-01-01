@@ -22,6 +22,8 @@ const MAX_REST := 3.0
 ## Zona de la sala por la que pasea al azar, en celdas desde su esquina. Sin tamaño: no pasea.
 @export var wander := Rect2()
 
+var home: Marker3D
+var steps := PackedVector2Array()
 var talking := false
 
 var _sprite: CharacterSprite
@@ -77,6 +79,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if talking:
 		_show(person.idle)
+	elif not steps.is_empty():
+		if place().distance_to(steps[0]) < 0.001:
+			steps.remove_at(0)
+			_show(person.idle)
+		elif not _walk(steps[0] - place(), delta):
+			_show(person.idle)
 	elif wander.has_area():
 		_stroll(delta)
 	elif _points.size() > 1:

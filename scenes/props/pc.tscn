@@ -17,3 +17,15 @@ screen = "computer"
 [node name="Caja1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, -0.01)
 shape = SubResource("s1")
+
+[node name="Approach" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.6)
+
+[node name="Look" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="Seat" type="Marker3D" parent="."]
+position = Vector3(0, 0.3, 0.8)
+
+[node name="Camera" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0.5)

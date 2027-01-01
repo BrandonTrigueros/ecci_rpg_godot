@@ -6,6 +6,9 @@ const CLINIC_COST := 500
 
 @export var start_floor := "first"
 
+var weather := CampusWeather.new()
+var audio := CampusAudio.new()
+var studio: CampusStudio
 var _here: Node3D
 var _dirty := false
 var _checkpoint := 0.0
@@ -27,6 +30,11 @@ var _checkpoint := 0.0
 
 func _ready() -> void:
 	Game.main = self
+	add_child(audio)
+	_world.add_child(weather)
+	if OS.is_debug_build():
+		studio = CampusStudio.new()
+		add_child(studio)
 	Game.player = _player
 	get_viewport().disable_3d = true
 	_picture.texture = _view.get_texture()
@@ -120,7 +128,7 @@ func load_floor(id: String, meeting := "") -> void:
 	_place_friends(scene, id)
 	if scene.traffic:
 		scene.traffic.player_hit.connect(_on_player_hit)
-	_light.set_indoor(scene.indoor)
+	weather.refresh(_light, audio, true)
 	_shade.setup(scene)
 	_fader.setup(scene)
 
@@ -175,16 +183,21 @@ func interact(node: Node3D) -> void:
 			npc.facing = facing
 	else:
 		var prop := node as Prop
-		# La parada se libera durante el viaje. La espera debe pertenecer a Main.
-		if prop.cue == "bus":
-			await Game.talk(prop.dialogue, prop.cue)
-		elif prop.screen == "computer" and Progress.episode.step == "debug":
-			await Game.talk(load("res://content/dialogue/ultima_hoja.dialogue"), "promedio")
-		else:
-			if prop is Whiteboard and prop.key() == LastSheet.BOARD and Progress.episode.step == "end":
-				await Game.talk(load("res://content/dialogue/ultima_hoja.dialogue"), "recado")
+		var seat := prop.seat_for(_player.global_position, _floor().npcs)
+		var before := _player.facing
+		if seat:
+			_player.pose_at(seat, prop)
+		elif prop.has_node("Look"):
+			_player.face(prop.get_node("Look").global_position)
+		var handled := await CampusStory.handle(prop, weather.hour)
+		if not handled:
+			# La parada se libera al cambiar de piso. Main mantiene la espera.
+			if prop.cue == "bus":
+				await Game.talk(prop.dialogue, prop.cue)
 			else:
 				await prop.interact()
+		if is_instance_valid(seat):
+			_player.end_pose(before)
 	Game.target = null
 	Game.unlock()
 
@@ -209,7 +222,10 @@ func _process(delta: float) -> void:
 			Progress.save()
 			_dirty = false
 			_checkpoint = 0
+	weather.refresh(_light, audio)
 	var at := _player.get_global_transform_interpolated().origin
+	if studio and studio.visible:
+		at += studio.pan
 	_camera.follow(at, delta)
 	_light.position = _camera.position - FollowCamera.OFFSET
 	_dust.follow(at, delta)
@@ -217,15 +233,31 @@ func _process(delta: float) -> void:
 	_fader.update(_player.place(), _player.height(), delta)
 
 	var room := _floor().room_at(_player.place())
+	weather.follow(at, room)
+	audio.profile = String(room.name) if room else ""
 	if room:
 		hud.show_place("%s · %s" % [_floor().title, room.title])
 	hud.show_status(Progress.money, _player.boost_left)
 	_here = null if Game.is_busy() else Interaction.nearest(_floor(), _player)
 	var feet := _camera.unproject_position(at + Vector3(0, _player.height(), 0.35))
-	hud.show_prompt(Interaction.label(_here) if _here else "", feet / Vector2(_view.size) * _picture.size)
+	var prompt := Interaction.label(_here) if _here else ""
+	if _here is Prop and _here.cue == "sofa" and _here.get_parent().name == "hall":
+		prompt = "Recordar con %s" % _player.person.name
+	hud.show_prompt(prompt, feet / Vector2(_view.size) * _picture.size)
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_echo() or not event.is_pressed():
+		return
+	if studio and event is InputEventKey and event.keycode == KEY_F2:
+		if studio.visible or not Game.is_busy():
+			get_viewport().set_input_as_handled()
+			studio.toggle()
+		return
+	if not Game.is_busy() and ((event is InputEventKey and event.physical_keycode == KEY_R) or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_BACK)):
+		get_viewport().set_input_as_handled()
+		Game.open_screen("album")
+		return
 	if not Game.is_busy() and not event.is_echo() and event.is_action_pressed("grupo"):
 		get_viewport().set_input_as_handled()
 		_open_group()

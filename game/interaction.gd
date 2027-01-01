@@ -16,6 +16,9 @@ static func nearest(floor_node: Floor, player: Player) -> Node3D:
 	for node in candidates:
 		if not node.visible or here.distance_squared_to(Vector2(node.global_position.x, node.global_position.z)) > 100:
 			continue
+		# Al cambiar de protagonista pueden coincidir en el mismo punto de uso.
+		if node is Npc and node.person.playable and node.body().intersects(player.feet()):
+			continue
 		for outline in _outlines(node):
 			var offset := _closest(outline, here) - here
 			var distance := offset.length()
