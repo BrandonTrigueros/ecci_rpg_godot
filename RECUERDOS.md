@@ -42,6 +42,34 @@ Cada archivo debe tener fechas numéricas con día primero, o mes primero con `-
 
 Las pruebas usan texto inventado. Ejecutar con `python3 -B tools/recuerdos/test_seleccionar.py`.
 
+## Cruzar notas con los grupos
+
+Hay dos preguntas distintas. `seleccionar.py` sugiere días para redescubrir historias. [cruzar.py](tools/recuerdos/cruzar.py) parte de lo que ya recuerdan y localiza pasajes candidatos. Se pueden correr por separado. Ambos leen los TXT de WhatsApp línea por línea y escriben fuera del proyecto. Los dos CSV son privados. No los distribuyan con el juego.
+
+Para esta pasada escriban **una anécdota por párrafo** de Word DOCX, o una por línea en TXT o Markdown. Si saben el día, comiencen con AAAA-MM-DD. Para un recuerdo sin fecha agreguen dos o tres palabras concretas, como un nombre de proyecto y un objeto. Mejor «girasol cuaderno» que «aquel día después de clases». Un párrafo sin título también sirve. No se leen imágenes, notas de voz, PDF ni el formato antiguo .doc.
+
+```bash
+python3 -B tools/recuerdos/cruzar.py \
+  --desde 2022-03-01 --hasta 2022-07-31 \
+  --nota ../archivo-privado/historias.docx --nota ../archivo-privado/dav.md \
+  --salida ../archivo-privado/cruces-1.csv \
+  ../archivo-privado/grupo-a.txt ../archivo-privado/grupo-b.txt
+```
+
+- `D2 P7` refiere al séptimo párrafo o línea del segundo documento. `C1 L320-331` localiza el pasaje en el primer chat. No reordenen los archivos hasta terminar de revisar.
+- **Fecha indicada** conserva el día dentro del semestre aunque nadie haya escrito. Se muestran los rangos completos de ese día. Una fecha del documento fuera del intervalo se omite.
+- **Por revisar** propone hasta dos días distintos por nota sin fecha. Cuenta palabras distintas de cinco letras o más, sin acentos, omitiendo algunos términos comunes. Exige al menos dos en una ventana de hasta 20 líneas del mismo chat y día. Los dos términos pueden estar en mensajes distintos. Una coincidencia tampoco confirma quién estaba ahí.
+- **Sin pista** conserva el número de la nota para el taller. Los apodos cortos, audios, sinónimos y chistes con faltas de ortografía se pueden perder. No inventen diálogos para tapar esos huecos.
+- Las parejas pueden aportar notas acordadas sin compartir la conversación privada. Los dos grupos bastan para empezar. No hay envío a servicios ni importación automática al juego.
+
+**Ensayo reproducible.** `python3 -B tools/recuerdos/test_seleccionar.py` verifica ambos comandos con material sintético. En un ensayo adicional de volumen con 150 días y dos TXT de 150 000 mensajes cada uno, se recuperó una pista sembrada en C2 L43830, una fecha explícita y una nota sin pista. Eso prueba el recorrido técnico. Para medir utilidad real, prueben con veinte recuerdos reservados de un semestre. Comparen las doce sugerencias sin fechas marcadas contra los doce días de mayor volumen y anoten cuántos episodios distintos rescatan, cuáles faltan y cuánto tardaron en revisarlos.
+
+### Del recuerdo a la escena
+
+Para cada finalista, escriban el lugar, qué quería cada persona, qué sabía solo una de ellas y qué decisión se puede jugar. Ensayen con alguien ajeno al grupo. Si necesita que se le explique el chiste, cambien la acción o la pista. Si una versión incomoda, retiren la ficha y su adaptación. Conserven fuera de Git quién aprobó cada versión y sus derivados.
+
+En la ficción de prueba `foto`, un cuaderno, un bus y un malentendido se reparten entre los cuatro. El jugador reúne las voces en la banca, deduce dónde buscar el remate y decide cómo guardar el reflejo. La versión depurada se escribe en `content/campus_story.gd` y el remate en `content/dialogue/ultima_hoja.dialogue`. El álbum obtiene la ilustración de los sprites del juego. Nunca necesita los TXT, ni el índice, ni una foto real.
+
 ## Ficha para el documento privado de recuerdos
 
 Copien una por evento. Al inicio usen A, B, C y D. La relación entre letras y personas se queda fuera de Git. Guarden solo las referencias necesarias y acuerden cuándo borrar los archivos de trabajo.
