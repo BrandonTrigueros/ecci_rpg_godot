@@ -6,6 +6,13 @@ func run() -> void:
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	add_child(_main)
 	await _frames(5)
+	var camera := _main._camera
+	for size: Vector2i in [Vector2i(1280,720),Vector2i(1440,810),Vector2i(1920,1080)]:
+		var height := camera.fit(size).y
+		var old_step := 32 * maxi(1,roundi(height/352.0))
+		var cells := 2 * FollowCamera.OFFSET.length() * tan(deg_to_rad(camera.fov)*0.5)
+		expect(cells < float(height)/old_step, "La cámara se alejó en %s" % size)
+	_main._fit_window()
 	var studio := _main.studio
 	expect(_main.weather.hour == 0, "Debe iniciar de mañana")
 	for actor: String in LastSheet.FRIENDS:
@@ -49,7 +56,14 @@ func run() -> void:
 		studio._steps.select(i)
 		studio._seed()
 		expect(Progress.episode.step == LastSheet.STEPS[i], "Hito incorrecto %d" % i)
-		await _frames(2)
+		var phone := preload("res://scenes/screens/grupo.tscn").instantiate() as Control
+		phone.size = Vector2(1280,650)
+		add_child(phone)
+		await _frames(4)
+		for panel: Control in [phone.get_node("%Chat"),phone.get_node("%Contacts")]:
+			var corner := panel.get_global_rect().end
+			expect(corner.x<=1280 and corner.y<=650, "Grupo fuera de pantalla en %s (%s)" % [Progress.episode.step,corner])
+		phone.free()
 	studio._rewind()
 	studio.restore()
 	expect(not Game.is_busy() and not studio.visible, "Bloqueo al salir")

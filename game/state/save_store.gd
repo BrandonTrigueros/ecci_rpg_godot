@@ -1,6 +1,6 @@
 class_name SaveStore extends RefCounted
 ## Formato en disco. Una lectura fallida bloquea la escritura sobre ese archivo.
-const VERSION := 2
+const VERSION := 3
 const SECTION := "partida"
 
 var path: String
@@ -43,6 +43,10 @@ func read(data: Dictionary) -> Error:
 		return ERR_FILE_CORRUPT
 	if data.get("episode") is not Dictionary or not LastSheet.valid(data.episode):
 		return ERR_FILE_CORRUPT
+	if version == 2:
+		_legacy = version
+		for spot: Dictionary in data.party.positions.values():
+			spot.at = _compact_position(spot.floor, spot.at)
 	var submissions := 0
 	for sheet: Dictionary in data.prints:
 		if sheet.get("task_id") is not String or sheet.get("episode", false) is not bool:
@@ -55,6 +59,31 @@ func read(data: Dictionary) -> Error:
 		return ERR_FILE_CORRUPT
 	_writable = true
 	return OK
+
+
+## El mobiliario se desplaza con su pared. Solo se comprime el centro libre.
+static func _compact_position(level: String, at: Vector3) -> Vector3:
+	if level == "campus":
+		# Dos árboles nuevos en el césped. Dejá libre el paso hacia la acera.
+		for trunk: Vector2 in [Vector2(10.7,10.5), Vector2(26.4,8.45)]:
+			if absf(at.x-trunk.x) < 1.22 and absf(at.z-trunk.y) < 1.0:
+				at.z = trunk.y + 1.05
+	if level not in ["first", "second"] or at.x < 0:
+		return at
+	if level == "second" and at.x >= 82:
+		at.z -= 2
+	elif at.z >= 7:
+		if level == "first" and at.z < 28 and at.x < 7:
+			at.x += 1.0 - smoothstep(2.9, 5.4, at.x)
+		at.z -= 2
+	elif at.z >= 0:
+		at.z -= 2.0 * clampf((at.z - 1.9) / 3.2, 0, 1)
+	elif level == "first" and at.z >= -18 and at.x >= 75:
+		if at.x < 82:
+			at.x -= smoothstep(78.5, 81.0, at.x)
+		if at.x >= 81 and at.z < -11:
+			at.z -= 2.0 * clampf((at.z + 16.1) / 3.2, 0, 1)
+	return at
 
 
 ## Los IDs originales coinciden con los nombres antiguos. Solo las impresiones

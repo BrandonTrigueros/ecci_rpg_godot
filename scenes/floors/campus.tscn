@@ -52,6 +52,7 @@ script = ExtResource("1")
 title = "Campus"
 outdoor = "grass"
 indoor = false
+camera_lead = 1.0
 
 [node name="front" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -61,6 +62,7 @@ size = Vector2i(46, 12)
 tile = "plaza"
 always_visible = true
 open_air = true
+wildflowers = true
 tile_overrides = Dictionary[Vector2i, String]({
 Vector2i(0, 0): "grass",
 Vector2i(0, 1): "grass",
@@ -425,6 +427,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.6, 0, 2.2)
 
 [node name="tree-6" parent="front" instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.4, 0, 8.2)
+
+[node name="tree-east" parent="front" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4, 0, 8.45)
+
+[node name="tree-west" parent="front" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, 10.5)
 
 [node name="hedge-1" parent="front" instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 11.2)
