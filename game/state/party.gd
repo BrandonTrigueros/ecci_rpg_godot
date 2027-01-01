@@ -18,7 +18,7 @@ static func valid(data: Dictionary, active: String) -> bool:
 	for id: Variant in data.positions:
 		var p: Variant = data.positions[id]
 		if id not in LastSheet.FRIENDS or p is not Dictionary or p.get("floor") is not String \
-				or not p.floor.is_valid_identifier() or not ResourceLoader.exists("res://scenes/floors/%s.tscn" % p.floor) \
+				or not CampusCatalog.available(p.floor) \
 				or p.get("at") is not Vector3 or not p.at.is_finite() \
 				or p.get("facing") is not int or p.facing < 0 or p.facing > 3 or p.get("room") is not String \
 				or p.get("speed") is not float or p.get("left") is not float:

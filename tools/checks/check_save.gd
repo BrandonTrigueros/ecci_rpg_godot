@@ -11,11 +11,13 @@ func run() -> void:
 	_check_rules()
 	_check_upgrade()
 	_check_version_one()
+	_check_version_two()
+	_check_retired_stops()
 	_check_incompatible()
 	Progress.store = old_store
 	Progress.character = previous_character
 	Progress.reset()
-	for suffix: String in ["", ".v0.bak", ".v1.bak", ".tmp"]:
+	for suffix: String in ["", ".v0.bak", ".v1.bak", ".v2.bak", ".v3.bak", ".tmp"]:
 		if FileAccess.file_exists(_path + suffix):
 			DirAccess.remove_absolute(_path + suffix)
 
@@ -90,6 +92,43 @@ func _check_version_one() -> void:
 	Progress.reset()
 	expect(Progress.load_game() == OK and Progress.snapshot() == saved, "Se perdió el progreso del formato 1")
 	expect(Progress.store.write(saved) == OK and FileAccess.get_file_as_bytes(_path + ".v1.bak") == original, "Falta el respaldo del formato 1")
+
+
+func _check_version_two() -> void:
+	var old := ConfigFile.new()
+	old.set_value("meta", "version", 2)
+	Progress.party.remember("player", "first", Vector3(4,0,28.5), 0, "Entrada")
+	Progress.party.remember("red", "second", Vector3(42,0,9), 0, "Tienda")
+	Progress.party.remember("purple", "first", Vector3(-5,0,4), 0, "101")
+	Progress.party.remember("marquito", "first", Vector3(45,0,3.5), 0, "Pasillo")
+	var saved := Progress.snapshot()
+	for key: String in saved:
+		old.set_value("partida", key, saved[key])
+	old.save(_path)
+	var original := FileAccess.get_file_as_bytes(_path)
+	expect(Progress.load_game() == OK, "Error al compactar pasillos")
+	var pos := Progress.party.positions
+	expect(pos.player.at.z == 26.5 and pos.red.at.z == 7 and pos.purple.at.z == 4 and pos.marquito.at.z == 2.5, "Posiciones antiguas mal trasladadas")
+	expect(Progress.store.write(Progress.snapshot()) == OK and FileAccess.get_file_as_bytes(_path + ".v2.bak") == original, "Falta respaldo del mapa anterior")
+
+
+func _check_retired_stops() -> void:
+	var old := ConfigFile.new()
+	old.set_value("meta", "version", 3)
+	for i in 4:
+		Progress.party.remember(LastSheet.FRIENDS[i], ["food","lucy","chou","subway"][i], Vector3.ZERO, 2, "Local")
+	var saved := Progress.snapshot().duplicate(true)
+	for key: String in saved:
+		old.set_value("partida", key, saved[key])
+	old.save(_path)
+	var original := FileAccess.get_file_as_bytes(_path)
+	expect(Progress.load_game() == OK, "No migró el barrio en pausa")
+	var spots: Array[Vector3] = []
+	for spot: Dictionary in Progress.party.positions.values():
+		expect(spot.floor == "campus" and spot.at.z == 15 and spot.at not in spots, "Llegada incorrecta")
+		spots.append(spot.at)
+	expect(spots.size() == 4 and Progress.money == saved.money, "Se perdió el grupo o su plata")
+	expect(Progress.store.write(Progress.snapshot()) == OK and FileAccess.get_file_as_bytes(_path + ".v3.bak") == original, "Falta respaldo v3")
 
 
 func _check_incompatible() -> void:

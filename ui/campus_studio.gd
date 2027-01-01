@@ -28,11 +28,8 @@ func _ready() -> void:
 	title.text = "TALLER     /     F2 para jugar"
 	title.add_theme_color_override("font_color", Color("ffd781"))
 	_box.add_child(title)
-	var floors := ResourceLoader.list_directory("res://scenes/floors")
-	floors.sort()
-	for file in floors:
-		if file.ends_with(".tscn"):
-			_floors.add_item(file.get_basename())
+	for file in CampusCatalog.files():
+		_floors.add_item(file.get_basename())
 	_floors.item_selected.connect(_fill_rooms)
 	_box.add_child(_floors)
 	_box.add_child(_rooms)
@@ -41,6 +38,7 @@ func _ready() -> void:
 		_steps.add_item(LastSheetText.GOAL[step])
 	_box.add_child(_steps)
 	_button("Ensayar hito desde cero", _seed)
+	_pair("Sol", _sun, "Profundidad", _depth)
 	_pair("Hora", _hour, "Lluvia", _rain)
 	_pair("Textura", _grain, "Audio", func() -> void: Game.main.audio.enabled = not Game.main.audio.enabled)
 	_pair("Colisiones", _toggle_lines, "Captura", _capture)
@@ -106,6 +104,8 @@ func restore() -> void:
 	weather.override_time = -1
 	weather.override_rain = -1
 	weather.texture_detail = true
+	weather.sun_enabled = true
+	weather.depth_enabled = true
 	_debug = false
 	Game.main.start_game()
 	toggle()
@@ -179,6 +179,16 @@ func _rain() -> void:
 	_refresh()
 
 
+func _sun() -> void:
+	Game.main.weather.sun_enabled = not Game.main.weather.sun_enabled
+	_refresh()
+
+
+func _depth() -> void:
+	Game.main.weather.depth_enabled = not Game.main.weather.depth_enabled
+	_refresh()
+
+
 func _grain() -> void:
 	Game.main.weather.texture_detail = not Game.main.weather.texture_detail
 	_refresh()
@@ -248,8 +258,10 @@ func _process(delta: float) -> void:
 		_draw_lines()
 	pan += Vector3(Input.get_axis("izquierda","derecha"),0,Input.get_axis("arriba","abajo")) * delta * 7
 	Game.main._camera.fov = clampf(Game.main._camera.fov + (int(Input.is_key_pressed(KEY_Q)) - int(Input.is_key_pressed(KEY_E))) * delta * 15, _zoom * 0.55, _zoom * 1.65)
+	Game.main.sync_optics()
 	var sky := Game.main.weather
 	_status.text = "%s · %s · %s · WASD / Q E\n" % [CampusStory.TIMES[sky.hour], "Lluvia" if sky.wet else "Seco", Progress.episode.step]
+	_status.text += "Sol %s · Planos %s · Textura %s\n" % ["sí" if sky.sun_enabled else "no", ("sí" if sky.depth_enabled else "no") if not Game.floor_node.indoor else "interior", "sí" if sky.texture_detail else "no"]
 	if is_instance_valid(_target) and Game.floor_node.is_ancestor_of(_target):
 		_status.text += str(Game.floor_node.get_path_to(_target)) + "\n"
 		var facts := CampusStory.facts(_target, sky.hour)

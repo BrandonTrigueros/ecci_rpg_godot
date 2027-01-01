@@ -1,7 +1,6 @@
 extends Check
 ## Los pisos en movimiento, con la física real acelerada: puertas, escaleras, personas y tráfico.
 
-const FLOORS := "res://scenes/floors"
 ## Cuántas veces más rápido que el juego.
 const SPEED_UP := 16
 const TICKS := 60
@@ -20,13 +19,13 @@ func run() -> void:
 	Engine.physics_ticks_per_second = TICKS * SPEED_UP
 	Engine.time_scale = SPEED_UP
 	Engine.max_physics_steps_per_frame = SPEED_UP * 4
-	for file in ResourceLoader.list_directory(FLOORS):
+	for file in CampusCatalog.files():
 		# Cada piso en su propio mundo, para que no choquen entre sí.
 		var world := SubViewport.new()
 		world.own_world_3d = true
 		world.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		add_child(world)
-		var floor_node: Floor = (load(FLOORS.path_join(file)) as PackedScene).instantiate()
+		var floor_node: Floor = (load(CampusCatalog.DIR.path_join(file)) as PackedScene).instantiate()
 		world.add_child(floor_node)
 		_floors[file.get_basename()] = floor_node
 	await _wait(0.2)

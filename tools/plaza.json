@@ -1,0 +1,8 @@
+[
+  {"name":"UCR-Pretil","floor":"pretil","x":23.5,"z":5.4,"hour":2,"wait":0.4},
+  {"name":"UCR-Fuente","floor":"pretil","x":13.09,"z":9.86,"hour":2,"wait":0.6},
+  {"name":"UCR-SinSol","floor":"pretil","x":13.09,"z":9.86,"hour":2,"sun":false,"wait":0.4},
+  {"name":"UCR-Sendero","floor":"pretil","x":31.3,"z":10.3,"hour":0,"wait":0.55},
+  {"name":"UCR-Parada","floor":"campus","x":26,"z":15,"hour":3,"wait":0.5},
+  {"name":"UCR-Album","screen":"album","progress":{"facts":{"foto":true,"foto/player":true,"foto/red":true,"foto/purple":true,"foto/marquito":true,"reflejo":true}},"wait":1.25}
+]

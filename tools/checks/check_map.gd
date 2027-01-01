@@ -1,13 +1,12 @@
 extends Check
 ## Los pisos sin moverse: muebles encimados o sin suelo, llegadas bloqueadas y lugares inalcanzables.
 
-const FLOORS := "res://scenes/floors"
 const REACH := 0.3
 
 
 func run() -> void:
-	for file in ResourceLoader.list_directory(FLOORS):
-		var floor_node: Floor = (load(FLOORS.path_join(file)) as PackedScene).instantiate()
+	for file in CampusCatalog.files():
+		var floor_node: Floor = (load(CampusCatalog.DIR.path_join(file)) as PackedScene).instantiate()
 		add_child(floor_node)
 		var obstacles := Obstacles.of(floor_node)
 		_check_furniture(floor_node, obstacles)

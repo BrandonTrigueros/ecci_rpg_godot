@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Script" path="res://render/plaza_model.gd" id="2"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="3"]
+
+[sub_resource type="BoxShape3D" id="0"]
+size = Vector3(1.54, 0.7, 0.75)
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(1.68, 0.7, 0.62)
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(1.54, 0.7, 0.75)
+
+[node name="pretil" type="StaticBody3D"]
+script = ExtResource("1")
+height = 0.7
+prompt = "Recordar la foto"
+dialogue = ExtResource("3")
+cue = "banca"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("2")
+design = 3
+
+[node name="Caja0" type="CollisionShape3D" parent="."]
+position = Vector3(-1.61, 0.35, -0.22)
+shape = SubResource("0")
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("1")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(1.61, 0.35, -0.22)
+shape = SubResource("2")

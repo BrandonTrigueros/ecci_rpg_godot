@@ -8,12 +8,33 @@ var _main: Main
 
 func _ready() -> void:
 	Progress.saving = false
+	Progress.reset()
 	var arguments := OS.get_cmdline_user_args()
-	var shots: Array = JSON.parse_string(FileAccess.get_file_as_string(arguments[0]))
+	if arguments.size() != 2 or DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(arguments[1])) != OK:
+		printerr("Indicá lista.json y la carpeta de destino.")
+		get_tree().quit(1)
+		return
+	var shots: Variant = JSON.parse_string(FileAccess.get_file_as_string(arguments[0]))
+	if shots is not Array or shots.is_empty():
+		printerr("Se necesita una lista de capturas.")
+		get_tree().quit(1)
+		return
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	_main.audio.enabled = false
 	add_child(_main)
 	for shot: Dictionary in shots:
+		if not shot.has("name") or shot.name is not String or not shot.name.is_valid_filename() \
+				or (shot.has("floor") and not CampusCatalog.available(shot.floor)):
+			printerr("Nombre o piso de captura inválido.")
+			get_tree().quit(1)
+			return
 		await _take(shot, arguments[1])
+	if _main.screens._current and not _main.screens._fading:
+		_main.screens._current.close()
+		await get_tree().create_timer(0.75).timeout
+	_main.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	get_tree().quit()
 
 
@@ -29,6 +50,13 @@ func _take(shot: Dictionary, folder: String) -> void:
 			"items", "sheets": Progress.inventory.set(field, value)
 			"files", "tasks", "grades", "circuits", "prints": Progress.academics.set(field, value)
 			_: Progress.set(field, value)
+	var sky := _main.weather
+	sky.override_time = int(shot.get("hour", -1))
+	sky.override_rain = int(shot.get("rain", -1))
+	sky.sun_enabled = shot.get("sun", true)
+	sky.depth_enabled = shot.get("depth", true)
+	sky.texture_detail = shot.get("detail", true)
+	sky.refresh(_main._light, _main.audio, true)
 	if shot.has("screen"):
 		Game.open_screen(shot.screen)
 	if shot.has("eval"):
@@ -45,5 +73,9 @@ func _take(shot: Dictionary, folder: String) -> void:
 			await get_tree().process_frame
 		await get_tree().create_timer(0.45).timeout
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(folder.path_join("%s.png" % shot.name))
+	var error := get_viewport().get_texture().get_image().save_png(folder.path_join("%s.png" % shot.name))
+	if error != OK:
+		push_error("No se guardó %s" % shot.name)
+		get_tree().quit(1)
+		return
 	print("%s: %d fps" % [shot.name, Engine.get_frames_per_second()])

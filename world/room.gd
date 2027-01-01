@@ -13,6 +13,10 @@ class_name Room extends Node3D
 @export var closed := false
 ## Al aire libre: sin muros en su contorno.
 @export var open_air := false
+## Hierba baja sin colisión, generada solo en las celdas de césped.
+@export var wildflowers := false
+## Manchas de jardín en celdas locales. Una baldosa individual tiene prioridad.
+@export var lawns: Array[Rect2i] = []
 ## Celdas con otra baldosa: Vector2i -> nombre.
 @export var tile_overrides: Dictionary[Vector2i, String] = {}
 
@@ -23,4 +27,10 @@ func rect() -> Rect2i:
 
 
 func tile_at(cell: Vector2i) -> String:
-	return tile_overrides.get(cell - rect().position, tile)
+	var local := cell - rect().position
+	if tile_overrides.has(local):
+		return tile_overrides[local]
+	for lawn in lawns:
+		if lawn.has_point(local):
+			return "grass"
+	return tile

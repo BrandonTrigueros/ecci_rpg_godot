@@ -3,6 +3,8 @@ class_name Prop extends StaticBody3D
 ## Mueble u objeto. El modelo y las cajas de colisión son nodos hijos de su escena.
 ## Para que se pueda usar basta con llenar `prompt` y un diálogo o una pantalla.
 
+## Follaje o toldos que tapan al personaje más allá de la base física.
+@export_range(0,2,0.05) var overhang := 0.0
 @export var height := 1.0
 ## Módulo de pared: sustituye tantas celdas de muro como indique. 0 si es un mueble.
 @export var wall_width := 0

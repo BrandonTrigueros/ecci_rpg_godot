@@ -1,7 +1,7 @@
 class_name Main extends Node
 ## Une todo: el piso actual, el jugador, la cámara y la interfaz.
 
-const FLOORS := "res://scenes/floors/%s.tscn"
+const FLOORS := CampusCatalog.DIR + "/%s.tscn"
 const CLINIC_COST := 500
 
 @export var start_floor := "first"
@@ -117,6 +117,7 @@ func _place_friends(scene: Floor, floor_id: String) -> void:
 
 
 func load_floor(id: String, meeting := "") -> void:
+	assert(CampusCatalog.available(id), "Piso inactivo: " + id)
 	if Game.floor_node:
 		Game.floor_node.free()
 	var scene: Floor = (load(FLOORS % id) as PackedScene).instantiate()
@@ -130,7 +131,9 @@ func load_floor(id: String, meeting := "") -> void:
 		scene.traffic.player_hit.connect(_on_player_hit)
 	weather.refresh(_light, audio, true)
 	_shade.setup(scene)
-	_fader.setup(scene)
+	_camera.compose(not scene.indoor)
+	_fit_window()
+	_fader.setup(scene, _camera.offset)
 
 
 ## Funde a negro, cambia de piso y aparece en uno de sus portales.
@@ -226,8 +229,8 @@ func _process(delta: float) -> void:
 	var at := _player.get_global_transform_interpolated().origin
 	if studio and studio.visible:
 		at += studio.pan
-	_camera.follow(at, delta)
-	_light.position = _camera.position - FollowCamera.OFFSET
+	_camera.follow(at + Vector3.FORWARD * _floor().camera_lead, delta)
+	_light.position = _camera.position - _camera.offset
 	_dust.follow(at, delta)
 	_shade.update(_player.place(), delta)
 	_fader.update(_player.place(), _player.height(), delta)
@@ -241,8 +244,10 @@ func _process(delta: float) -> void:
 	_here = null if Game.is_busy() else Interaction.nearest(_floor(), _player)
 	var feet := _camera.unproject_position(at + Vector3(0, _player.height(), 0.35))
 	var prompt := Interaction.label(_here) if _here else ""
-	if _here is Prop and _here.cue == "sofa" and _here.get_parent().name == "hall":
-		prompt = "Recordar con %s" % _player.person.name
+	if _here is Prop:
+		var memory := CampusStory.memory_id(_here, weather.hour)
+		if memory:
+			prompt = "Recordar con %s  ·  %d/4" % [_player.person.name, CampusStory.count(memory)]
 	hud.show_prompt(prompt, feet / Vector2(_view.size) * _picture.size)
 
 
@@ -305,12 +310,12 @@ func _on_screen_toggled(open: bool) -> void:
 
 func _put_player(at: Vector3, facing: int) -> void:
 	_player.put(at, facing)
-	_camera.jump_to(at)
+	_camera.jump_to(at + Vector3.FORWARD * _floor().camera_lead)
 	_shade.update(_player.place(), 0.0, true)
 
 
 func _bus_portal() -> Portal:
-	return _floor().portals.filter(func(portal: Portal) -> bool: return portal.only_by_code)[0]
+	return _floor().find_portal("bus")
 
 
 func _floor() -> Floor:
@@ -319,4 +324,10 @@ func _floor() -> Floor:
 
 func _fit_window() -> void:
 	_view.size = _camera.fit(get_window().size)
-	(_picture.material as ShaderMaterial).set_shader_parameter("half_view", tan(deg_to_rad(_camera.fov / 2)))
+	sync_optics()
+
+
+func sync_optics() -> void:
+	var optics := _picture.material as ShaderMaterial
+	optics.set_shader_parameter("half_view", tan(deg_to_rad(_camera.fov / 2)))
+	optics.set_shader_parameter("slope", _camera.offset.z / _camera.offset.y)

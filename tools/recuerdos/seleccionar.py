@@ -47,7 +47,7 @@ class Day:
                 + min(4, len(self.speakers)) + min(2, self.messages // 30))
 
 
-def read_chat(path, source, days, start, end, month_first=False):
+def read_chat(path, source, days, start, end, month_first=False, observe=None):
     current = None
     recognized = 0
     with path.open(encoding="utf-8-sig") as stream:
@@ -57,6 +57,8 @@ def read_chat(path, source, days, start, end, month_first=False):
             if not match:
                 if current is not None:
                     current.scan(line)
+                    if observe:
+                        observe(when, source, line_no, line)
                     current.lines[source][1] = line_no
                 continue
             current = None
@@ -77,6 +79,8 @@ def read_chat(path, source, days, start, end, month_first=False):
             current.speakers.add(author.strip().casefold())
             current.lines.setdefault(source, [line_no, line_no])[1] = line_no
             current.scan(message)
+            if observe:
+                observe(when, source, line_no, message)
     if not recognized:
         raise ValueError(f"Chat {source} sin mensajes reconocidos. Revisá el formato del TXT.")
     return recognized

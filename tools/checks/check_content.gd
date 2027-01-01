@@ -1,7 +1,6 @@
 extends Check
 ## Que todo lo que se nombra exista: pantallas, diálogos, páginas y portales. Además abre cada pantalla.
 
-const FLOORS := "res://scenes/floors"
 const SCREENS := "res://scenes/screens"
 const DIALOGUES := "res://content/dialogue"
 const OPENS_SCREEN := r"Game\.open_screen\(\"(\w+)\"\)"
@@ -23,6 +22,7 @@ func run() -> void:
 			if resource is Item:
 				expect(resource.price >= 0, "Precio negativo en %s" % file)
 	_check_floors()
+	_check_memories()
 	_check_dialogues()
 	_check_pages()
 	await _check_screens()
@@ -37,11 +37,25 @@ func _check_id(seen: Dictionary, id: String, location: String) -> void:
 		seen[id] = location
 
 
+func _check_memories() -> void:
+	var events := {}
+	for rule: Dictionary in CampusStory.EVENTS:
+		expect(not events.has(rule.id), "Evento duplicado " + rule.id)
+		events[rule.id] = rule.action
+		if rule.action == "memory":
+			expect(CampusStory.MEMORIES.has(rule.id), "Recuerdo sin voces " + rule.id)
+	for id: String in CampusStory.MEMORIES:
+		expect(events.get(id) == "memory", "Recuerdo sin evento " + id)
+		for field: String in ["title","place","together"] + Array(LastSheet.FRIENDS):
+			var value: Variant = CampusStory.MEMORIES[id].get(field)
+			expect(value is String and not value.strip_edges().is_empty(), "Falta %s en %s" % [field,id])
+
+
 func _check_floors() -> void:
 	var boards := {}
 	var floors: Dictionary[String, Floor] = {}
-	for file in ResourceLoader.list_directory(FLOORS):
-		var item: Floor = (load(FLOORS.path_join(file)) as PackedScene).instantiate()
+	for file in CampusCatalog.files():
+		var item: Floor = (load(CampusCatalog.DIR.path_join(file)) as PackedScene).instantiate()
 		item.process_mode = PROCESS_MODE_DISABLED
 		add_child(item)
 		floors[file.get_basename()] = item
@@ -52,7 +66,16 @@ func _check_floors() -> void:
 		for portal in floors[id].portals:
 			var exists := floors.has(portal.target_floor) and floors[portal.target_floor].find_portal(portal.target_portal)
 			expect(exists, "%s: el portal %s lleva a %s/%s, que no existe" % [id, portal.name, portal.target_floor, portal.target_portal])
+			if exists and portal.only_by_code:
+				var other: Portal = floors[portal.target_floor].find_portal(portal.target_portal)
+				var group := other.get_node_or_null("Grupo")
+				expect(other.only_by_code and other.target_floor == id, "%s: falta el regreso en bus" % id)
+				if id == "campus":
+					expect(group != null and group.get_child_count() == LastSheet.FRIENDS.size()-1, "Faltan asientos al final de La última hoja")
 		for prop in floors[id].usable:
+			if prop.cue == "bus":
+				var bus := floors[id].find_portal("bus")
+				expect(bus != null and bus.only_by_code and floors[id].traffic != null, "%s: parada sin portal bus o tráfico" % id)
 			var works := prop.screen != "" or prop.dialogue != null or (prop.get_script() as Script) != preload("res://world/prop.gd")
 			expect(works, "%s: %s tiene texto, pero no hace nada" % [id, prop.name])
 			if prop.screen:

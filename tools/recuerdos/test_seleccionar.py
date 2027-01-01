@@ -4,6 +4,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from zipfile import ZipFile
+from cruzar import Clues
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -44,6 +46,47 @@ class IndexTest(unittest.TestCase):
         for fragment in ["Persona", "SECRETO", "grupo.txt", "jajaja", "Te espero"]:
             self.assertNotIn(fragment, text)
         self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+
+    def test_intersection_private(self):
+        notes = self.work / "casos.docx"
+        with ZipFile(notes, "w") as z:
+            z.writestr("word/document.xml",
+                       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                       '<w:p><w:r><w:t>PROYECTO </w:t></w:r><w:r><w:t>sécreto</w:t></w:r></w:p>'
+                       '<w:p><w:r><w:t>2024-03-19 Todavía sin mensajes</w:t></w:r></w:p>'
+                       '</w:document>')
+        other = self.work / "otro.md"
+        other.write_text("Anécdota desconocida\n", encoding="utf-8")
+        result = self.work / "cruces.csv"
+        cmd = [sys.executable, "-B", str(Path(__file__).with_name("cruzar.py")),
+               "--desde", "2024-03-01", "--hasta", "2024-03-31",
+               "--nota", str(notes), "--nota", str(other),
+               "--salida", str(result), str(self.one), str(self.two)]
+        subprocess.run(cmd, capture_output=True, check=True)
+        text = result.read_text(encoding="utf-8-sig")
+        rows = list(csv.DictReader(text.splitlines()))
+        self.assertEqual([r["tipo"] for r in rows], ["fecha indicada", "por revisar", "sin pista"])
+        self.assertEqual(rows[1]["chat_y_líneas"], "C1 L1-1")
+        self.assertEqual(rows[1]["coincidencias"], "2")
+        self.assertEqual(rows[2]["nota"], "D2 P1")
+        self.assertNotIn("secreto", text.casefold())
+        self.assertNotIn("Persona", text)
+        self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+
+    def test_limits(self):
+        notes = self.work / "anecdotas.txt"
+        notes.write_text("Jueves garrafones limonada\n", encoding="utf-8")
+        c = Clues([notes], date.min, date.max)
+        d = date(2024, 3, 1)
+        c.observe(d, 1, 1, "Jueves")
+        c.observe(d, 1, 21, "garrafones")
+        c.observe(d, 2, 1, "limonada")
+        self.assertFalse(c.best["D1 P1"])
+        for i in range(2, 7):
+            c.observe(date(2024, 3, i), 2, i, "jueves garrafones")
+        self.assertEqual(len(c.best["D1 P1"]), 2)
+        c.observe(date(2024, 3, 6), 2, 7, "limonada")
+        self.assertEqual(c.best["D1 P1"][date(2024, 3, 6)][0], 3)
 
     def test_quiet_and_anchor(self):
         days = defaultdict(Day)

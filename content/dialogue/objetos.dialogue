@@ -43,7 +43,7 @@ if Game.floor_id() == "campus" and Progress.episode.step == "bus"
 	- Todavía no
 	=> END
 if Game.floor_id() == "campus"
-	Yo: Ahí viene el bus interno. ¿Voy a la calle de comidas?
+	Yo: Ahí viene el bus interno. ¿Voy al Pretil? También puedo ir a pie por la acera de la izquierda.
 	- Subir
 		do Game.ride_bus()
 	- Mejor camino
@@ -168,4 +168,12 @@ Yo: Bloqueado: en construcción. Fecha de entrega: "pronto".
 
 ~ obra_2
 Yo: Se oye un taladro, pero nunca he visto a nadie trabajando.
+=> END
+
+~ banca
+Yo: Hay un cuaderno abierto en la banca.
+=> END
+
+~ cisne
+Yo: Desde aquí la fuente refleja la plaza entera.
 => END

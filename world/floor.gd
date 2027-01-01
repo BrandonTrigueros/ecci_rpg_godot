@@ -4,6 +4,7 @@ class_name Floor extends Node3D
 ## los muros, el suelo y las colisiones del contorno se generan a partir de ellos.
 
 const OUTDOOR_MARGIN := 26
+const Garden := preload("res://render/garden_mesh.gd")
 const WALL_MODELS: Dictionary[WallBuilder.Kind, PackedScene] = {
 	WallBuilder.Kind.TALL: preload("res://assets/models/wall_1x1.glb"),
 	WallBuilder.Kind.LOW: preload("res://assets/models/lowWall_1x1.glb"),
@@ -15,6 +16,8 @@ const WALL_MODELS: Dictionary[WallBuilder.Kind, PackedScene] = {
 @export_enum("none", "grass", "plaza", "sidewalk") var outdoor := "none"
 ## Dentro de un edificio la luz es de lámpara; fuera, de sol.
 @export var indoor := true
+## Adelanto del encuadre hacia el norte, en celdas. No desplaza al jugador.
+@export_range(0,2,0.1) var camera_lead := 0.0
 @export_tool_button("Regenerar muros y suelos") var _rebuild_button := rebuild
 
 var rooms: Array[Room] = []
@@ -170,11 +173,35 @@ func _build_ground() -> void:
 			holes.append(item.hole_rect())
 	for room in rooms:
 		var own := holes.filter(func(hole: Rect2) -> bool: return Rect2(room.rect()).intersects(hole))
-		_generated.add_child(GroundPainter.create(room.rect(), room.tile_at, own))
+		var bases: Array[Rect2] = []
+		if not indoor:
+			for prop in props:
+				if prop.get_parent() == room and prop.height > 0.22:
+					bases.append_array(prop.bounds())
+		_generated.add_child(GroundPainter.create(room.rect(), room.tile_at, own, GroundPainter.TILE_PIXELS, bases))
+		if room.wildflowers:
+			_grow_grass(room)
 	if outdoor != "none":
 		var around := GroundPainter.create(bounds().grow(OUTDOOR_MARGIN), func(_cell: Vector2i) -> String: return outdoor, [], 16)
 		around.position.y = -0.03
 		_generated.add_child(around)
+
+
+func _grow_grass(room: Room) -> void:
+	var cells: Array[Vector2i] = []
+	for x in room.size.x:
+		for z in room.size.y:
+			var cell := Vector2i(x,z) + room.rect().position
+			if room.tile_at(cell) == "grass":
+				cells.append(cell)
+	if cells.is_empty():
+		return
+	var g := Garden.new(1981)
+	g.meadow(cells)
+	var patch := MeshInstance3D.new()
+	patch.mesh = g.finish()
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_generated.add_child(patch)
 
 
 func _rebuild_if_changed() -> void:
@@ -185,12 +212,12 @@ func _rebuild_if_changed() -> void:
 
 ## Resumen de todo lo que afecta a muros y suelos.
 func _signature() -> int:
-	var parts: Array = [outdoor]
+	var parts: Array = [outdoor,indoor]
 	for room in rooms:
-		parts.append([room.rect(), room.tile, room.open_air, room.tile_overrides.hash()])
+		parts.append([room.rect(), room.tile, room.open_air, room.wildflowers, room.lawns.hash(), room.tile_overrides.hash()])
 	for doorway in doorways:
 		parts.append(doorway.line())
 	for prop in props:
-		if prop.wall_width > 0 or prop is Stairs:
+		if not indoor or prop.wall_width > 0 or prop is Stairs:
 			parts.append(prop.global_position)
 	return hash(parts)

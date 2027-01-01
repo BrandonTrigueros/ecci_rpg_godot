@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1"]
+[ext_resource type="Script" path="res://render/plaza_model.gd" id="2"]
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="3"]
+
+[sub_resource type="BoxShape3D" id="0"]
+size = Vector3(3.92, 3.3, 1.28)
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(3.36, 3.3, 2.46)
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(2.46, 3.3, 3.36)
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(1.28, 3.3, 3.92)
+
+[node name="cisne" type="StaticBody3D"]
+script = ExtResource("1")
+height = 3.3
+prompt = "Mirar el reflejo"
+dialogue = ExtResource("3")
+cue = "cisne"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("2")
+design = 2
+
+[node name="Caja0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("0")
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("1")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("2")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("3")
+
+[node name="Reflejo" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.6, 0)
+light_color = Color(0.39, 0.96, 0.93, 1)
+light_energy = 0.47
+omni_range = 3.6

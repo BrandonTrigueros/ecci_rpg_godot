@@ -9,6 +9,10 @@ var rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	# Las capturas automáticas no necesitan crear seis pistas que nunca se oyen.
+	if not enabled:
+		set_process(false)
+		return
 	rng.seed = 926
 	var music: AudioStreamOggVorbis = load("res://assets/audio/campo.ogg")
 	music.loop = true
