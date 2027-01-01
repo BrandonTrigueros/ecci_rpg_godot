@@ -226,7 +226,7 @@ func _process(delta: float) -> void:
 	var at := _player.get_global_transform_interpolated().origin
 	if studio and studio.visible:
 		at += studio.pan
-	_camera.follow(at, delta)
+	_camera.follow(at + Vector3.FORWARD * _floor().camera_lead, delta)
 	_light.position = _camera.position - FollowCamera.OFFSET
 	_dust.follow(at, delta)
 	_shade.update(_player.place(), delta)
@@ -305,7 +305,7 @@ func _on_screen_toggled(open: bool) -> void:
 
 func _put_player(at: Vector3, facing: int) -> void:
 	_player.put(at, facing)
-	_camera.jump_to(at)
+	_camera.jump_to(at + Vector3.FORWARD * _floor().camera_lead)
 	_shade.update(_player.place(), 0.0, true)
 
 

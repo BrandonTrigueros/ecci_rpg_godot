@@ -13,6 +13,8 @@ class_name Room extends Node3D
 @export var closed := false
 ## Al aire libre: sin muros en su contorno.
 @export var open_air := false
+## Hierba baja sin colisión, generada solo en las celdas de césped.
+@export var wildflowers := false
 ## Celdas con otra baldosa: Vector2i -> nombre.
 @export var tile_overrides: Dictionary[Vector2i, String] = {}
 

@@ -56,6 +56,10 @@ func refresh(light: Sunlight, audio: CampusAudio, force := false) -> void:
 	light.set_indoor(_floor.indoor)
 	var sun := light._sun
 	sun.light_color = sun.light_color.lerp([Color("ffe7ba"),Color("ffefcf"),Color("ff985e"),Color("829dda")][hour], 0.43 if _floor.indoor else 0.86)
+	if not _floor.indoor:
+		var directions := [Vector3(-13,14,-2.4), Vector3(-8,17,4), Vector3(14,9,3), Vector3(7,13,-5)]
+		sun.look_at_from_position(directions[hour], Vector3.ZERO)
+		sun.shadow_opacity = 0.54 if wet else 0.89
 	if wet:
 		sun.light_color = sun.light_color.lerp(Color("a9ccef"), 0.55)
 	sun.light_energy *= [0.94,1.0,0.82,0.58 if _floor.indoor else 0.21][hour] * (0.78 if wet else 1.0)

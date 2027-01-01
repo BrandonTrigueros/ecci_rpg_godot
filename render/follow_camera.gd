@@ -1,9 +1,9 @@
 class_name FollowCamera extends Camera3D
-## Cámara con ángulo fijo. A la altura del jugador cada píxel de las texturas ocupa píxeles enteros.
+## Cámara con ángulo fijo. Conserva los encuadres más cerrados al escalar la ventana.
 
 const OFFSET := Vector3(0, 15, 13.229)
-const PIXELS_PER_CELL := 32
-const TARGET_CELLS_HIGH := 11
+const TARGET_CELLS_HIGH := 10.0
+const ZOOM := 1.1
 const FOLLOW_RATE := 8.0
 ## Alto interno aproximado: la imagen se dibuja así y se amplía por un factor entero.
 const TARGET_PIXELS_HIGH := 720.0
@@ -19,8 +19,11 @@ func _ready() -> void:
 func fit(window: Vector2i) -> Vector2i:
 	var factor := maxi(1, roundi(window.y / TARGET_PIXELS_HIGH))
 	var pixels_high := ceili(float(window.y) / factor)
-	var pixels_per_cell := PIXELS_PER_CELL * maxi(1, roundi(float(pixels_high) / (TARGET_CELLS_HIGH * PIXELS_PER_CELL)))
-	fov = rad_to_deg(2 * atan(half_view(float(pixels_high) / pixels_per_cell)))
+	# A 1080p, por ejemplo, se renderizan 540 líneas. No alejar la cámara
+	# al pasar de 8.44 celdas visibles a la nueva referencia de diez.
+	var step := maxi(1, roundi(pixels_high / (11.0 * 32))) * 32
+	var cells := minf(TARGET_CELLS_HIGH, pixels_high / (step * ZOOM))
+	fov = rad_to_deg(2 * atan(half_view(cells)))
 	return Vector2i(ceili(float(window.x) / factor), pixels_high)
 
 

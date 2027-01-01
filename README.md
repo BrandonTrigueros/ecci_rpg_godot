@@ -106,12 +106,22 @@ godot --headless --path . res://tools/validate.tscn -- contenido mapa recorrido
 
 Para pedir el cambio a un agente, indicá piso, ruta del nodo, desplazamiento y límites. Por ejemplo, «En `first.tscn` mové `lab101/printer` 0,5 m al oeste. Conservá su giro, su interacción y el resto del piso. Revisá el diff y validá contenido, mapa y recorrido».
 
+### Referencia visual del campus
+
+Usá la sala `front` de [campus.tscn](scenes/floors/campus.tscn) como punto de comparación. Desde F2 viajá al frente de la ECCI y compará mañana, atardecer y lluvia desde el sendero a la parada. Probá también el paso entre el jardín y la puerta con la cámara en movimiento.
+
+- **Silueta y capas.** Separá los volúmenes de concreto, ladrillo y vidrio. En la entrada, los listones de madera proyectan sombra sobre el acceso y las letras iluminadas identifican el edificio. Reservá el mayor contraste para la puerta, la señalización y los personajes.
+- **Maquetas.** En [campus_model.gd](render/campus_model.gd) cada elemento combina piezas de [garden_mesh.gd](render/garden_mesh.gd) en una superficie reutilizable. El nodo Modelo vive dentro de la escena del objeto. Para moverlo, mové el padre junto con sus cajas de colisión. Al añadir materiales mantené sincronizados el enum de acabados y [world_surface.gdshaderinc](render/world_surface.gdshaderinc).
+- **Materiales.** El suelo usa muestras de 32 píxeles por celda con semilla fija. `wildflowers` añade hierbas transitables sobre el césped. Los árboles y las jardineras tienen colisión y sombra. Para cambiar el acabado de los modelos GLB consultá [import_model.gd](tools/import_model.gd). Si conservás una caché de importación anterior, reimportá los GLB afectados desde Godot.
+- **Encuadre.** Los pasillos principales miden cinco celdas y los tramos norte y sur del primer piso, seis. Dejá libres los giros y los puntos de interacción. `camera_lead` en cada piso desplaza el centro de la vista hacia la fachada. La referencia del campus es una celda.
+- **Interfaz.** [campus_style.gd](ui/campus_style.gd) reúne colores y marcos. En el grupo la voz activa se alinea a la derecha. Para incluir un retrato en CHATS usá el nombre del personaje seguido de tres espacios y el mensaje. Una línea sin autor conocido se muestra como texto.
+
 ### Identidad y guardado
 
 - En `content/people/`, `content/items/` y `content/tasks/`, `stable_id` es la identidad de cada recurso. Para crear uno por duplicación, cambiá esa clave. Para renombrar un archivo, mantenela. Usá letras, números y guiones bajos. Mantené las referencias de Godot al mover recursos. Cada instancia de pizarra necesita un `board_id` único y permanente.
 - La ruta `file` de una tarea identifica el archivo que ve el estudiante. Mantenela estable para recuperar el código del estudiante. Cada tarea necesita también `tools/solutions/<stable_id>.tres`. Duplicá [este ejemplo](tools/solutions/hola.tres), ajustá el texto exacto `placeholder`, los bloques ordenados `lines` y las pruebas opcionales `variants`. Las soluciones quedan fuera de la exportación. Las habilidades de calificación nuevas sí requieren programar su regla.
 - `Progress` coordina las acciones. [Wallet](game/state/wallet.gd), [Inventory](game/state/inventory.gd) y [AcademicProgress](game/state/academic_progress.gd) contienen las reglas. Usá las acciones de `Progress` para modificar la partida desde pantallas o diálogos. Así una compra se guarda entera.
-- [SaveStore](game/state/save_store.gd) lee `user://partida.cfg`. Al guardar por primera vez una partida antigua, conserva el original en `user://partida.cfg.v0.bak` o `user://partida.cfg.v1.bak` y escribe la versión 2. El protagonista anterior conserva su inventario y su saldo. Los demás aparecen en sus posiciones iniciales. Las claves históricas siguen vigentes. Un archivo incompatible o de versión posterior queda protegido contra sobrescritura. Si ocurre, conservá una copia y abrilo con una versión compatible antes de seguir jugando.
+- [SaveStore](game/state/save_store.gd) lee `user://partida.cfg`. Al guardar por primera vez una partida antigua, conserva el original con el sufijo `.v0.bak`, `.v1.bak` o `.v2.bak` y escribe la versión 3. Al migrar desde la versión 2 se ajustan las posiciones de los cuatro personajes al nuevo ancho de los pasillos y a los árboles del campus. Las versiones anteriores conservan el inventario y el saldo del protagonista inicial. Las claves históricas siguen vigentes. Un archivo incompatible o de versión posterior queda protegido contra sobrescritura. Si ocurre, conservá una copia y abrilo con una versión compatible antes de seguir jugando.
 
 La [propuesta de campaña](PROPUESTA_RPG.md) distingue el episodio disponible de los sistemas futuros. La [guía de recuerdos](RECUERDOS.md) incluye la herramienta opcional para buscar fechas en archivos privados fuera de Git.
 
@@ -121,7 +131,7 @@ La [propuesta de campaña](PROPUESTA_RPG.md) distingue el episodio disponible de
 godot --headless --path . res://tools/validate.tscn
 ```
 
-Encuentra muebles encimados, salas o puertas bloqueadas, recorridos que atraviesan cosas, diálogos o pantallas que no existen y tareas sin solución; además juega una partida corta. También comprueba las migraciones de partidas. Para revisar solo una parte, agregá al final `-- contenido`, `-- tareas`, `-- mapa`, `-- recorrido`, `-- guardado`, `-- episodio` o `-- partida`.
+Encuentra muebles encimados, salas o puertas bloqueadas, recorridos que atraviesan cosas, diálogos o pantallas que no existen y tareas sin solución; además juega una partida corta. También comprueba las migraciones de partidas. Para revisar solo una parte, agregá al final `-- contenido`, `-- tareas`, `-- mapa`, `-- recorrido`, `-- guardado`, `-- campus`, `-- episodio` o `-- partida`.
 
 ## Generar el juego para publicar
 

@@ -15,7 +15,7 @@ func set_indoor(indoor: bool) -> void:
 		_set_sky(Color("dfe9f2"), Color("a7a3a6"), 1.5)
 	else:
 		# Al aire libre: sol bajo desde el noroeste, que alarga las sombras hacia la cámara.
-		_aim(_sun, Vector3(-11, 11, -7), Color("ffe0a8"), 2.5)
+		_aim(_sun, Vector3(-13, 14, -2.4), Color("ffe0a8"), 2.17)
 		_sun.shadow_opacity = 1.0
 		_sun.shadow_blur = 0.6
 		_bounce.light_energy = 0.85 / PI
