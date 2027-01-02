@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Memory" format=3]
+
+[ext_resource type="Script" path="res://game/memory.gd" id="1"]
+[ext_resource type="Resource" path="res://content/dialogue/recuerdos.dialogue" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/postcards/barquitos.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+stable_id = "barquitos"
+title = "La carrera de barquitos"
+order = 3
+floor_id = "quebrada"
+room = "ribera"
+object = "barquito"
+place = "El puente amarillo de la quebrada"
+player = "Hicimos cuatro barquitos con las hojas que salieron malas. El mío iba ganando hasta que lo agarró una piedra."
+red = "El mío no se hundió. Se fue por debajo. Es distinto."
+purple = "Le puse cinta por todo lado para que no se mojara. Pesaba tanto que ni arrancó."
+marquito = "El mío llegó de primero a la meta. Nadie preguntó de qué lado del puente lo solté."
+together = "Tres barquitos salieron de arriba. El de Marquito salió de la meta. Por eso fue el único que llegó."
+dialogue = ExtResource("2")
+ending = "carrera"
+reward = "carrera"
+postcard = ExtResource("3")
+captions = Dictionary[String, String]({
+"gana_marquito": "Primer lugar: Marquito, sin correr",
+"gana_purple": "Primer lugar: BT, el único seco",
+"gana_red": "Primer lugar: Dav, por debajo",
+"gana_player": "Primer lugar: la piedra. Segundo: Jose"
+})

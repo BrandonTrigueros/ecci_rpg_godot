@@ -10,6 +10,7 @@ var _rooms := OptionButton.new()
 var _floors := OptionButton.new()
 var _steps := OptionButton.new()
 var _status := Label.new()
+var _look := LookPanel.new()
 var _debug := false
 var _target: Prop
 var _zoom := 0.0
@@ -48,6 +49,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_font_size_override("font_size", 17)
 	_box.add_child(_status)
+	add_child(_look)
 
 
 func _button(label: String, action: Callable, parent: Container = null) -> void:
@@ -107,6 +109,7 @@ func restore() -> void:
 	weather.sun_enabled = true
 	weather.depth_enabled = true
 	_debug = false
+	_look.undo_all()
 	Game.main.start_game()
 	toggle()
 
@@ -155,7 +158,7 @@ func _travel() -> void:
 		for z in room.size.y:
 			candidates.append(Vector2(room.rect().position) + Vector2(x + 0.5, z + 0.5))
 	candidates.sort_custom(func(a: Vector2,b: Vector2) -> bool: return a.distance_squared_to(center) < b.distance_squared_to(center))
-	var obstacles := Game.floor_node.outline.duplicate()
+	var obstacles := Game.floor_node.outline + Game.floor_node.cuts
 	for prop in Game.floor_node.props:
 		obstacles.append_array(prop.bounds())
 	for npc in Game.floor_node.npcs:
@@ -200,10 +203,13 @@ func _refresh() -> void:
 
 
 func _capture() -> void:
-	_box.get_parent().hide()
+	var panels: Array[Node] = [_box.get_parent(), _look]
+	for panel in panels:
+		panel.hide()
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("user://taller_%d.png" % Time.get_ticks_msec())
-	_box.get_parent().show()
+	for panel in panels:
+		panel.show()
 
 
 func _toggle_lines() -> void:
@@ -224,7 +230,7 @@ func _draw_lines() -> void:
 	mat.no_depth_test = true
 	mat.vertex_color_use_as_albedo = true
 	mesh.surface_begin(Mesh.PRIMITIVE_LINES, mat)
-	var boxes := Game.floor_node.outline.duplicate()
+	var boxes := Game.floor_node.outline + Game.floor_node.cuts
 	for prop in Game.floor_node.props:
 		boxes.append_array(prop.bounds())
 		for child in prop.get_children():
@@ -239,16 +245,20 @@ func _draw_lines() -> void:
 		var corners := [a, Vector2(b.x,a.y), b, Vector2(a.x,b.y)]
 		for i in 4:
 			for point: Vector2 in [corners[i], corners[(i+1)%4]]:
-				mesh.surface_add_vertex(Vector3(point.x, 0.05, point.y))
+				mesh.surface_add_vertex(_above(point))
 	mesh.surface_set_color(Color.YELLOW)
 	for npc in Game.floor_node.npcs:
 		var prev := npc.place()
 		for step in npc.steps if npc.steps.size() else npc.track_points():
-			mesh.surface_add_vertex(Vector3(prev.x, 0.1, prev.y))
-			mesh.surface_add_vertex(Vector3(step.x, 0.1, step.y))
+			mesh.surface_add_vertex(_above(prev))
+			mesh.surface_add_vertex(_above(step))
 			prev = step
 	mesh.surface_end()
 	Game.floor_node.add_child(view)
+
+
+func _above(point: Vector2) -> Vector3:
+	return Vector3(point.x, Game.floor_node.height_at(point) + 0.07, point.y)
 
 
 func _process(delta: float) -> void:
@@ -256,7 +266,9 @@ func _process(delta: float) -> void:
 		return
 	if _debug and not Game.floor_node.has_node("Taller"):
 		_draw_lines()
-	pan += Vector3(Input.get_axis("izquierda","derecha"),0,Input.get_axis("arriba","abajo")) * delta * 7
+	# En el perfil, las flechas mueven los controles y no la cámara.
+	if not _look.has_focus_inside():
+		pan += Vector3(Input.get_axis("izquierda","derecha"),0,Input.get_axis("arriba","abajo")) * delta * 7
 	Game.main._camera.fov = clampf(Game.main._camera.fov + (int(Input.is_key_pressed(KEY_Q)) - int(Input.is_key_pressed(KEY_E))) * delta * 15, _zoom * 0.55, _zoom * 1.65)
 	Game.main.sync_optics()
 	var sky := Game.main.weather
@@ -269,3 +281,7 @@ func _process(delta: float) -> void:
 			if rule.on == facts.on:
 				var why := CampusStory.reason(rule, facts, Progress.facts)
 				_status.text += rule.id + " · " + (why if why else "Disponible") + "\n"
+		for memory in Memory.all():
+			if memory.is_about(_target):
+				var why := memory.why_not(_target)
+				_status.text += "%s · %d/4 · %s\n" % [memory.title, memory.count(), why if why else "Disponible"]

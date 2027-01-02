@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="objetos"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/gradas_model.gd" id="gradas_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.62, 1.2, 0.34)
+
+[node name="bronze_standing" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 1.4
+prompt = "Ver a los niños de bronce"
+dialogue = ExtResource("objetos")
+cue = "bronce"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("gradas_model")
+design = 2
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("caja0")

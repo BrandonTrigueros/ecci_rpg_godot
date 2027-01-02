@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="quebrada_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.66, 0.54, 0.87)
+
+[sub_resource type="BoxShape3D" id="caja1"]
+size = Vector3(0.81, 0.54, 0.69)
+
+[sub_resource type="BoxShape3D" id="caja2"]
+size = Vector3(0.89, 0.54, 0.47)
+
+[sub_resource type="BoxShape3D" id="caja3"]
+size = Vector3(0.89, 0.54, 0.47)
+
+[sub_resource type="BoxShape3D" id="caja4"]
+size = Vector3(0.81, 0.54, 0.69)
+
+[sub_resource type="BoxShape3D" id="caja5"]
+size = Vector3(0.66, 0.54, 0.87)
+
+[node name="curved_wall" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 0.55
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("quebrada_model")
+design = 5
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(-2.3, 0.27, -1.08)
+shape = SubResource("caja0")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(-1.5, 0.27, -0.4)
+shape = SubResource("caja1")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+position = Vector3(-0.52, 0.27, -0.05)
+shape = SubResource("caja2")
+
+[node name="Caja4" type="CollisionShape3D" parent="."]
+position = Vector3(0.52, 0.27, -0.05)
+shape = SubResource("caja3")
+
+[node name="Caja5" type="CollisionShape3D" parent="."]
+position = Vector3(1.5, 0.27, -0.4)
+shape = SubResource("caja4")
+
+[node name="Caja6" type="CollisionShape3D" parent="."]
+position = Vector3(2.3, 0.27, -1.08)
+shape = SubResource("caja5")

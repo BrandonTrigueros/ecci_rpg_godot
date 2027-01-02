@@ -131,9 +131,14 @@ func load_floor(id: String, meeting := "") -> void:
 		scene.traffic.player_hit.connect(_on_player_hit)
 	weather.refresh(_light, audio, true)
 	_shade.setup(scene)
-	_camera.compose(not scene.indoor)
+	frame_look()
+
+
+## Acomoda la cámara al perfil de arte del lugar.
+func frame_look() -> void:
+	_camera.compose(_floor().art())
 	_fit_window()
-	_fader.setup(scene, _camera.offset)
+	_fader.setup(_floor(), _camera.offset)
 
 
 ## Funde a negro, cambia de piso y aparece en uno de sus portales.
@@ -229,7 +234,7 @@ func _process(delta: float) -> void:
 	var at := _player.get_global_transform_interpolated().origin
 	if studio and studio.visible:
 		at += studio.pan
-	_camera.follow(at + Vector3.FORWARD * _floor().camera_lead, delta)
+	_camera.follow(at + Vector3.FORWARD * weather.look.lead, delta)
 	_light.position = _camera.position - _camera.offset
 	_dust.follow(at, delta)
 	_shade.update(_player.place(), delta)
@@ -242,12 +247,12 @@ func _process(delta: float) -> void:
 		hud.show_place("%s · %s" % [_floor().title, room.title])
 	hud.show_status(Progress.money, _player.boost_left)
 	_here = null if Game.is_busy() else Interaction.nearest(_floor(), _player)
-	var feet := _camera.unproject_position(at + Vector3(0, _player.height(), 0.35))
+	var feet := _camera.unproject_position(at + Vector3(0, 0, 0.35))
 	var prompt := Interaction.label(_here) if _here else ""
 	if _here is Prop:
-		var memory := CampusStory.memory_id(_here, weather.hour)
-		if memory:
-			prompt = "Recordar con %s  ·  %d/4" % [_player.person.name, CampusStory.count(memory)]
+		var memory := Memory.at(_here)
+		if memory and not memory.is_complete():
+			prompt = "Recordar con %s  ·  %d/4" % [_player.person.name, memory.count()]
 	hud.show_prompt(prompt, feet / Vector2(_view.size) * _picture.size)
 
 
@@ -310,7 +315,7 @@ func _on_screen_toggled(open: bool) -> void:
 
 func _put_player(at: Vector3, facing: int) -> void:
 	_player.put(at, facing)
-	_camera.jump_to(at + Vector3.FORWARD * _floor().camera_lead)
+	_camera.jump_to(_player.global_position + Vector3.FORWARD * weather.look.lead)
 	_shade.update(_player.place(), 0.0, true)
 
 
@@ -331,3 +336,8 @@ func sync_optics() -> void:
 	var optics := _picture.material as ShaderMaterial
 	optics.set_shader_parameter("half_view", tan(deg_to_rad(_camera.fov / 2)))
 	optics.set_shader_parameter("slope", _camera.offset.z / _camera.offset.y)
+	var look := weather.look
+	if look:
+		optics.set_shader_parameter("veil", look.rain_veil if weather.wet else look.hours[weather.hour].veil)
+		for id: String in ["exposure", "veil_power", "shadow_tint", "light_tint", "saturation", "bloom"]:
+			optics.set_shader_parameter(id, look.get(id))

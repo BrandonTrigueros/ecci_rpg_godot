@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/flora_model.gd" id="flora_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(1.7, 2, 1.3)
+
+[node name="higueron" type="StaticBody3D"]
+script = ExtResource("prop")
+overhang = 2.6
+height = 7
+canopy = 4
+litter = PackedColorArray(0.361, 0.29, 0.133, 1, 0.435, 0.353, 0.165, 1, 0.298, 0.329, 0.149, 1, 0.502, 0.392, 0.196, 1)
+litter_reach = 3.6
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("flora_model")
+species = 3
+part = 1
+
+[node name="Copa" type="MeshInstance3D" parent="."]
+script = ExtResource("flora_model")
+species = 3
+part = 2
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("caja0")

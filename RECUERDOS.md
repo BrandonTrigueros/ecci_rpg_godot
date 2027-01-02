@@ -68,7 +68,7 @@ python3 -B tools/recuerdos/cruzar.py \
 
 Para cada finalista, escriban el lugar, qué quería cada persona, qué sabía solo una de ellas y qué decisión se puede jugar. Ensayen con alguien ajeno al grupo. Si necesita que se le explique el chiste, cambien la acción o la pista. Si una versión incomoda, retiren la ficha y su adaptación. Conserven fuera de Git quién aprobó cada versión y sus derivados.
 
-En la ficción de prueba `foto`, un cuaderno, un bus y un malentendido se reparten entre los cuatro. El jugador reúne las voces en la banca, deduce dónde buscar el remate y decide cómo guardar el reflejo. La versión depurada se escribe en `content/campus_story.gd` y el remate en `content/dialogue/ultima_hoja.dialogue`. El álbum obtiene la ilustración de los sprites del juego. Nunca necesita los TXT, ni el índice, ni una foto real.
+En la ficción de prueba `foto`, un cuaderno, un bus y un malentendido se reparten entre los cuatro. El jugador reúne las voces en la banca, deduce dónde buscar el remate y decide cómo guardar el reflejo. La versión depurada se escribe en [foto.tres](content/memories/foto.tres) y el remate en [recuerdos.dialogue](content/dialogue/recuerdos.dialogue). El álbum obtiene la ilustración de los sprites del juego. Nunca necesita los TXT, ni el índice, ni una foto real.
 
 ## Ficha para el documento privado de recuerdos
 
@@ -84,6 +84,8 @@ Copien una por evento. Al inicio usen A, B, C y D. La relación entre letras y p
 | Decisión | Dos cosas valiosas que no alcanzaba el tiempo para hacer juntas. |
 | Consecuencia | Qué verá, oirá o podrá hacer el jugador más tarde. |
 | Permisos | Omitir, ficción compuesta, solo para el grupo o apta para publicación. Fecha de revisión y personas que deben aprobar. |
+
+**De la ficha al juego.** Una ficha aprobada se convierte en un archivo de `content/memories/`, sin programar. El lugar y el objeto van en **Dónde y cuándo**, las cuatro miradas en **Cuatro voces** y la consecuencia en **Recompensa**. El README explica [cómo llenarlo](README.md#un-recuerdo-nuevo). «La carrera de barquitos» y «El campo del medio» son otros dos ejemplos inventados, para copiar su forma y sustituirlos.
 
 **Límites editoriales.** Un permiso para leer un chat no implica que quieran publicarlo o mandarlo a un servicio externo. Solo con acuerdo de las personas involucradas se comparte una ficha depurada. Eviten teléfonos, nombres de terceros, detalles íntimos, problemas de salud y acusaciones reconocibles. Cambiar un nombre puede ser insuficiente si el curso, fecha y anécdota identifican a alguien. Ante un veto, se retira la escena y sus derivados. Mantengan los textos crudos, índices, resúmenes íntimos y permisos fuera de Git, de Godot y del paquete de Steam.
 
@@ -115,6 +117,6 @@ El siguiente paso técnico, solo si el índice encuentra buenos candidatos, ser�
 
 ## Qué entra al juego
 
-En Git solo entra la versión de ficción aprobada. [Mensajes y pistas](content/last_sheet_text.gd), [conversaciones](content/dialogue/ultima_hoja.dialogue), [reglas del episodio](game/state/last_sheet.gd) y [pruebas](tools/checks/check_episode.gd) son puntos de entrada distintos. La herramienta de archivo nunca se ejecuta durante una partida.
+En Git solo entra la versión de ficción aprobada. [Recuerdos](content/memories), [mensajes y pistas](content/last_sheet_text.gd), [conversaciones](content/dialogue/ultima_hoja.dialogue), [reglas del episodio](game/state/last_sheet.gd) y [pruebas](tools/checks/check_episode.gd) son puntos de entrada distintos. La herramienta de archivo nunca se ejecuta durante una partida.
 
 Prueben el episodio con una persona del grupo y otra ajena a la U. A la primera pregúntenle qué detalle sintió propio y qué le incomodó. A la segunda, qué quería cada personaje, qué decidió y qué cambió. Si recuerda la nota pero no a quién dejó esperando, toca revisar la escena.

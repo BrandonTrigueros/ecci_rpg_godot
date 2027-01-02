@@ -2,6 +2,8 @@ class_name Interaction
 ## Elige con qué se puede interactuar desde donde está el jugador.
 
 const REACH := 1.15
+## Lo que queda en otro nivel del terreno no se alcanza.
+const REACH_UP := 1.2
 
 
 ## Lo más cercano, con preferencia por lo que se tiene de frente: una persona, un objeto o null.
@@ -15,6 +17,8 @@ static func nearest(floor_node: Floor, player: Player) -> Node3D:
 	candidates.append_array(floor_node.usable)
 	for node in candidates:
 		if not node.visible or here.distance_squared_to(Vector2(node.global_position.x, node.global_position.z)) > 100:
+			continue
+		if absf(node.global_position.y - player.global_position.y) > REACH_UP:
 			continue
 		# Al cambiar de protagonista pueden coincidir en el mismo punto de uso.
 		if node is Npc and node.person.playable and node.body().intersects(player.feet()):
@@ -36,7 +40,7 @@ static func label(node: Node3D) -> String:
 
 static func _outlines(node: Node3D) -> Array[PackedVector2Array]:
 	if node is Prop:
-		return (node as Prop).outlines()
+		return (node as Prop).handles()
 	var body := (node as Npc).body()
 	return [PackedVector2Array([body.position, Vector2(body.end.x, body.position.y), body.end, Vector2(body.position.x, body.end.y)])]
 

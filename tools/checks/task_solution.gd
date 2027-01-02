@@ -1,7 +1,7 @@
 class_name TaskSolution extends Resource
 ## Solo para pruebas. Estos recursos no se exportan con el juego.
 @export_multiline var placeholder := ""
-@export var lines: PackedStringArray = []
+@export var lines: PackedStringArray
 ## Programas alternativos de regresión con su intervalo de notas.
 @export var variants: Array[Dictionary] = []
 

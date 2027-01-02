@@ -6,7 +6,7 @@ const DOMAIN := ".ecci"
 
 @export var title := ""
 ## Los bloques que empiezan con `$ ` son código y los que empiezan con `> `, enlaces a otra página.
-@export_multiline var blocks: PackedStringArray = []
+@export_multiline var blocks: PackedStringArray
 
 var url := ""
 

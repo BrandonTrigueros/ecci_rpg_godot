@@ -1,24 +1,14 @@
-extends Control
-## Postal de 160 × 96 píxeles. El bus queda en la orilla, los amigos en el agua.
-const Style := preload("res://ui/campus_style.gd")
-const INK := Color("152f39")
+extends Postcard
+## Una foto de los cuatro: el bus queda en la orilla y los amigos, en el agua.
 
 
 func _ready() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	custom_minimum_size = Vector2(240, 158)
-	size_flags_vertical = SIZE_EXPAND_FILL
-	resized.connect(queue_redraw)
+	turned = Progress.facts.has("invertida")
+	super()
 
 
-func _draw() -> void:
-	var ratio := minf(size.x/172.0, size.y/108.0)
-	var scale_factor := maxf(1.0, floorf(ratio))
-	var center := (size * 0.5).round()
-	var inverted := Progress.facts.has("invertida")
-	draw_set_transform(center, PI if inverted else 0.0, Vector2.ONE * scale_factor)
-	draw_rect(Rect2(-84,-52,168,104),Style.PAPER)
-	draw_rect(Rect2(-80,-48,160,96),Color("f1b96c"))
+func paint() -> void:
+	draw_rect(AREA, Color("f1b96c"))
 	# La orilla, el follaje y el bus.
 	for i in 38:
 		var h := 12 + roundi(7*sin(i*0.78))

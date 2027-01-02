@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="ArtProfile" format=3]
+
+[ext_resource type="Script" path="res://render/art_profile.gd" id="1"]
+[ext_resource type="Script" path="res://render/art_hour.gd" id="2"]
+
+[sub_resource type="Resource" id="manana"]
+resource_name = "Mañana"
+script = ExtResource("2")
+sun_from = Vector3(-2, 14, 3)
+sun = Color(1, 0.926, 0.7875, 1)
+power = 0.4039
+shadow = 0.5
+shadow_blur = 2.0
+bounce = 0.2228
+sky = Color(0.8745, 0.9137, 0.949, 1)
+ground = Color(0.6549, 0.6392, 0.651, 1)
+ambient = 1.5
+shafts = 0.85
+lamps = false
+
+[sub_resource type="Resource" id="tarde"]
+resource_name = "Tarde"
+script = ExtResource("2")
+sun_from = Vector3(-2, 14, 3)
+sun = Color(1, 0.9395, 0.8229, 1)
+power = 0.4297
+shadow = 0.5
+shadow_blur = 2.0
+bounce = 0.2228
+sky = Color(0.8745, 0.9137, 0.949, 1)
+ground = Color(0.6549, 0.6392, 0.651, 1)
+ambient = 1.5
+shafts = 1
+lamps = false
+
+[sub_resource type="Resource" id="atardecer"]
+resource_name = "Atardecer"
+script = ExtResource("2")
+sun_from = Vector3(-2, 14, 3)
+sun = Color(1, 0.7928, 0.6324, 1)
+power = 0.3524
+shadow = 0.5
+shadow_blur = 2.0
+bounce = 0.2228
+sky = Color(0.8745, 0.9137, 0.949, 1)
+ground = Color(0.6549, 0.6392, 0.651, 1)
+ambient = 1.5
+shafts = 1.35
+lamps = true
+
+[sub_resource type="Resource" id="noche"]
+resource_name = "Noche"
+script = ExtResource("2")
+sun_from = Vector3(-2, 14, 3)
+sun = Color(0.7892, 0.8012, 0.8415, 1)
+power = 0.2492
+shadow = 0.5
+shadow_blur = 2.0
+bounce = 0.1225
+sky = Color(0.5569, 0.6235, 0.8078, 1)
+ground = Color(0.4, 0.3569, 0.5137, 1)
+ambient = 0.9
+shafts = 0
+lamps = true
+
+[resource]
+script = ExtResource("1")
+hours = Array[ExtResource("2")]([SubResource("manana"), SubResource("tarde"), SubResource("atardecer"), SubResource("noche")])
+rain_shadow = 0.5
+depth = 0.0
+pitch = 48.59
+zoom = 1.0
+lead = 0.0

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cpixbcs82c07a"
+path="res://.godot/imported/mate.dialogue-fca76db0254ea688376aafe76fd07015.tres"
+
+[deps]
+
+source_file="res://content/dialogue/mate.dialogue"
+dest_files=["res://.godot/imported/mate.dialogue-fca76db0254ea688376aafe76fd07015.tres"]
+
+[params]
+
+defaults=true

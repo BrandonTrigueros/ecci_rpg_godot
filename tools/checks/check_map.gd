@@ -2,6 +2,8 @@ extends Check
 ## Los pisos sin moverse: muebles encimados o sin suelo, llegadas bloqueadas y lugares inalcanzables.
 
 const REACH := 0.3
+## Metros seguidos de sendero que puede tapar una copa antes de avisar.
+const SHADED := 3.0
 
 
 func run() -> void:
@@ -12,6 +14,9 @@ func run() -> void:
 		_check_furniture(floor_node, obstacles)
 		_check_people(floor_node, obstacles)
 		_check_access(floor_node, obstacles)
+		if floor_node.relief:
+			_check_terrain(floor_node, obstacles)
+		_check_views(floor_node)
 		print("%s: %d salas, %d objetos, %d personas." % [floor_node.title, floor_node.rooms.size(), floor_node.props.size(), floor_node.npcs.size()])
 		floor_node.free()
 
@@ -22,13 +27,14 @@ func _check_furniture(floor_node: Floor, obstacles: Obstacles) -> void:
 	for prop in floor_node.props:
 		if prop.wall_width > 0 or prop.get_parent() is Doorway or prop.scene_file_path.ends_with("glass_wall.tscn"):
 			structure.append(prop.name)
-		elif not floor_node.room_at(Vector2(prop.global_position.x, prop.global_position.z)):
+		# Lo que cuelga directo del piso es paisaje de los alrededores.
+		elif prop.get_parent() != floor_node and not floor_node.room_at(Vector2(prop.global_position.x, prop.global_position.z)):
 			errors.append("%s: %s queda fuera de las salas" % [floor_node.title, prop.name])
 	var boxes := obstacles.boxes
 	for i in boxes.size():
 		for j in range(i + 1, boxes.size()):
 			var names: PackedStringArray = [boxes[i].owner, boxes[j].owner]
-			if names[0] == names[1] or (names[0] in structure and names[1] in structure):
+			if names[0] == names[1] or Obstacles.TERRAIN in names or (names[0] in structure and names[1] in structure):
 				continue
 			if boxes[i].reach.intersects(boxes[j].reach) and Obstacles.overlap(boxes[i].outline, boxes[j].outline):
 				var message := "%s: %s choca con %s" % [floor_node.title, names[1], names[0] if names[0] else "un muro"]
@@ -77,5 +83,41 @@ func _check_access(floor_node: Floor, obstacles: Obstacles) -> void:
 		var room := floor_node.room_at(Vector2(prop.global_position.x, prop.global_position.z))
 		if room and room.closed:
 			continue
-		if prop.outlines():
+		var door := prop.get_node_or_null("Puerta") as Node3D
+		if door:
+			expect(obstacles.reached(Rect2(door.global_position.x, door.global_position.z, 0, 0).grow(0.6)), "%s: no se puede llegar a la puerta de %s" % [title, prop.name])
+		elif prop.outlines():
 			expect(obstacles.reached_near(prop.name, REACH), "%s: no se puede llegar a %s" % [title, prop.name])
+
+
+## El terreno no se desvanece: nunca debe tapar a quien camina.
+func _check_terrain(floor_node: Floor, obstacles: Obstacles) -> void:
+	var offset := FollowCamera.offset_of(floor_node.art())
+	var area := floor_node.bounds()
+	for x in range(area.position.x * 2, area.end.x * 2):
+		for z in range(area.position.y * 2, area.end.y * 2):
+			var place := Vector2(x, z) / 2
+			if not obstacles.reached(Rect2(place, Vector2.ZERO).grow(0.06)):
+				continue
+			var face := floor_node.height_at(place) + OcclusionFader.SAMPLE_HEIGHTS[-1]
+			for i in range(1, 13):
+				var ahead := place + Vector2(0, i * 0.5)
+				if ahead.y < area.end.y and floor_node.height_at(ahead) > face + i * 0.5 * offset.y / offset.z:
+					errors.append("%s: el terreno tapa a quien camina por %s" % [floor_node.title, place])
+					return
+
+
+## Una copa que tapa un sendero largo obliga a verlo siempre a través de ella.
+func _check_views(floor_node: Floor) -> void:
+	var fader := OcclusionFader.new()
+	fader.setup(floor_node, FollowCamera.offset_of(floor_node.art()))
+	for trail in floor_node.trails:
+		var hidden: Dictionary[Node, float] = {}
+		for place in trail.points():
+			if floor_node.room_at(place):
+				for mesh in fader.covering(place, floor_node.height_at(place)):
+					hidden[mesh] = hidden.get(mesh, 0.0) + 0.5
+		for mesh in hidden:
+			if hidden[mesh] >= SHADED:
+				warnings.append("%s: %s tapa %.0f m del sendero %s" % [floor_node.title, mesh.get_parent().name, hidden[mesh], trail.name])
+	fader.free()

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/plaza_model.gd" id="plaza_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(2.7, 1.8, 0.14)
+
+[node name="mural" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 1.8
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("plaza_model")
+design = 4
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, -0.02)
+shape = SubResource("caja0")

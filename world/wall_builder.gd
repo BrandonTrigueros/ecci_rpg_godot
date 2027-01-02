@@ -28,6 +28,8 @@ class Piece:
 
 var pieces: Array[Piece] = []
 var colliders: Array[Rect2] = []
+## Bordes sin muro, por donde se caería al vacío o a los alrededores.
+var borders: Array[Rect2] = []
 
 ## Tramos de una celda. Clave: (x, z, 0 horizontal o 1 vertical). Existen una vez aunque los compartan dos salas.
 var _edges: Dictionary[Vector3i, Kind] = {}
@@ -57,8 +59,8 @@ func _init(rooms: Array[Room], doorways: Array[Doorway], modules: Array[Prop]) -
 		var side := key.z == 1
 		var center := Vector2(key.x, key.y + 0.5) if side else Vector2(key.x + 0.5, key.y)
 		pieces.append(Piece.new(_edges[key], center, _band(key, 1, HALF)))
-	_merge(solid, HALF)
-	_merge(_guards(), GUARD_HALF)
+	_merge(solid, HALF, colliders)
+	_merge(_guards(), GUARD_HALF, borders)
 
 
 func _add_outline(rect: Rect2i) -> void:
@@ -131,7 +133,7 @@ func _has_ground(cell: Vector2i) -> bool:
 
 
 ## Une los tramos seguidos en una sola caja: menos colisiones y sin juntas donde tropezar.
-func _merge(keys: Dictionary[Vector3i, bool], half: float) -> void:
+func _merge(keys: Dictionary[Vector3i, bool], half: float, into: Array[Rect2]) -> void:
 	for key in keys:
 		var step := Vector3i(0, 1, 0) if key.z == 1 else Vector3i(1, 0, 0)
 		if keys.has(key - step):
@@ -139,7 +141,7 @@ func _merge(keys: Dictionary[Vector3i, bool], half: float) -> void:
 		var count := 1
 		while keys.has(key + step * count):
 			count += 1
-		colliders.append(_band(key, count, half))
+		into.append(_band(key, count, half))
 
 
 func _band(key: Vector3i, count: int, half: float) -> Rect2:

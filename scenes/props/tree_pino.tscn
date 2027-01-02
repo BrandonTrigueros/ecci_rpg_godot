@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/flora_model.gd" id="flora_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.6, 2, 0.55)
+
+[node name="pino" type="StaticBody3D"]
+script = ExtResource("prop")
+overhang = 1.6
+height = 8.8
+canopy = 3.7
+litter = PackedColorArray(0.478, 0.322, 0.188, 1, 0.416, 0.271, 0.157, 1, 0.553, 0.384, 0.22, 1)
+litter_reach = 2.2
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("flora_model")
+species = 4
+part = 1
+
+[node name="Copa" type="MeshInstance3D" parent="."]
+script = ExtResource("flora_model")
+species = 4
+part = 2
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("caja0")

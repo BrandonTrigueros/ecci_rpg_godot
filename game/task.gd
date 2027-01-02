@@ -14,11 +14,11 @@ const FOLDER := "res://content/tasks"
 ## Página del navegador con la teoría: archivo de content/web, sin extensión.
 @export var theory := ""
 ## Lo que la profesora busca en el código: nombres de Grading.SKILLS.
-@export var skills: PackedStringArray = []
+@export var skills: PackedStringArray
 @export_multiline var statement := ""
 @export_multiline var starter := ""
 ## Líneas para armarla con bloques, en cualquier orden y con algunas que no sirven.
-@export var blocks: PackedStringArray = []
+@export var blocks: PackedStringArray
 ## Casos que se ven al usar Probar.
 @export var tests: Array[TaskCase] = []
 ## Casos que solo usa la profesora al revisar.

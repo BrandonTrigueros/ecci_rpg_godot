@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/quebrada_model.gd" id="quebrada_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(4.1, 1, 0.12)
+
+[node name="yellow_rail" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 1
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("quebrada_model")
+design = 2
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("caja0")

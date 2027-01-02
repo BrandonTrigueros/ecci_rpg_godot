@@ -1,0 +1,34 @@
+~ foto
+Yo: ¡Ahí estamos! Cuatro cabezas al revés, en el reflejo. Hasta salió el bus.
+if not Progress.facts.has("reflejo")
+	- Dejar la foto así
+		do Progress.fact("reflejo")
+	- Darle la vuelta
+		do Progress.fact("invertida")
+		do Progress.fact("reflejo")
+if Progress.facts.has("invertida")
+	Yo: Ahora salimos de pie. El bus va por el cielo.
+else
+	Yo: La primera foto de los cuatro. Y el cisne, que sí posó.
+=> END
+
+~ carrera
+if not Progress.facts.has("carrera")
+	Yo: Entonces, para que quede escrito. ¿Quién ganó?
+	- Marquito, con trampa y todo
+		do Progress.fact("gana_marquito")
+		Marquito: No fue trampa. Fue conocer la quebrada.
+	- BT, el único que salió seco
+		do Progress.fact("gana_purple")
+		BT: Gané sin moverme. Mi estrategia de siempre.
+	- Dav, si contamos los buceados
+		do Progress.fact("gana_red")
+		Dav: Gracias. Submarino, pero digno.
+	- Jose, si no fuera por la piedra
+		do Progress.fact("gana_player")
+		Jose: Por fin alguien culpa a la piedra.
+	do Progress.fact("carrera")
+	Yo: Doblamos otros cuatro y los soltamos parejos. Con las mismas hojas, todavía quedaba un bloque entero.
+else
+	Yo: Ahí siguen los cuatro, dando vueltas. La piedra no ha perdido una sola carrera.
+=> END

@@ -1,7 +1,6 @@
 extends Screen
 
 const Style := preload("res://ui/campus_style.gd")
-const Photo := preload("res://screens/plaza_photo.gd")
 var page := 0
 var _list := VBoxContainer.new()
 var _more := Button.new()
@@ -20,10 +19,10 @@ func _ready() -> void:
 	_list.size_flags_horizontal = SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 16)
 	layout.add_child(_more)
-	_more.visible = CampusStory.MEMORIES.size() > 1
+	_more.visible = Memory.all().size() > 1
 	Style.button(_more, Style.INK, Style.GOLD)
 	_more.pressed.connect(func() -> void:
-		page = (page + 1) % CampusStory.MEMORIES.size()
+		page = (page + 1) % Memory.all().size()
 		_show_page())
 	_show_page()
 	if _more.visible:
@@ -34,14 +33,12 @@ func _show_page() -> void:
 	for old in _list.get_children():
 		old.free()
 	_scroll.scroll_vertical = 0
-	var keys := CampusStory.MEMORIES.keys()
-	var id: String = keys[page]
-	var entry: Dictionary = CampusStory.MEMORIES[id]
-	var count := CampusStory.count(id)
-	var title := _line(_list, "%02d   /   %s     ·     %d de 4" % [page+1, entry.title, count], Style.GOLD)
+	var memory := Memory.all()[page]
+	var count := memory.count()
+	var title := _line(_list, "%02d   /   %s     ·     %d de 4" % [page+1, memory.title, count], Style.GOLD)
 	title.add_theme_font_override("font", Style.PIXEL)
 	title.add_theme_font_size_override("font_size", 21)
-	_line(_list, entry.place + ("   ·   Volvé con cada amigo para recordar." if count < 4 else ""), Style.MUTED)
+	_line(_list, memory.place + ("   ·   Volvé con cada amigo para recordar." if count < 4 else ""), Style.MUTED)
 	var spread := HBoxContainer.new()
 	_list.add_child(spread)
 	spread.add_theme_constant_override("separation", 22)
@@ -50,7 +47,7 @@ func _show_page() -> void:
 	spread.add_child(voices)
 	voices.add_theme_constant_override("separation", 7)
 	for actor: String in LastSheet.FRIENDS:
-		var known := Progress.facts.has(id + "/" + actor)
+		var known := memory.knows(actor)
 		var person: Person = Game.people[actor]
 		var tint: Color = Style.TINT[actor] if known else Style.MUTED
 		var panel := PanelContainer.new()
@@ -69,19 +66,17 @@ func _show_page() -> void:
 		var name_tag := _line(row,person.name,tint)
 		name_tag.size_flags_horizontal = SIZE_FILL
 		name_tag.custom_minimum_size.x = 92
-		_line(row,entry[actor] if known else "Aún no lo recuerda.",Style.PAPER if known else Style.MUTED)
-	if id == "foto" and Progress.facts.has("reflejo"):
+		_line(row,memory.voice(actor) if known else "Aún no lo recuerda.",Style.PAPER if known else Style.MUTED)
+	if memory.is_rewarded() and memory.postcard:
 		var printout := VBoxContainer.new()
 		printout.size_flags_horizontal = SIZE_EXPAND_FILL
 		printout.size_flags_stretch_ratio = 0.49
 		spread.add_child(printout)
-		printout.add_child(Photo.new())
-		var caption := "El bus por el cielo" if Progress.facts.has("invertida") else "Cuatro reflejos y un cisne"
-		_line(printout,caption,Style.GOLD).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	elif Progress.facts.has(id):
-		_line(_list,entry.together,Style.MINT)
-	var next: String = keys[(page+1) % keys.size()]
-	_more.text = "Siguiente recuerdo     /     " + CampusStory.MEMORIES[next].title
+		printout.add_child(memory.postcard.instantiate())
+		_line(printout,memory.caption(),Style.GOLD).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	elif memory.is_complete():
+		_line(_list,memory.together,Style.MINT)
+	_more.text = "Siguiente recuerdo     /     " + Memory.all()[(page+1) % Memory.all().size()].title
 
 
 func _line(parent: Container, message: String, tint: Color) -> Label:

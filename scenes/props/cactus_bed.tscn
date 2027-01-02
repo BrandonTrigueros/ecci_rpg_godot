@@ -12,7 +12,7 @@ height = 3.1
 
 [node name="Modelo" type="MeshInstance3D" parent="."]
 script = ExtResource("2")
-model = 1
+design = 1
 
 [node name="Caja1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.55, 0.05)

@@ -9,13 +9,19 @@ class_name Stairs extends Prop
 @export var hole := Rect2()
 
 
-## Altura de los pies en un punto del piso; 0 fuera de la escalera.
+func covers(point: Vector2) -> bool:
+	return area.has_point(_local(point))
+
+
+## Altura de los pies en un punto de la escalera.
 func height_at(point: Vector2) -> float:
-	var local := global_transform.affine_inverse() * Vector3(point.x, 0, point.y)
-	var flat := Vector2(local.x, local.z)
-	if not area.has_point(flat):
-		return 0.0
-	return lerpf(rise.x, rise.y, (flat.y - area.position.y) / area.size.y)
+	var along := clampf((_local(point).y - area.position.y) / area.size.y, 0, 1)
+	return global_position.y + lerpf(rise.x, rise.y, along)
+
+
+func _local(point: Vector2) -> Vector2:
+	var local := global_transform.affine_inverse() * Vector3(point.x, global_position.y, point.y)
+	return Vector2(local.x, local.z)
 
 
 func surface() -> PackedVector2Array:

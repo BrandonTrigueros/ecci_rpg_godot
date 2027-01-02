@@ -31,6 +31,7 @@ func run() -> void:
 	await _wait(0.2)
 	await _check_doorways()
 	await _check_stairs()
+	await _check_steps()
 	await _check_routes()
 	for id in _floors:
 		if _floors[id].traffic:
@@ -85,7 +86,8 @@ func _check_stairs() -> void:
 		for stairs in floor_node.stairs:
 			for portal in floor_node.portals:
 				var center := portal.zone().get_center()
-				if floor_node.height_at(center) == 0 and floor_node.height_at(portal.zone().position + Vector2(0.2, 0.2)) == 0:
+				# Las gradas del terreno unen dos niveles del mismo piso: no cambian de escenario.
+				if stairs is Steps or not (stairs.covers(center) or stairs.covers(portal.zone().position + Vector2(0.2, 0.2))):
 					continue
 				var arrival := Vector2(portal.arrival().x, portal.arrival().z)
 				var player := _add_player(floor_node, arrival)
@@ -98,6 +100,39 @@ func _check_stairs() -> void:
 				expect(portal.contains(player.place()), "%s: la escalera %s no lleva a su portal" % [floor_node.title, stairs.name])
 				expect(absf(player.height()) >= 1 and player.place().distance_to(arrival) >= 3, "%s: la escalera %s se activa antes de llegar al final" % [floor_node.title, stairs.name])
 				player.queue_free()
+
+
+## Las gradas, las rampas y los puentes se cruzan en los dos sentidos y sin saltos de altura.
+func _check_steps() -> void:
+	var walkers: Array[Dictionary] = []
+	for id in _floors:
+		for stairs in _floors[id].stairs:
+			var steps := stairs as Steps
+			if not steps:
+				continue
+			var fan := steps.shape == Steps.Shape.ABANICO
+			var ends := [Vector3(0, 0, 0.3 if fan else -steps.length / 2 - 0.5), Vector3(0, 0, (steps.length if fan else steps.length / 2) + 0.5)].map(func(end: Vector3) -> Vector2:
+				var at := steps.to_global(end)
+				return Vector2(at.x, at.z))
+			for i in 2:
+				var player := _add_player(_floors[id], ends[i])
+				walkers.append({ "player": player, "goal": ends[1 - i], "steps": steps, "height": player.height(), "jump": 0.0, "done": false })
+	for tick in 4 * TICKS:
+		await get_tree().physics_frame
+		for walker in walkers:
+			var player: Player = walker.player
+			if walker.done:
+				continue
+			player._slide((walker.goal - player.place()).normalized() * Player.SPEED)
+			walker.jump = maxf(walker.jump, absf(player.height() - walker.height))
+			walker.height = player.height()
+			walker.done = player.place().distance_to(walker.goal) < 0.15
+	for walker in walkers:
+		var label := "%s/%s" % [walker.player.floor_node.title, walker.steps.name]
+		expect(walker.done, "%s: no se puede cruzar" % label)
+		expect(walker.jump < 0.3, "%s: salto de %.2f m" % [label, walker.jump])
+		walker.player.queue_free()
+	print("%d cruces de gradas y puentes." % walkers.size())
 
 
 ## Quien camina debe completar su vuelta sin atravesar nada y detenerse al conversar.

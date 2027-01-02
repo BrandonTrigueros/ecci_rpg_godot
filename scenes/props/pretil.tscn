@@ -22,7 +22,7 @@ cue = "banca"
 
 [node name="Modelo" type="MeshInstance3D" parent="."]
 script = ExtResource("2")
-design = 3
+design = 2
 
 [node name="Caja0" type="CollisionShape3D" parent="."]
 position = Vector3(-1.61, 0.35, -0.22)

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/aulas_model.gd" id="aulas_model"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(0.14, 2, 0.14)
+
+[sub_resource type="BoxShape3D" id="caja1"]
+size = Vector3(0.14, 2, 0.14)
+
+[sub_resource type="BoxShape3D" id="caja2"]
+size = Vector3(0.14, 2, 0.14)
+
+[sub_resource type="BoxShape3D" id="caja3"]
+size = Vector3(0.14, 2, 0.14)
+
+[sub_resource type="BoxShape3D" id="caja4"]
+size = Vector3(0.14, 2, 0.14)
+
+[sub_resource type="BoxShape3D" id="caja5"]
+size = Vector3(0.14, 2, 0.14)
+
+[node name="mate_walkway" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 2.8
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("aulas_model")
+design = 2
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(-1.35, 1, 0.4)
+shape = SubResource("caja0")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(-1.35, 1, 2.6)
+shape = SubResource("caja1")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+position = Vector3(-1.35, 1, 4.8)
+shape = SubResource("caja2")
+
+[node name="Caja4" type="CollisionShape3D" parent="."]
+position = Vector3(1.35, 1, 0.4)
+shape = SubResource("caja3")
+
+[node name="Caja5" type="CollisionShape3D" parent="."]
+position = Vector3(1.35, 1, 2.6)
+shape = SubResource("caja4")
+
+[node name="Caja6" type="CollisionShape3D" parent="."]
+position = Vector3(1.35, 1, 4.8)
+shape = SubResource("caja5")

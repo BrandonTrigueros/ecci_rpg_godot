@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://content/dialogue/objetos.dialogue" id="objetos"]
+[ext_resource type="Script" path="res://world/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://render/aulas_model.gd" id="aulas_model"]
+[ext_resource type="Script" path="res://world/sign.gd" id="sign"]
+
+[sub_resource type="BoxShape3D" id="caja0"]
+size = Vector3(20.8, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="caja1"]
+size = Vector3(0.36, 0.7, 3.45)
+
+[sub_resource type="BoxShape3D" id="caja2"]
+size = Vector3(0.36, 0.7, 3.45)
+
+[sub_resource type="BoxShape3D" id="puerta"]
+size = Vector3(3.3, 2, 0.1)
+
+[node name="aulas" type="StaticBody3D"]
+script = ExtResource("prop")
+height = 5
+prompt = "Entrar a Aulas"
+dialogue = ExtResource("objetos")
+cue = "aulas"
+
+[node name="Modelo" type="MeshInstance3D" parent="."]
+script = ExtResource("aulas_model")
+design = 0
+
+[node name="Caja1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, -1.65)
+shape = SubResource("caja0")
+
+[node name="Caja2" type="CollisionShape3D" parent="."]
+position = Vector3(2.15, 0.35, 2.2)
+shape = SubResource("caja1")
+
+[node name="Caja3" type="CollisionShape3D" parent="."]
+position = Vector3(5.85, 0.35, 2.2)
+shape = SubResource("caja2")
+
+[node name="Puerta" type="CollisionShape3D" parent="."]
+position = Vector3(4.0, 1, 0.55)
+shape = SubResource("puerta")
+
+[node name="Rotulo" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 1.66, -0.2)
+script = ExtResource("sign")
+text = "AULAS"
+color = Color(0.365, 0.416, 0.463, 1)

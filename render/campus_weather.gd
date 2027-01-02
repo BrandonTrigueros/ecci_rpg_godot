@@ -7,8 +7,11 @@ var override_rain := -1
 var texture_detail := true
 var depth_enabled := true
 var sun_enabled := true
+## Perfil de arte del lugar actual.
+var look: ArtProfile
 var _floor: Floor
 var _rain := CPUParticles3D.new()
+var _leaves := CPUParticles3D.new()
 var _lamps: Array[OmniLight3D] = []
 var _last_room: Room
 var _last_point := Vector3.INF
@@ -35,6 +38,7 @@ func _ready() -> void:
 	_rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_rain.emitting = false
 	add_child(_rain)
+	_make_leaves()
 	for i in 3:
 		var lamp := OmniLight3D.new()
 		lamp.omni_range = 1.65
@@ -42,6 +46,50 @@ func _ready() -> void:
 		lamp.visible = false
 		add_child(lamp)
 		_lamps.append(lamp)
+
+
+## Hojas y pétalos que bajan girando desde las copas.
+func _make_leaves() -> void:
+	_leaves.lifetime = 7.0
+	_leaves.preprocess = 7.0
+	_leaves.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	_leaves.emission_box_extents = Vector3(13, 1.2, 9)
+	_leaves.direction = Vector3(-0.5, -1, 0.1)
+	_leaves.spread = 24
+	_leaves.initial_velocity_min = 0.5
+	_leaves.initial_velocity_max = 0.9
+	_leaves.gravity = Vector3.ZERO
+	_leaves.angular_velocity_min = -140
+	_leaves.angular_velocity_max = 140
+	_leaves.particle_flag_rotate_y = true
+	var petal := QuadMesh.new()
+	petal.size = Vector2(0.1, 0.07)
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.vertex_color_use_as_albedo = true
+	petal.material = material
+	_leaves.mesh = petal
+	_leaves.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_leaves.emitting = false
+	add_child(_leaves)
+
+
+func _scatter() -> void:
+	_leaves.emitting = look.falling > 0 and not look.falling_colors.is_empty()
+	_leaves.visible = _leaves.emitting
+	if _leaves.emitting:
+		_leaves.amount = look.falling
+		var colors := Gradient.new()
+		colors.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+		colors.colors = look.falling_colors
+		colors.offsets = range(look.falling_colors.size()).map(func(i: int) -> float: return float(i) / look.falling_colors.size())
+		_leaves.color_initial_ramp = colors
+		_leaves.color = Color(0.5, 0.52, 0.58) if hour == 3 else Color.WHITE
+
+
+static func _set_global(id: StringName, value: Variant) -> void:
+	RenderingServer.global_shader_parameter_set(id, value)
 
 
 func refresh(light: Sunlight, audio: CampusAudio, force := false) -> void:
@@ -53,41 +101,34 @@ func refresh(light: Sunlight, audio: CampusAudio, force := false) -> void:
 	_floor = Game.floor_node
 	hour = now
 	wet = rain
+	look = _floor.art()
 	audio.indoor = _floor.indoor
 	audio.wet = wet
-	light.set_indoor(_floor.indoor)
-	var sun := light._sun
-	sun.visible = sun_enabled
-	var depth := 0.0 if _floor.indoor or not depth_enabled else (1.35 if wet else 1.0)
-	RenderingServer.global_shader_parameter_set("air_depth", depth)
-	sun.light_color = sun.light_color.lerp([Color("ffe7ba"),Color("ffefcf"),Color("ff985e"),Color("829dda")][hour], 0.43 if _floor.indoor else 0.86)
-	if not _floor.indoor:
-		var directions := [Vector3(-14,12,4), Vector3(-8,17,4), Vector3(14,9,3), Vector3(7,13,-5)]
-		sun.look_at_from_position(directions[hour], Vector3.ZERO)
-		sun.shadow_opacity = 0.54 if wet else 0.89
-	if wet:
-		sun.light_color = sun.light_color.lerp(Color("a9ccef"), 0.55)
-	sun.light_energy *= [0.94,1.0,0.82,0.58 if _floor.indoor else 0.21][hour] * (0.78 if wet else 1.0)
-	if hour == 3:
-		light._set_sky(Color("8e9fce"), Color("665b83"), 0.9 if _floor.indoor else 0.56)
-		light._bounce.light_energy *= 0.55
-	elif wet:
-		light._set_sky(Color("acbedc"), Color("838699"), 1.2)
-	elif not _floor.indoor:
-		light._set_sky(Color("b0d5ed"), Color("967e68"), 0.92)
+	light._sun.visible = sun_enabled
+	light.apply(look, hour, wet)
+	var tone := look.hours[hour]
 	for lamp: Node in _floor.get_tree().get_nodes_in_group("faroles"):
 		if _floor.is_ancestor_of(lamp):
-			lamp.visible = hour >= 2 or wet
+			lamp.visible = tone.lamps or wet
 	_rain.visible = wet and not _floor.indoor
 	_rain.emitting = _rain.visible
-	RenderingServer.global_shader_parameter_set("shaft_power", [0.85,1.0,1.35,0.0][hour] * (0.15 if wet else 1.0))
-	RenderingServer.global_shader_parameter_set("grain_power", 1.0 if texture_detail else 0.0)
+	var damp := 0.0 if _floor.indoor else maxf(tone.damp, 1.0 if wet else 0.0)
+	for puddle in _floor.puddles:
+		puddle.visible = damp * look.puddles > 0
+	_scatter()
+	_set_global("air_depth", look.depth * (1.35 if wet else 1.0) if depth_enabled else 0.0)
+	_set_global("rainfall", 1.0 if _rain.visible else 0.0)
+	_set_global("weathering", Vector4(damp, look.moss, look.wear, look.puddles))
+	_set_global("shaft_power", tone.shafts * (0.15 if wet else 1.0))
+	_set_global("grain_power", 1.0 if texture_detail else 0.0)
+	Game.main.sync_optics()
 	_last_point = Vector3.INF
 	CampusPaths.schedule(_floor, hour)
 
 
 func follow(point: Vector3, room: Room) -> void:
 	_rain.position = point + Vector3.UP * 7.0
+	_leaves.position = point + Vector3.UP * 4.2
 	if room == _last_room and point.distance_squared_to(_last_point) < 1:
 		return
 	_last_room = room

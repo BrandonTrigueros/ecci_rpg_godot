@@ -1,12 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://render/plaza_model.gd" id="camino"]
+[ext_resource type="Resource" path="res://content/looks/pretil.tres" id="look"]
 [ext_resource type="Script" path="res://world/floor.gd" id="1"]
 [ext_resource type="Script" path="res://world/room.gd" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/props/cactus_bed.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/props/banana.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree.tscn" id="8"]
-[ext_resource type="PackedScene" path="res://scenes/props/hedge.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="10"]
 [ext_resource type="Script" path="res://world/portal.gd" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/props/bus_stop.tscn" id="13"]
@@ -24,6 +20,25 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pretil.tscn" id="26"]
 [ext_resource type="Resource" path="res://content/people/ped2.tres" id="27"]
 [ext_resource type="Resource" path="res://content/people/ped4.tres" id="28"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_higueron.tscn" id="tree_higueron"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_verde.tscn" id="tree_verde"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_cortez.tscn" id="tree_cortez"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_jacaranda.tscn" id="tree_jacaranda"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_roble.tscn" id="tree_roble"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_palma.tscn" id="tree_palma"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_pino.tscn" id="tree_pino"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_platano.tscn" id="tree_platano"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_guarumo.tscn" id="tree_guarumo"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_rabo_de_mico.tscn" id="tree_rabo_de_mico"]
+[ext_resource type="PackedScene" path="res://scenes/props/garden_lamp.tscn" id="garden_lamp"]
+[ext_resource type="Script" path="res://world/thicket.gd" id="thicket"]
+[ext_resource type="PackedScene" path="res://scenes/props/concrete_bench.tscn" id="concrete_bench"]
+[ext_resource type="PackedScene" path="res://scenes/props/bin.tscn" id="bin"]
+[ext_resource type="Script" path="res://world/trail.gd" id="trail"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bambu.tscn" id="tree_bambu"]
+[ext_resource type="PackedScene" path="res://scenes/props/mural.tscn" id="mural"]
+[ext_resource type="Script" path="res://world/keepsake.gd" id="keepsake"]
+[ext_resource type="Script" path="res://render/plaza_model.gd" id="plaza_model"]
 
 [sub_resource type="BoxShape3D" id="walk"]
 size = Vector3(1.3, 1, 3.6)
@@ -45,12 +60,40 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Curve3D" id="curva_paseo"]
+_data = {
+"points": PackedVector3Array(-1.417, 0, 0, 1.417, 0, 0, 35.5, 0, 10, -2.75, 0, 0, 2.75, 0, 0, 44, 0, 10, -1.333, 0, 0, 1.333, 0, 0, 52, 0, 10),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curva_guia"]
+_data = {
+"points": PackedVector3Array(-5.667, 0, 0, 5.667, 0, 0, -16, 0, 17.5, -11.333, 0, 0, 11.333, 0, 0, 18, 0, 17.5, -5.667, 0, 0, 5.667, 0, 0, 52, 0, 17.5),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curva_vereda"]
+_data = {
+"points": PackedVector3Array(-1.667, 0, 0, 1.667, 0, 0, -16, 0, 16.5, -2.75, 0, 0, 2.75, 0, 0, -6, 0, 16.5, -1.083, 0, 0, 1.083, 0, 0, 0.5, 0, 16.5),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curva_vereda_este"]
+_data = {
+"points": PackedVector3Array(-1.417, 0, 0, 1.417, 0, 0, 35.5, 0, 16.5, -2.75, 0, 0, 2.75, 0, 0, 44, 0, 16.5, -1.333, 0, 0, 1.333, 0, 0, 52, 0, 16.5),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
 [node name="pretil" type="Node3D"]
 script = ExtResource("1")
 title = "Rodrigo Facio"
 outdoor = "grass"
 indoor = false
-camera_lead = 1.9
+look = ExtResource("look")
 
 [node name="plaza" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
@@ -64,10 +107,10 @@ wildflowers = true
 lawns = Array[Rect2i]([Rect2i(0,0,3,15), Rect2i(3,11,2,4), Rect2i(3,0,3,7), Rect2i(13,0,6,8), Rect2i(14,8,4,2), Rect2i(12,13,6,2), Rect2i(20,13,5,2), Rect2i(29,12,7,3), Rect2i(31,0,5,8), Rect2i(27,0,4,7)])
 
 [node name="generales" parent="plaza" instance=ExtResource("23")]
-position = Vector3(24.8, 0, 2.4)
+position = Vector3(24.8, 0, 4.3)
 
 [node name="biblioteca" parent="plaza" instance=ExtResource("24")]
-position = Vector3(9, 0, 2.4)
+position = Vector3(9, 0, 4.2)
 
 [node name="fuente" parent="plaza" instance=ExtResource("25")]
 position = Vector3(9, 0, 9.6)
@@ -75,74 +118,53 @@ position = Vector3(9, 0, 9.6)
 [node name="banca" parent="plaza" instance=ExtResource("26")]
 position = Vector3(23.3, 0, 9)
 
-[node name="parterre" parent="plaza" instance=ExtResource("4")]
-position = Vector3(32.3, 0, 13.65)
+[node name="luz" parent="plaza" instance=ExtResource("garden_lamp")]
+position = Vector3(19.3, 0, 6.4)
 
-[node name="parterre-oeste" parent="plaza" instance=ExtResource("4")]
-position = Vector3(15.1, 0, 14)
+[node name="luz-oeste" parent="plaza" instance=ExtResource("garden_lamp")]
+position = Vector3(5.3, 0, 8.4)
 
-[node name="luz" parent="plaza" instance=ExtResource("14")]
-position = Vector3(19.15, 0, 6.2)
+[node name="platano" parent="plaza" instance=ExtResource("tree_platano")]
+position = Vector3(16.9, 0, 3.3)
 
-[node name="luz-oeste" parent="plaza" instance=ExtResource("14")]
-position = Vector3(5.1, 0, 8.4)
-
-[node name="banano" parent="plaza" instance=ExtResource("5")]
-position = Vector3(16.8, 0, 3.35)
-
-[node name="jardin" parent="plaza" instance=ExtResource("5")]
-position = Vector3(33.8, 0, 3.8)
-
-[node name="jardin-bajo" parent="plaza" instance=ExtResource("5")]
-position = Vector3(2.1, 0, 9.7)
+[node name="rabo-de-mico" parent="plaza" instance=ExtResource("tree_rabo_de_mico")]
+position = Vector3(1.7, 0, 8.7)
 
 [node name="camino" parent="plaza" instance=ExtResource("22")]
 position = Vector3(33.3, 0, 7.7)
 
 [node name="Rotulo" parent="plaza/camino" index="2"]
-text = "ECCI →"
+text = "ECCI A PIE →"
 
-[node name="arbol0" parent="plaza" instance=ExtResource("8")]
-position = Vector3(1.6, 0, 2.6)
+[node name="higueron" parent="plaza" instance=ExtResource("tree_higueron")]
+position = Vector3(1.4, 0, 1.9)
 
-[node name="arbol1" parent="plaza" instance=ExtResource("8")]
-position = Vector3(3.9, 0, 5.7)
+[node name="verde" parent="plaza" instance=ExtResource("tree_verde")]
+position = Vector3(3.7, 0, 5.2)
 
-[node name="arbol2" parent="plaza" instance=ExtResource("8")]
-position = Vector3(1.6, 0, 13.3)
+[node name="cortez" parent="plaza" instance=ExtResource("tree_cortez")]
+position = Vector3(1.5, 0, 12.6)
 
-[node name="arbol3" parent="plaza" instance=ExtResource("8")]
-position = Vector3(4.1, 0, 13.8)
+[node name="jacaranda" parent="plaza" instance=ExtResource("tree_jacaranda")]
+position = Vector3(15.9, 0, 5.9)
 
-[node name="arbol4" parent="plaza" instance=ExtResource("8")]
-position = Vector3(14.4, 0, 6.3)
+[node name="roble" parent="plaza" instance=ExtResource("tree_roble")]
+position = Vector3(18, 0, 8.2)
 
-[node name="arbol5" parent="plaza" instance=ExtResource("8")]
-position = Vector3(17.65, 0, 6.6)
+[node name="palma" parent="plaza" instance=ExtResource("tree_palma")]
+position = Vector3(14.7, 0, 9.2)
 
-[node name="arbol6" parent="plaza" instance=ExtResource("8")]
-position = Vector3(16.8, 0, 9.1)
+[node name="cortez-este" parent="plaza" instance=ExtResource("tree_cortez")]
+position = Vector3(34.2, 0, 5.3)
 
-[node name="arbol7" parent="plaza" instance=ExtResource("8")]
-position = Vector3(21.1, 0, 14)
+[node name="verde-este" parent="plaza" instance=ExtResource("tree_verde")]
+position = Vector3(32.4, 0, 1.6)
 
-[node name="arbol8" parent="plaza" instance=ExtResource("8")]
-position = Vector3(30.45, 0, 5.63)
+[node name="pino" parent="plaza" instance=ExtResource("tree_pino")]
+position = Vector3(35, 0, 1.4)
 
-[node name="arbol9" parent="plaza" instance=ExtResource("8")]
-position = Vector3(32.2, 0, 1.7)
-
-[node name="arbol10" parent="plaza" instance=ExtResource("8")]
-position = Vector3(32.68, 0, 5.92)
-
-[node name="arbol11" parent="plaza" instance=ExtResource("8")]
-position = Vector3(34.8, 0, 1.55)
-
-[node name="arbol12" parent="plaza" instance=ExtResource("8")]
-position = Vector3(10.92, 0, 14.14)
-
-[node name="fondo" parent="plaza" instance=ExtResource("5")]
-position = Vector3(16.86, 0, 1.09)
+[node name="guarumo" parent="plaza" instance=ExtResource("tree_guarumo")]
+position = Vector3(16.6, 0, 1)
 
 [node name="arte" parent="plaza" instance=ExtResource("10")]
 position = Vector3(25.4, 0, 6.55)
@@ -169,15 +191,9 @@ position = Vector3(35.3, 0, 10)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("12")
-target_floor = "campus"
-target_portal = "sendero"
+target_floor = "gradas"
+target_portal = "pretil"
 arrive_facing = 1
-
-[node name="Continuacion" type="MeshInstance3D" parent="plaza/sendero"]
-position = Vector3(0.7, 0, 0)
-rotation = Vector3(0, 0, 0)
-script = ExtResource("camino")
-design = 5
 
 [node name="Zona" type="CollisionShape3D" parent="plaza/sendero"]
 position = Vector3(0, 0.5, 0)
@@ -186,12 +202,94 @@ shape = SubResource("walk")
 [node name="Llegada" type="Marker3D" parent="plaza/sendero"]
 position = Vector3(-2.5, 0, 0)
 
+[node name="borde" type="StaticBody3D" parent="plaza"]
+position = Vector3(0.1, 0, 0.1)
+script = ExtResource("thicket")
+size = Vector2(2.8, 10.6)
+species = Array[int]([12, 14, 15, 13])
+density = 1.6
+solid = true
+mix = 41
+
+[node name="entre" type="StaticBody3D" parent="plaza"]
+position = Vector3(15.7, 0, 0.1)
+script = ExtResource("thicket")
+size = Vector2(2.6, 5)
+species = Array[int]([12, 14, 16, 15, 13])
+density = 1.8
+solid = true
+mix = 42
+
+[node name="este" type="StaticBody3D" parent="plaza"]
+position = Vector3(31.1, 0, 0.1)
+script = ExtResource("thicket")
+size = Vector2(4.8, 7)
+species = Array[int]([14, 12, 16, 15])
+density = 1.7
+solid = true
+mix = 43
+
+[node name="parterre" type="StaticBody3D" parent="plaza"]
+position = Vector3(29.1, 0, 12.9)
+script = ExtResource("thicket")
+size = Vector2(6.8, 2)
+species = Array[int]([17, 19, 16, 20])
+density = 3
+solid = true
+mix = 44
+
+[node name="parterre-oeste" type="StaticBody3D" parent="plaza"]
+position = Vector3(12.1, 0, 13.2)
+script = ExtResource("thicket")
+size = Vector2(5.8, 1.7)
+species = Array[int]([17, 19, 20, 19])
+density = 3
+solid = true
+mix = 45
+
+[node name="parterre-centro" type="StaticBody3D" parent="plaza"]
+position = Vector3(20.1, 0, 13.2)
+script = ExtResource("thicket")
+size = Vector2(4.8, 1.7)
+species = Array[int]([18, 19, 20, 16])
+density = 3
+solid = true
+mix = 46
+
+[node name="bajo-cortez" type="StaticBody3D" parent="plaza"]
+position = Vector3(0.1, 0, 13.4)
+script = ExtResource("thicket")
+size = Vector2(4.8, 1.5)
+species = Array[int]([19, 20, 23])
+density = 2.6
+solid = true
+mix = 47
+
+[node name="banca-sur" parent="plaza" instance=ExtResource("concrete_bench")]
+position = Vector3(27.2, 0, 12.9)
+
+[node name="basurero" parent="plaza" instance=ExtResource("bin")]
+position = Vector3(28.5, 0, 7.4)
+
+[node name="mural" parent="plaza" instance=ExtResource("mural")]
+position = Vector3(12.9, 0, 4.9)
+
+[node name="foto" type="Node3D" parent="plaza"]
+position = Vector3(22.88, 0.6, 8.94)
+script = ExtResource("keepsake")
+fact = "reflejo"
+
+[node name="Modelo" type="MeshInstance3D" parent="plaza/foto"]
+script = ExtResource("plaza_model")
+design = 5
+rotation = Vector3(-0.32, 0.22, 0)
+
 [node name="parada" type="Node3D" parent="."]
 position = Vector3(0, 0, 15)
 script = ExtResource("2")
 title = "Parada de El Pretil"
 size = Vector2i(36, 3)
-tile = "sidewalk"
+tile = "concrete"
 always_visible = true
 open_air = true
 
@@ -279,30 +377,19 @@ position = Vector3(0, 0, 25)
 script = ExtResource("2")
 title = "Paseo sur"
 size = Vector2i(36, 3)
-tile = "sidewalk"
+tile = "concrete"
 always_visible = true
 open_air = true
+lawns = Array[Rect2i]([Rect2i(0, 2, 36, 1)])
 
-[node name="seto3" parent="sur" instance=ExtResource("9")]
-position = Vector3(3, 0, 2.17)
-
-[node name="seto8" parent="sur" instance=ExtResource("9")]
-position = Vector3(8, 0, 2.17)
-
-[node name="seto13" parent="sur" instance=ExtResource("9")]
-position = Vector3(13, 0, 2.17)
-
-[node name="seto18" parent="sur" instance=ExtResource("9")]
-position = Vector3(18, 0, 2.17)
-
-[node name="seto23" parent="sur" instance=ExtResource("9")]
-position = Vector3(23, 0, 2.17)
-
-[node name="seto28" parent="sur" instance=ExtResource("9")]
-position = Vector3(28, 0, 2.17)
-
-[node name="seto33" parent="sur" instance=ExtResource("9")]
-position = Vector3(33, 0, 2.17)
+[node name="seto" type="StaticBody3D" parent="sur"]
+position = Vector3(0.1, 0, 2.05)
+script = ExtResource("thicket")
+size = Vector2(35.8, 0.9)
+species = Array[int]([18, 16, 17, 21])
+density = 2.6
+solid = true
+mix = 48
 
 [node name="Puertas" type="Node3D" parent="."]
 
@@ -328,5 +415,93 @@ curve = SubResource("lane0")
 
 [node name="Carril1" type="Path3D" parent="Trafico"]
 curve = SubResource("lane1")
+
+[node name="paseo" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_paseo")
+width = 3.8
+tile = "plaza"
+
+[node name="guia" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_guia")
+width = 0.36
+tile = "concrete"
+guide = true
+
+[node name="vereda" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_vereda")
+width = 2.8
+tile = "concrete"
+
+[node name="vereda-este" type="Path3D" parent="."]
+script = ExtResource("trail")
+curve = SubResource("curva_vereda_este")
+width = 2.8
+tile = "concrete"
+
+[node name="fuera-oeste" type="StaticBody3D" parent="."]
+position = Vector3(-11, 0, 0)
+script = ExtResource("thicket")
+size = Vector2(11, 14.4)
+species = Array[int]([15, 14, 21, 12])
+density = 0.55
+solid = false
+mix = 49
+
+[node name="fuera-este" type="StaticBody3D" parent="."]
+position = Vector3(36, 0, 0)
+script = ExtResource("thicket")
+size = Vector2(11, 14.4)
+species = Array[int]([15, 14, 21, 12])
+density = 0.55
+solid = false
+mix = 50
+
+[node name="fuera-sur" type="StaticBody3D" parent="."]
+position = Vector3(-8, 0, 28.2)
+script = ExtResource("thicket")
+size = Vector2(52, 5)
+species = Array[int]([14, 21, 15])
+density = 0.4
+solid = false
+mix = 51
+
+[node name="lejos-1" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(-3.2, 0, 4.5)
+
+[node name="lejos-2" parent="." instance=ExtResource("tree_roble")]
+position = Vector3(-5.5, 0, 10)
+
+[node name="lejos-3" parent="." instance=ExtResource("tree_pino")]
+position = Vector3(-7, 0, 1.5)
+
+[node name="lejos-4" parent="." instance=ExtResource("tree_jacaranda")]
+position = Vector3(39.2, 0, 4)
+
+[node name="lejos-5" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(41.5, 0, 7.2)
+
+[node name="lejos-6" parent="." instance=ExtResource("tree_bambu")]
+position = Vector3(40.5, 0, 13)
+
+[node name="lejos-7" parent="." instance=ExtResource("tree_pino")]
+position = Vector3(44, 0, 2)
+
+[node name="lejos-8" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(5, 0, 35.4)
+
+[node name="lejos-9" parent="." instance=ExtResource("tree_jacaranda")]
+position = Vector3(14, 0, 35.6)
+
+[node name="lejos-10" parent="." instance=ExtResource("tree_verde")]
+position = Vector3(23.5, 0, 36)
+
+[node name="lejos-11" parent="." instance=ExtResource("tree_roble")]
+position = Vector3(32.5, 0, 35.4)
+
+[node name="lejos-12" parent="." instance=ExtResource("tree_pino")]
+position = Vector3(40, 0, 37)
 
 [editable path="plaza/camino"]

@@ -46,6 +46,10 @@ func bounds() -> Rect2:
 	return Rect2(global_position.x - width / 2, global_position.z - 0.02, width, 0.02)
 
 
+func bottom() -> float:
+	return global_position.y - (mesh as QuadMesh).size.y / 2
+
+
 func top() -> float:
 	return global_position.y + (mesh as QuadMesh).size.y / 2
 

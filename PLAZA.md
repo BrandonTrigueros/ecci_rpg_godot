@@ -4,18 +4,18 @@
 
 ## Un recorrido de prueba
 
-1. Salí de la ECCI. Bajá a la acera y caminá hacia la izquierda. El poste indica El Pretil. La parada también permite viajar en bus.
+1. Salí de la ECCI. Bajá a la acera y caminá hacia la izquierda. Los postes guían por el Anexo, el puente amarillo, Económicas, el pasadizo de Mate, Aulas y las gradas. La parada también permite viajar en bus.
 2. Frente al girasol, acercate al cuaderno de la banca curva y usá E. Con Tab cambiá de perspectiva. Cada personaje mantiene su ubicación. Si tomaron juntos el último bus, quedan todos en la misma parada.
 3. Con la cuarta versión buscá el reflejo en la fuente de la Carlos Monge. La elección cambia la orientación y el pie de la postal en el álbum de R. Cerrar y volver a abrir conserva la decisión.
-4. Volvé por el sendero a la derecha de Generales o por el bus. Esta visita opcional no resuelve la entrega ni sustituye la decisión final de esperar al grupo en la ECCI.
+4. Volvé a pie por las gradas, a la derecha de Generales, o en bus. Esta visita opcional no resuelve la entrega ni sustituye la decisión final de esperar al grupo en la ECCI.
 
-La prueba se llama **Una foto de los cuatro**. Es ficción del prototipo, igual que *El campo del medio*. No la presentemos como una vivencia de los autores. [Cómo reemplazarla con un recuerdo acordado](RECUERDOS.md).
+La prueba se llama **Una foto de los cuatro**. Es ficción del prototipo, igual que *El campo del medio* y *La carrera de barquitos*. No las presentemos como vivencias de los autores. [Cómo reemplazarla con un recuerdo acordado](RECUERDOS.md).
 
 ## Referencias y licencias de diseño
 
 | Referencia consultada | Qué tomamos | Qué adaptamos |
 |---|---|---|
-| [Plano UCR de Finca 1, página 2](https://www.ucr.ac.cr/medios/documentos/2025/mapa_puntos-ubicacion_25_digital-67a66e0aeb093.pdf#page=2) | Computación 25, Carlos Monge 28 y Estudios Generales 33 como hitos | Dos escenas exteriores con el camino comprimido. El oeste del juego es una dirección de pantalla. |
+| [Plano UCR de Finca 1, página 2](https://www.ucr.ac.cr/medios/documentos/2025/mapa_puntos-ubicacion_25_digital-67a66e0aeb093.pdf#page=2) | Computación 25, Carlos Monge 28 y Estudios Generales 33 como hitos | Cinco escenas exteriores con el camino comprimido. [MAPA.md](MAPA.md) compara cada parada con el campus. |
 | [Sitios emblemáticos de la UCR](https://www.ucr.ac.cr/acerca-u/campus/sitios-emblematicos.html) y [galería de la plaza](https://www.ucr.ac.cr/multimedios/galerias/reinauguracion-del-pretil.html) | El Pretil como lugar para esperar, estudiar y hacer grupo. La banca curva. | Acercamos el girasol de la cara sur de Generales a la banca para que ambos orienten a la vez. |
 | [Fotografía del mural de Generales](https://www.ucr.ac.cr/noticias/2022/8/12/que-humanismo-debemos-formar-en-la-ucr.html) | Sol, mosaico, sombra de árboles, alero y fachada acristalada. El original es de Eduardo Torijano. | Relieve nuevo de pétalos facetados y teselas. No usamos la foto como textura. |
 | [Fuente frente a la biblioteca](https://www.ucr.ac.cr/noticias/2015/8/22/75-anos-de-grandes-acciones-grandes-logros.html) | Pátina verde, base circular, dos niveles, biblioteca detrás. | Silueta de cisne simplificada. El reflejo es una ilustración narrativa en el álbum. Las ondas en el mundo son animación de material. |
@@ -24,6 +24,8 @@ La prueba se llama **Una foto de los cuatro**. Es ficción del prototipo, igual 
 Los edificios nuevos son exteriores. El acceso a ambos pisos de la ECCI continúa disponible. Los locales se conservan para edición en el proyecto. Quedan fuera de la partida normal y de F2. Eso por sí solo no reduce el peso de una exportación que incluya todos los recursos.
 
 ## Estilo visual de la sede
+
+![El Girasol, la fuente y la entrada de la ECCI antes y después de la vegetación y los perfiles de luz](docs/capturas/antes_y_despues.jpg)
 
 La identidad parte del campus húmedo. Usar sombra azul verdosa, concreto crema, bronce con pátina, ladrillo tostado y brotes de veranera. Reservar los amarillos más claros para el sol, la luz y las pistas. Elegir una silueta propia para cada plaza. Dejar un vacío de lectura cerca de los pies y colocar el detalle fino en los bordes.
 
@@ -54,10 +56,10 @@ Las fotos del usuario orientan la composición por planos, los distintos valores
 
 | Área | Implementación | Próxima simplificación si crece |
 |---|---|---|
-| Ruta | [Catálogo](world/campus_catalog.gd), escenas [campus](scenes/floors/campus.tscn) y [pretil](scenes/floors/pretil.tscn). Cada Portal apunta a una llegada. | Un recurso de ruta con ID, modo, dos extremos, nombre público y punto de rescate. Generaría rótulos y alternativas del diálogo. Hoy queda una parada de bus por escena y el atropello asume ese mismo punto. Hacerlo antes de una tercera parada. |
-| Edición | F2 toma las escenas activas, deja seleccionar la sala y probar hora, hito, colisión, material y luz. Room.lawns permite jardines rectangulares y cada celda puede sobrescribirse. | Un recurso de encuadre por zona que reúna los ajustes de cámara, color y capturas. F2 sigue siendo taller de prueba. Guardar el trazado en Godot o en el .tscn. |
-| Arte | [Maquetas](render/plaza_model.gd), [primitivas](render/garden_mesh.gd), [acabado](render/world_surface.gdshaderinc) y [óptica](render/optics.gdshader). Las colisiones son hijas de Prop. | Guardar el tipo de material en cada superficie del asset. La selección por prefijo del GLB da el mismo acabado a elementos de distinta materia en un mismo mueble. Si ya hay caché, reimportar los GLB para aplicar cambios al importador. |
-| Relato | [Reglas y voces](content/campus_story.gd), [diálogo](content/dialogue/ultima_hoja.dialogue), [álbum](screens/album.gd). El aviso y la interacción consultan la misma regla. | Extraer cada recuerdo a un Resource con voces, condición, resolución y postal opcional. Hoy la postal de la foto tiene una condición propia en el álbum. Usar el segundo tipo de recompensa para validar la abstracción. |
+| Ruta | [Catálogo](world/campus_catalog.gd) y los cinco pisos de [MAPA.md](MAPA.md). Cada Portal apunta a una llegada. | Un recurso de ruta con ID, modo, dos extremos, nombre público y punto de rescate. Generaría rótulos y alternativas del diálogo. Hoy queda una parada de bus por escena y el atropello asume ese mismo punto. Hacerlo antes de una tercera parada. |
+| Edición | F2 toma las escenas activas, deja seleccionar la sala y probar hora, hito y colisión. El panel de la derecha edita el perfil y los materiales, y los guarda. El trazado se guarda en Godot o en el .tscn. | Anotar en cada perfil los puntos de vista que se capturan, para comparar siempre lo mismo. |
+| Arte | [Perfiles](content/looks), [materiales](content/finishes.tres), [maquetas](render/maquette.gd), [primitivas](render/garden_mesh.gd), [acabado](render/world_surface.gdshaderinc) y [óptica](render/optics.gdshader). Las colisiones son hijas de Prop. | Las maquetas eligen material por pieza, pero cada modelo GLB lleva uno solo. Si un mueble mezcla madera y metal, rehacerlo como maqueta. |
+| Relato | [Recuerdos](content/memories), [desenlaces](content/dialogue/recuerdos.dialogue), [reglas del episodio](content/campus_story.gd), [álbum](screens/album.gd). El aviso y la interacción consultan la misma regla. | La condición `step` de un recuerdo usa los hitos de La última hoja. Con un segundo capítulo, cada capítulo debería traer los suyos. |
 | Partidas | [SaveStore](game/state/save_store.gd) v4 devuelve personajes del barrio pausado a puntos distintos de la acera. La posición permanece por personaje. | Usar anclas persistentes por zona y un desplazamiento local. Evitaría migrar coordenadas absolutas al mover un pasillo. Congelar las migraciones antiguas. |
 | Archivo privado | Dos comandos Python sin dependencias. Solo una ficha revisada sale del archivo de trabajo. | Antes de automatizar más, etiquetar una muestra independiente por semestre y medir cuántos recuerdos distintos recuperamos y a qué costo de lectura. |
 
@@ -72,14 +74,14 @@ python3 -B tools/recuerdos/test_seleccionar.py
 godot --resolution 1440x810 --fixed-fps 15 --rendering-method gl_compatibility res://tools/screenshot.tscn -- tools/plaza.json ../capturas-ucr
 ```
 
-[La lista reproducible](tools/plaza.json) compara el mismo punto de vista en la fuente y fija el estado de la postal para revisarla. Los peatones pueden moverse entre tomas. La comprobación jugable del desbloqueo se hace en [check_campus](tools/checks/check_campus.gd). No usar los FPS del modo de captura con reloj fijo como medida de rendimiento real.
+[La lista reproducible](tools/plaza.json) recorre la ruta a pie, compara el mismo punto de vista en la fuente con y sin sol, y fija el estado de la postal para revisarla. Los peatones pueden moverse entre tomas. La comprobación jugable del desbloqueo se hace en [check_campus](tools/checks/check_campus.gd). No usar los FPS del modo de captura con reloj fijo como medida de rendimiento real.
 
 ## Crecimiento por escenas
 
 | Prioridad | Trayecto propuesto | Qué debería aportar |
 |---|---|---|
-| 1 | Probar ECCI, banca y fuente con dos personas ajenas al grupo | Saber si encuentran el camino, entienden el malentendido y eligen volver por una pista sin que alguien se lo explique. |
-| 2 | Otro acceso a la Milla y un paso cubierto | Con lluvia, elegir entre un atajo y esperar a alguien. Evitar que toda ruta sea la misma caminata con distinta decoración. |
+| 1 | Caminar de la ECCI a la fuente con dos personas ajenas al grupo | Saber si encuentran el camino sin mapa, dónde se les hace largo y si entienden el malentendido de la foto sin que alguien se lo explique. |
+| 2 | Un recuerdo aprobado en Aulas, Mate o Económicas | Hoy esas paradas solo tienen conversaciones. Con lluvia, el pasadizo de Mate sirve para elegir entre seguir o esperar a alguien. |
 | 3 | Enlace peatonal hacia Finca 2 frente al bus interno | Dar valor al viaje compartido, una conversación que solo ocurre en esa compañía o una oportunidad de explorar. Revisar fotos y trayectos del semestre elegido antes de producir. |
 | 4 | Cicloparqueo o acceso al tren | Solo incorporarlo si una anécdota requiere ese medio. Verificar para el año del capítulo. |
 

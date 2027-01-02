@@ -13,7 +13,7 @@ height = 2.5
 
 [node name="Modelo" type="MeshInstance3D" parent="."]
 script = ExtResource("2")
-design = 4
+design = 3
 
 [node name="Caja0" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.25, 0)

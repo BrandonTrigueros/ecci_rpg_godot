@@ -21,4 +21,4 @@ func _ready() -> void:
 
 func follow(point: Vector3, delta: float) -> void:
 	_time += delta
-	position = Vector3(point.x + sin(_time * 0.21) * 0.8, sin(_time * 0.37) * 0.12, point.z + cos(_time * 0.17) * 0.8)
+	position = point + Vector3(sin(_time * 0.21) * 0.8, sin(_time * 0.37) * 0.12, cos(_time * 0.17) * 0.8)
